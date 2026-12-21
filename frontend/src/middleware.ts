@@ -11,8 +11,8 @@ import { type NextRequest, NextResponse } from "next/server";
  * NOTE: Production authentication and role guards are intentionally not active
  * during repository initialization.
  */
-export function middleware(_request: NextRequest) {
-  return NextResponse.next();
+export function middleware(request: NextRequest) {
+  return NextResponse.next({ request });
 }
 
 export const config = {
