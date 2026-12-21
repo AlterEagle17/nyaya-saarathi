@@ -149,6 +149,384 @@ Browser-exposed variables are strictly limited to `NEXT_PUBLIC_*`. Keep `SUPABAS
 - [security.md](./docs/security.md) — Security, auth, RBAC, secrets, and AI safety
 - [team-workflow.md](./docs/team-workflow.md) — Three-member team collaboration & Git workflow
 
+## Full Folder Structure
+
+
+nyaya-saarathi/
+├── backend/
+│   ├── ai_service/
+│   │   ├── app/
+│   │   │   ├── api/
+│   │   │   │   ├── v1/
+│   │   │   │   │   ├── __init__.py
+│   │   │   │   │   ├── chat.py
+│   │   │   │   │   ├── classify.py
+│   │   │   │   │   ├── document_analysis.py
+│   │   │   │   │   ├── health.py
+│   │   │   │   │   └── timeline.py
+│   │   │   │   └── __init__.py
+│   │   │   ├── core/
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── config.py
+│   │   │   │   ├── logging.py
+│   │   │   │   └── security.py
+│   │   │   ├── document_processing/
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── fingerprinting.py
+│   │   │   │   ├── ocr.py
+│   │   │   │   └── pdf_extraction.py
+│   │   │   ├── rag/
+│   │   │   │   ├── embeddings/
+│   │   │   │   │   ├── __init__.py
+│   │   │   │   │   └── README.md
+│   │   │   │   ├── ingestion/
+│   │   │   │   │   ├── __init__.py
+│   │   │   │   │   └── README.md
+│   │   │   │   ├── retrieval/
+│   │   │   │   │   ├── __init__.py
+│   │   │   │   │   └── README.md
+│   │   │   │   └── __init__.py
+│   │   │   ├── schemas/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── README.md
+│   │   │   ├── services/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── README.md
+│   │   │   ├── utils/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── README.md
+│   │   │   ├── __init__.py
+│   │   │   └── main.py
+│   │   ├── tests/
+│   │   │   ├── __init__.py
+│   │   │   └── test_health.py
+│   │   ├── .env.example
+│   │   ├── Dockerfile
+│   │   ├── pyproject.toml
+│   │   └── README.md
+│   │
+│   ├── database_service/
+│   │   ├── app/
+│   │   │   ├── api/
+│   │   │   │   ├── v1/
+│   │   │   │   │   ├── __init__.py
+│   │   │   │   │   ├── advocates.py
+│   │   │   │   │   ├── cases.py
+│   │   │   │   │   ├── documents.py
+│   │   │   │   │   ├── health.py
+│   │   │   │   │   ├── notifications.py
+│   │   │   │   │   ├── requests.py
+│   │   │   │   │   └── users.py
+│   │   │   │   └── __init__.py
+│   │   │   ├── auth/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── README.md
+│   │   │   ├── core/
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── config.py
+│   │   │   │   ├── logging.py
+│   │   │   │   └── security.py
+│   │   │   ├── database/
+│   │   │   │   ├── repositories/
+│   │   │   │   │   ├── __init__.py
+│   │   │   │   │   └── README.md
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── queries.py
+│   │   │   │   └── supabase.py
+│   │   │   ├── schemas/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── README.md
+│   │   │   ├── services/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── README.md
+│   │   │   ├── utils/
+│   │   │   │   ├── __init__.py
+│   │   │   │   └── README.md
+│   │   │   ├── __init__.py
+│   │   │   └── main.py
+│   │   ├── tests/
+│   │   │   ├── __init__.py
+│   │   │   └── test_health.py
+│   │   ├── .env.example
+│   │   ├── Dockerfile
+│   │   ├── pyproject.toml
+│   │   └── README.md
+│   │
+│   └── shared/
+│       ├── contracts/
+│       │   ├── api-conventions.md
+│       │   └── README.md
+│       ├── schemas/
+│       │   ├── common-responses.md
+│       │   └── README.md
+│       └── README.md
+│
+├── docs/
+│   ├── 1-PRD.md
+│   ├── 2-modules.md
+│   ├── 3-ARCHITECTURE.md
+│   ├── 4-FeatureDevelopment.md
+│   ├── api-contract.md
+│   ├── database-schema.md
+│   ├── security.md
+│   └── team-workflow.md
+│
+├── frontend/
+│   ├── public/
+│   │   ├── icons/
+│   │   │   └── README.md
+│   │   ├── images/
+│   │   │   ├── landing/
+│   │   │   │   └── hero-judicial-pillars.png
+│   │   │   └── README.md
+│   │   └── resources/
+│   │       └── README.md
+│   │
+│   ├── scripts/
+│   │   └── seed-demo-users.ts
+│   │
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── (auth)/
+│   │   │   │   ├── forgot-password/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── login/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── register/
+│   │   │   │   │   ├── advocate/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   ├── individual/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── reset-password/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── layout.tsx
+│   │   │   │
+│   │   │   ├── (public)/
+│   │   │   │   ├── about/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── contact/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── how-it-works/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── resources/
+│   │   │   │   │   ├── [id]/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   ├── search/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   ├── unavailable/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   ├── viewer/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── services/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── layout.tsx
+│   │   │   │   └── page.tsx
+│   │   │   │
+│   │   │   ├── admin/
+│   │   │   │   ├── ai-monitoring/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── audit-log/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── dashboard/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── users/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── verification-queue/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── layout.tsx
+│   │   │   │
+│   │   │   ├── advocate/
+│   │   │   │   ├── ai/
+│   │   │   │   │   ├── document-analysis/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   ├── document-viewer/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── workspace/
+│   │   │   │   │       └── page.tsx
+│   │   │   │   ├── availability/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── cases/
+│   │   │   │   │   ├── [id]/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── dashboard/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── documents/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── incoming-requests/
+│   │   │   │   │   ├── [id]/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── messages/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── notifications/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── professional-verification/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── profile/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── settings/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── layout.tsx
+│   │   │   │
+│   │   │   ├── individual/
+│   │   │   │   ├── ai/
+│   │   │   │   │   ├── assistant/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   ├── case-document-review/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   ├── document-analysis/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── document-viewer/
+│   │   │   │   │       └── page.tsx
+│   │   │   │   ├── dashboard/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── documents/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── find-advocate/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── messages/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── notifications/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── profile/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── requests/
+│   │   │   │   │   ├── [id]/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   ├── new/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── settings/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── layout.tsx
+│   │   │   │
+│   │   │   ├── api/
+│   │   │   │   └── v1/
+│   │   │   │       └── health/
+│   │   │   │           └── route.ts
+│   │   │   ├── globals.css
+│   │   │   ├── layout.tsx
+│   │   │   └── not-found.tsx
+│   │   │
+│   │   ├── components/
+│   │   │   ├── common/
+│   │   │   │   ├── ConfirmDialog.tsx
+│   │   │   │   ├── EmptyState.tsx
+│   │   │   │   ├── LoadingState.tsx
+│   │   │   │   ├── Logo.tsx
+│   │   │   │   ├── PageHeader.tsx
+│   │   │   │   ├── README.md
+│   │   │   │   └── StatusBadge.tsx
+│   │   │   ├── forms/
+│   │   │   │   └── README.md
+│   │   │   ├── layouts/
+│   │   │   │   ├── AdminLayout.tsx
+│   │   │   │   ├── AdvocateLayout.tsx
+│   │   │   │   ├── IndividualLayout.tsx
+│   │   │   │   ├── PortalShell.tsx
+│   │   │   │   ├── PublicLayout.tsx
+│   │   │   │   └── README.md
+│   │   │   ├── navigation/
+│   │   │   │   ├── AdminSidebar.tsx
+│   │   │   │   ├── AdvocateSidebar.tsx
+│   │   │   │   ├── GuestAiChatbot.tsx
+│   │   │   │   ├── IndividualSidebar.tsx
+│   │   │   │   ├── PortalNavList.tsx
+│   │   │   │   ├── PublicFooter.tsx
+│   │   │   │   ├── PublicNavbar.tsx
+│   │   │   │   └── README.md
+│   │   │   └── ui/
+│   │   │       ├── badge.tsx
+│   │   │       ├── button.tsx
+│   │   │       ├── card.tsx
+│   │   │       ├── dialog.tsx
+│   │   │       ├── input.tsx
+│   │   │       ├── README.md
+│   │   │       ├── select.tsx
+│   │   │       ├── tabs.tsx
+│   │   │       └── textarea.tsx
+│   │   │
+│   │   ├── constants/
+│   │   │   └── README.md
+│   │   ├── features/
+│   │   │   ├── admin/
+│   │   │   │   ├── mock-data.ts
+│   │   │   │   └── README.md
+│   │   │   ├── advocate/
+│   │   │   │   ├── mock-data.ts
+│   │   │   │   └── README.md
+│   │   │   ├── ai/
+│   │   │   │   └── README.md
+│   │   │   ├── auth/
+│   │   │   │   └── README.md
+│   │   │   ├── cases/
+│   │   │   │   └── README.md
+│   │   │   ├── documents/
+│   │   │   │   └── README.md
+│   │   │   ├── individual/
+│   │   │   │   ├── mock-data.ts
+│   │   │   │   └── README.md
+│   │   │   ├── legal-requests/
+│   │   │   │   └── README.md
+│   │   │   ├── messaging/
+│   │   │   │   └── README.md
+│   │   │   ├── notifications/
+│   │   │   │   └── README.md
+│   │   │   └── resources/
+│   │   │       ├── mock-data.ts
+│   │   │       └── README.md
+│   │   ├── hooks/
+│   │   │   └── README.md
+│   │   ├── lib/
+│   │   │   ├── auth/
+│   │   │   │   └── README.md
+│   │   │   ├── permissions/
+│   │   │   │   └── README.md
+│   │   │   ├── supabase/
+│   │   │   │   ├── admin.ts
+│   │   │   │   ├── client.ts
+│   │   │   │   └── server.ts
+│   │   │   ├── utils/
+│   │   │   │   ├── cn.ts
+│   │   │   │   └── README.md
+│   │   │   └── validations/
+│   │   │       └── README.md
+│   │   ├── services/
+│   │   │   └── README.md
+│   │   ├── types/
+│   │   │   └── README.md
+│   │   └── middleware.ts
+│   │
+│   ├── tests/
+│   │   ├── e2e/
+│   │   │   └── README.md
+│   │   ├── integration/
+│   │   │   └── README.md
+│   │   └── unit/
+│   │       └── README.md
+│   │
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── components.json
+│   ├── eslint.config.mjs
+│   ├── next-env.d.ts
+│   ├── next.config.ts
+│   ├── package.json
+│   ├── playwright.config.ts
+│   ├── pnpm-lock.yaml
+│   ├── postcss.config.mjs
+│   ├── README.md
+│   ├── tsconfig.json
+│   └── vitest.config.ts
+│
+├── .gitignore
+├── LICENSE
+└── README.md
+
+
 ## Git Collaboration Workflow
 
 1. Never commit directly to `main`.
