@@ -152,6 +152,9 @@ Browser-exposed variables are strictly limited to `NEXT_PUBLIC_*`. Keep `SUPABAS
 ## Full Folder Structure
 
 
+## 📁 Project Folder Structure
+
+```text
 nyaya-saarathi/
 ├── backend/
 │   ├── ai_service/
@@ -525,7 +528,9 @@ nyaya-saarathi/
 ├── .gitignore
 ├── LICENSE
 └── README.md
+```
 
+---
 
 ## Git Collaboration Workflow
 
