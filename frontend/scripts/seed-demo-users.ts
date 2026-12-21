@@ -57,8 +57,17 @@ function requireEnv(name: string): string {
   return value;
 }
 
+function createSeedAdminClient(supabaseUrl: string, serviceRoleKey: string) {
+  return createClient(supabaseUrl, serviceRoleKey, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+  });
+}
+
 async function findUserByEmail(
-  supabase: ReturnType<typeof createClient>,
+  supabase: ReturnType<typeof createSeedAdminClient>,
   email: string
 ) {
   const normalized = email.toLowerCase();
@@ -112,12 +121,7 @@ async function main(): Promise<void> {
     },
   ];
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey, {
-    auth: {
-      autoRefreshToken: false,
-      persistSession: false,
-    },
-  });
+  const supabase = createSeedAdminClient(supabaseUrl, serviceRoleKey);
 
   for (const account of accounts) {
     const appMetadata: Record<string, unknown> = {
