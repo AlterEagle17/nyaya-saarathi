@@ -1,0 +1,52 @@
+# Environment variables & secrets (keep *.env.example tracked)
+.env
+.env.local
+.env.*.local
+!.env.example
+!**/.env.example
+
+# Node.js / Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.pnpm-store/
+*.tsbuildinfo
+
+# Playwright / Vitest artifacts
+playwright-report/
+test-results/
+
+# Python / FastAPI
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+
+# Private uploaded documents & temporary generated files
+uploads/
+private-uploads/
+temp/
+tmp/
+*.tmp
+*.log
+*.pdf
+!docs/**/*.pdf
+
+# IDE & OS temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
