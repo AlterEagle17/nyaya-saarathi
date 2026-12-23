@@ -2,12 +2,9 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Check, ChevronRight, Scale, User } from "lucide-react";
-import { cn } from "@/lib/utils/cn";
+import { ArrowRight, ChevronRight, Scale, User } from "lucide-react";
 
 export default function SelectAccountTypePage() {
-  const [selected, setSelected] = React.useState<"individual" | "advocate">("individual");
-
   return (
     <div className="w-full max-w-2xl space-y-gutter-lg">
       <div className="text-center space-y-gutter-sm">
@@ -30,33 +27,19 @@ export default function SelectAccountTypePage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-        <article
-          onClick={() => setSelected("individual")}
-          className={cn(
-            "p-gutter-xl rounded-lg bg-light-surface dark:bg-dark-surface border flex flex-col justify-between gap-gutter-lg cursor-pointer transition-colors",
-            selected === "individual"
-              ? "border-light-primary dark:border-dark-primary ring-1 ring-light-primary/30"
-              : "border-light-border dark:border-dark-border hover:border-light-primary"
-          )}
-        >
+        <article className="p-gutter-xl rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex flex-col justify-between gap-gutter-lg">
           <div className="space-y-gutter-sm">
             <div className="flex items-center justify-between">
               <div className="w-11 h-11 rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-primary">
                 <User className="h-5 w-5" aria-hidden="true" />
               </div>
-              {selected === "individual" ? (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  Selected
-                </span>
-              ) : null}
             </div>
             <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
               Individual
             </h2>
             <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Find legal assistance, prepare structured case documents, and connect with
-              Bar Council-verified advocates.
+              Explore legal information, prepare structured requests, and discover
+              advocate profiles. These services are not connected in this preview.
             </p>
           </div>
 
@@ -69,33 +52,19 @@ export default function SelectAccountTypePage() {
           </Link>
         </article>
 
-        <article
-          onClick={() => setSelected("advocate")}
-          className={cn(
-            "p-gutter-xl rounded-lg bg-light-surface dark:bg-dark-surface border flex flex-col justify-between gap-gutter-lg cursor-pointer transition-colors",
-            selected === "advocate"
-              ? "border-light-primary dark:border-dark-primary ring-1 ring-light-primary/30"
-              : "border-light-border dark:border-dark-border hover:border-light-primary"
-          )}
-        >
+        <article className="p-gutter-xl rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex flex-col justify-between gap-gutter-lg">
           <div className="space-y-gutter-sm">
             <div className="flex items-center justify-between">
               <div className="w-11 h-11 rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-center text-light-primary dark:text-dark-primary">
                 <Scale className="h-5 w-5" aria-hidden="true" />
               </div>
-              {selected === "advocate" ? (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  Selected
-                </span>
-              ) : null}
             </div>
             <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
               Advocate
             </h2>
             <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Provide professional legal services, review client requests, and manage
-              active cases after Bar Council verification.
+              Preview the planned professional workflow. Account creation, request
+              review, and advocate verification are not connected in this build.
             </p>
           </div>
 

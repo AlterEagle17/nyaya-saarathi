@@ -178,14 +178,14 @@ export default function IndividualRegistrationPage() {
           />
           <span>
             I agree to the{" "}
-            <Link href="/about#values" className="text-light-primary underline">
+            <Link href="/terms" className="text-light-primary underline">
               Terms &amp; Conditions
             </Link>{" "}
             and{" "}
-            <Link href="/about#values" className="text-light-primary underline">
+            <Link href="/privacy" className="text-light-primary underline">
               Privacy Policy
             </Link>
-            .
+            . These preview notices are drafts, not final production policies.
           </span>
         </label>
 

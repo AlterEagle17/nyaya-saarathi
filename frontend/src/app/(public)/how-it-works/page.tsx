@@ -21,7 +21,7 @@ const WORKFLOW_STEPS = [
     icon: Handshake,
     title: "Connect with an Advocate",
     description:
-      "An advocate reviews your request details, evaluates Stage 1 conversation and Stage 2 case acceptance, and guides you on the next steps.",
+      "An advocate may review your request and decide whether to begin a conversation. A separate case-engagement decision follows only if both sides choose to proceed.",
   },
   {
     step: 4,
@@ -88,7 +88,8 @@ export default function HowItWorksPage() {
                 Start by exploring general legal guides or asking our guest assistant a
                 basic question. When you are ready for personal assistance, create an
                 account to submit a structured legal request, share supporting records
-                securely, and track your matter with an advocate.
+                through the planned secure workflow, and track your matter with an
+                advocate. Account and request services are not connected in this preview.
               </p>
             </div>
             <div>
@@ -111,9 +112,9 @@ export default function HowItWorksPage() {
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 Receive well-organized legal requests with clear context before your
-                first consultation. Complete Bar Council verification in your portal,
-                review submitted details, and keep every matter&apos;s progress
-                structured in one place.
+                first consultation. Review submitted details and keep each matter&apos;s
+                progress structured in one place. Verification and request services are
+                not connected in this preview.
               </p>
             </div>
             <div>

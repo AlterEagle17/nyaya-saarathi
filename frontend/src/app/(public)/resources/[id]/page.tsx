@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, Eye, Info } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { MOCK_RESOURCES, findResourceById } from "@/features/resources/mock-data";
@@ -10,6 +11,8 @@ export default async function ResourceDetailPage({
 }) {
   const { id } = await params;
   const resource = findResourceById(id);
+  if (!resource) notFound();
+
   const related = MOCK_RESOURCES.filter((r) => r.id !== resource.id).slice(0, 2);
 
   return (

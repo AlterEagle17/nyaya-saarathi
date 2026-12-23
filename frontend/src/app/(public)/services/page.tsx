@@ -22,7 +22,7 @@ const SERVICES = [
     icon: UserSearch,
     title: "Advocate Connection",
     description:
-      "Connect with Bar Council-verified advocates who can review your submitted legal request and guide you on appropriate procedural next steps.",
+      "Explore advocate profiles and prepare to request a professional review. Advocate search and verification are demonstration-only in this build.",
     href: "/how-it-works",
   },
   {

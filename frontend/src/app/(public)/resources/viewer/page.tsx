@@ -28,6 +28,28 @@ function OnlinePdfViewerContent() {
   const [previewLoading, setPreviewLoading] = React.useState(false);
   const [downloadFeedback, setDownloadFeedback] = React.useState(false);
 
+  if (!resource) {
+    return (
+      <div className="py-gutter-lg">
+        <div className="max-w-3xl mx-auto px-gutter-md space-y-gutter-md">
+          <h1 className="font-headline text-headline-lg text-light-on-background dark:text-dark-on-background">
+            Resource not found
+          </h1>
+          <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            This resource is unavailable or the link is invalid.
+          </p>
+          <Link
+            href="/resources"
+            className="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary hover:underline"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Back to Resources</span>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   const related = MOCK_RESOURCES.filter((r) => r.id !== resource.id).slice(0, 2);
 
   return (

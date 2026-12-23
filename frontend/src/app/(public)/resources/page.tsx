@@ -126,6 +126,7 @@ export default function ResourcesPage() {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
+                  aria-pressed={active}
                   className={
                     active
                       ? "px-3 py-1.5 rounded bg-light-primary dark:bg-cta text-light-on-primary font-label text-label-sm cursor-pointer"

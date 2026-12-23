@@ -9,36 +9,40 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { EmptyState } from "@/components/common/EmptyState";
-import { MOCK_RESOURCES } from "@/features/resources/mock-data";
+import {
+  MOCK_RESOURCES,
+  RESOURCE_CATEGORIES,
+} from "@/features/resources/mock-data";
+import { searchResources } from "@/features/resources/search";
 
 function ResourceSearchContent() {
   const searchParams = useSearchParams();
   const [query, setQuery] = React.useState(searchParams.get("q") ?? "");
+  const [category, setCategory] = React.useState(
+    searchParams.get("category") ?? "All Categories"
+  );
   const [docType, setDocType] = React.useState("All Document Types");
-  const [sortBy, setSortBy] = React.useState("newest");
-  const [forceEmpty, setForceEmpty] = React.useState(false);
+  const [sortBy, setSortBy] = React.useState<"newest" | "title">("newest");
+
+  React.useEffect(() => {
+    setQuery(searchParams.get("q") ?? "");
+    setCategory(searchParams.get("category") ?? "All Categories");
+  }, [searchParams]);
 
   const filtered = React.useMemo(() => {
-    if (forceEmpty) return [];
-    const q = query.trim().toLowerCase();
-    const list = MOCK_RESOURCES.filter((item) => {
-      const matchesType =
-        docType === "All Document Types" || item.docType === docType;
-      const matchesQuery =
-        !q ||
-        item.title.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q) ||
-        item.summary.toLowerCase().includes(q);
-      return matchesType && matchesQuery;
+    return searchResources(MOCK_RESOURCES, {
+      query,
+      category,
+      docType,
+      sortBy,
     });
-    return sortBy === "popular" ? [...list].reverse() : list;
-  }, [query, docType, sortBy, forceEmpty]);
+  }, [query, category, docType, sortBy]);
 
   const clearAll = () => {
     setQuery("");
+    setCategory("All Categories");
     setDocType("All Document Types");
     setSortBy("newest");
-    setForceEmpty(false);
   };
 
   return (
@@ -62,7 +66,7 @@ function ResourceSearchContent() {
         </h1>
 
         <div className="p-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border grid grid-cols-1 md:grid-cols-12 gap-gutter-sm">
-          <div className="md:col-span-6 relative">
+          <div className="md:col-span-4 relative">
             <Search
               className="h-4 w-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2"
               aria-hidden="true"
@@ -70,14 +74,22 @@ function ResourceSearchContent() {
             <Input
               type="search"
               value={query}
-              onChange={(e) => {
-                setForceEmpty(false);
-                setQuery(e.target.value);
-              }}
+              onChange={(e) => setQuery(e.target.value)}
               placeholder="Search Consumer, Tenancy, FIR, RERA..."
               aria-label="Search legal resources"
               className="pl-9"
             />
+          </div>
+          <div className="md:col-span-2">
+            <Select
+              aria-label="Filter by legal category"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            >
+              {RESOURCE_CATEGORIES.map((item) => (
+                <option key={item}>{item}</option>
+              ))}
+            </Select>
           </div>
           <div className="md:col-span-3">
             <Select
@@ -95,10 +107,13 @@ function ResourceSearchContent() {
             <Select
               aria-label="Sort results"
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                if (value === "newest" || value === "title") setSortBy(value);
+              }}
             >
               <option value="newest">Sort: Newest First</option>
-              <option value="popular">Sort: Most Popular</option>
+              <option value="title">Sort: Title A–Z</option>
             </Select>
           </div>
         </div>
@@ -107,13 +122,6 @@ function ResourceSearchContent() {
           <p className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Showing {filtered.length} matching resources
           </p>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setForceEmpty((prev) => !prev)}
-          >
-            {forceEmpty ? "Show Sample Results" : "Preview Empty Search State"}
-          </Button>
         </div>
 
         {filtered.length === 0 ? (

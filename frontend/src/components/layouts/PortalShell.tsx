@@ -33,6 +33,10 @@ export function PortalShell({
   if (pathname.endsWith("/document-viewer")) {
     return (
       <div className="min-h-screen bg-light-background dark:bg-dark-background">
+        <p className="bg-tertiary-95 px-gutter-md py-2 text-center font-label text-label-sm text-on-accent">
+          Demo preview: sample content only; document services are not connected. Do not
+          enter confidential information.
+        </p>
         {children}
       </div>
     );
@@ -108,6 +112,13 @@ export function PortalShell({
         </header>
 
         <main className="flex-1 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto">
+          <p
+            role="note"
+            className="mb-gutter-md rounded border border-accent/40 bg-tertiary-95 px-gutter-md py-2 font-label text-label-sm text-on-accent"
+          >
+            Demo preview: sample content only. Authentication, storage, messaging, and AI
+            are not connected; do not enter confidential information.
+          </p>
           {children}
         </main>
       </div>

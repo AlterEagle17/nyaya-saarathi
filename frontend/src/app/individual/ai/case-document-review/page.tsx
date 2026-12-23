@@ -176,8 +176,8 @@ export default function CaseDocumentReviewPage() {
               <span>Version Locked &amp; Approved (Demo Preview)</span>
             </div>
             <p className="font-body text-body-sm">
-              You can now compare recommended Bar Council-verified advocates and send a
-              Stage 1 conversation request.
+              This demo shows a possible next step. Advocate matching and conversation
+              requests are not connected in this preview.
             </p>
             <Link
               href="/individual/find-advocate"

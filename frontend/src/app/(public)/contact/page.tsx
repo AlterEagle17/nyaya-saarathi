@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckCircle2, HelpCircle, Mail, MapPin, Phone } from "lucide-react";
+import { CheckCircle2, HelpCircle, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,11 +9,11 @@ import { Textarea } from "@/components/ui/textarea";
 const FAQS = [
   {
     q: "Can I ask for formal legal advice here?",
-    a: "The contact form is for general platform support. For case-specific review, please create an account and submit a legal request.",
+    a: "No. This preview does not provide legal advice or accept legal requests. Do not enter case details in the form.",
   },
   {
     q: "How do advocates join Nyaya Saarathi?",
-    a: "Advocates can register via Get Started and then complete Bar Council verification inside the Advocate portal.",
+    a: "The advocate registration and verification workflow is planned but is not connected in this preview.",
   },
   {
     q: "Where can I read general legal guides?",
@@ -48,7 +48,8 @@ export default function ContactPage() {
           </h1>
           <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Have a question about Nyaya Saarathi, advocate onboarding, or platform
-            support? Send us a message using the form below.
+            support? The form below demonstrates the interface only; messages are not
+            delivered to a support team.
           </p>
         </div>
 
@@ -146,27 +147,9 @@ export default function ContactPage() {
                   <Mail className="h-5 w-5 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true" />
                   <div>
                     <p className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                      Email
+                      Support email
                     </p>
-                    <p>[Official Support Email Placeholder]</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Phone className="h-5 w-5 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true" />
-                  <div>
-                    <p className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                      Phone
-                    </p>
-                    <p>[Official Phone Number Placeholder]</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true" />
-                  <div>
-                    <p className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                      Location
-                    </p>
-                    <p>[Registered Office Address Placeholder, India]</p>
+                    <p>Not configured for this preview</p>
                   </div>
                 </li>
               </ul>

@@ -179,8 +179,6 @@ export const MOCK_RESOURCES: LegalResource[] = [
   },
 ];
 
-export function findResourceById(id?: string | null): LegalResource {
-  return (
-    MOCK_RESOURCES.find((item) => item.id === id) ?? MOCK_RESOURCES[0]!
-  );
+export function findResourceById(id?: string | null): LegalResource | undefined {
+  return MOCK_RESOURCES.find((item) => item.id === id);
 }

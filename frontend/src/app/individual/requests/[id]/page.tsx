@@ -84,9 +84,9 @@ export default async function RequestDetailsPage({
 
         <aside className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-gutter-sm">
           <h3 className="font-title text-title-md">Assigned Advocate</h3>
-          <p className="font-title text-title-md">Adv. Rajesh Kulkarni</p>
+          <p className="font-title text-title-md">Sample Advocate Profile</p>
           <p className="font-body text-body-sm text-light-on-surface-variant">
-            Bar Council Verified • Property &amp; RERA
+            Property &amp; RERA • example content; credentials not verified
           </p>
           <p className="font-body text-body-sm">
             Next Video Hearing Prep: Tomorrow, 11:00 AM

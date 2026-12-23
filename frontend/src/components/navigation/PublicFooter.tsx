@@ -9,8 +9,7 @@ export function PublicFooter() {
           <div className="md:col-span-5 flex flex-col gap-gutter-md">
             <Logo href="/" compact />
             <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-sm">
-              An Indian digital legal assistance platform bringing legal information,
-              advocate connection, and organized matter management together.
+              A frontend preview of a planned Indian digital legal-assistance platform.
             </p>
           </div>
 
@@ -69,10 +68,18 @@ export function PublicFooter() {
             <ul className="flex flex-col gap-gutter-xs">
               <li>
                 <Link
-                  href="/about#values"
+                  href="/privacy"
                   className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change"
                 >
-                  Privacy &amp; Confidentiality Principles
+                  Privacy Notice (Preview)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terms"
+                  className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change"
+                >
+                  Terms of Use (Preview)
                 </Link>
               </li>
               <li>

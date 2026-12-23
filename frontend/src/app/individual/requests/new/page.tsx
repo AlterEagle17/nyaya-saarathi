@@ -55,15 +55,15 @@ export default function SubmitLegalRequestPage() {
               Change
             </Link>
           </div>
-          <p className="font-title text-title-md">Adv. Meera Deshmukh</p>
+          <p className="font-title text-title-md">Sample Advocate Profile</p>
           <p className="font-body text-body-sm text-light-on-surface-variant">
-            Bar Council Verified • Consumer &amp; Civil Law • Bengaluru • 11 Years Experience
+            Consumer &amp; Civil Law • Bengaluru • example content; credentials not verified
           </p>
         </section>
 
         <section className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-2">
           <div className="flex items-center justify-between">
-            <h3 className="font-title text-title-md">Approved Case Document</h3>
+            <h3 className="font-title text-title-md">Sample Case Document</h3>
             <Link
               href="/individual/ai/case-document-review"
               className="font-label text-label-sm text-light-primary hover:underline"
@@ -73,7 +73,7 @@ export default function SubmitLegalRequestPage() {
           </div>
           <div className="flex items-center gap-2">
             <span className="font-label text-label-sm">DOC-NS-2026-0148</span>
-            <StatusBadge label="Version 1.2 Approved" tone="success" />
+            <StatusBadge label="Demo Version 1.2" tone="neutral" />
           </div>
           <p className="font-body text-body-sm text-light-on-surface-variant">
             Defective Home Appliance &amp; Warranty Refusal • Consumer Protection

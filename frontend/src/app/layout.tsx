@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | Nyaya Saarathi",
   },
   description:
-    "Indian digital legal assistance platform connecting individuals with Bar Council-verified advocates, legal resources, and structured matter workflows.",
+    "An Indian legal-assistance platform preview for general legal information, advocate discovery, and organized matter workflows.",
 };
 
 export default function RootLayout({

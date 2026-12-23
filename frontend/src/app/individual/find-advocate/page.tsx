@@ -49,22 +49,22 @@ export default function FindAdvocatePage() {
           <div className="flex items-center gap-2">
             <BadgeCheck className="h-4 w-4 text-light-primary" aria-hidden="true" />
             <span className="font-label text-label-sm text-light-primary">
-              Matching Based on Approved Case Document
+              Sample Recommendation — Demo Data
             </span>
           </div>
           <h2 className="font-title text-title-md">
             Defective Home Appliance &amp; Warranty Refusal (DOC-NS-2026-0148 • v1.2)
           </h2>
           <p className="font-body text-body-sm text-light-on-surface-variant">
-            Showing Bar Council Verified &amp; Admin-Approved advocates only. Unverified
-            or rejected advocates cannot appear in search or receive legal requests.
+            These example profiles and recommendations are not connected to a live
+            directory. No advocate verification or request delivery is performed.
           </p>
         </div>
         <Link
           href="/individual/ai/case-document-review"
           className="px-4 py-2 rounded border border-light-border font-label text-label-sm hover:border-light-primary shrink-0"
         >
-          View Approved Document
+          View Sample Document
         </Link>
       </section>
 
@@ -120,7 +120,7 @@ export default function FindAdvocatePage() {
                     </span>
                     <div>
                       <h3 className="font-title text-title-md">{adv.name}</h3>
-                      <StatusBadge label="Bar Council Verified" tone="success" />
+                      <StatusBadge label="Sample Profile" tone="neutral" />
                     </div>
                   </div>
                   {adv.topMatch ? <StatusBadge label="Top Match" tone="gold" /> : null}
@@ -193,7 +193,7 @@ export default function FindAdvocatePage() {
         open={Boolean(activeProfile)}
         onClose={() => setActiveProfile(null)}
         title={activeProfile?.name ?? "Advocate Profile"}
-        description="Bar Council Enrolment Verified • Admin-Approved"
+        description="Sample profile • credentials have not been verified"
       >
         {activeProfile ? (
           <div className="space-y-gutter-md font-body text-body-sm">

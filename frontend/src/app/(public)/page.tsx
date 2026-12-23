@@ -43,28 +43,28 @@ const SERVICES = [
     icon: FileText,
     title: "Legal Request Submission",
     description:
-      "Outline your legal concern and supporting details in a structured format prepared for professional review.",
+      "Preview the planned structured request flow. Submission and professional review are not connected.",
     href: "/how-it-works",
   },
   {
     icon: UserSearch,
     title: "Advocate Connection",
     description:
-      "Connect with advocates who can review your submitted request and guide you on the next steps.",
+      "Preview sample advocate discovery. Profiles, verification, and requests are not connected.",
     href: "/services",
   },
   {
     icon: Briefcase,
     title: "Case Management",
     description:
-      "Keep matter records, timelines, and case-related notes organized in one dedicated workspace.",
+      "Preview a sample workspace for matter records and timelines; no data is saved to a case service.",
     href: "/how-it-works",
   },
   {
     icon: Bot,
     title: "AI Legal Information Assistant",
     description:
-      "Explore general legal concepts and procedural information through an accessible conversational assistant.",
+      "Preview the assistant interface. AI responses and retrieval services are not connected.",
     href: "/resources",
   },
 ];
@@ -74,25 +74,25 @@ const STEPS = [
     step: 1,
     title: "Create an Account",
     description:
-      "Set up your profile as an individual seeking legal support or as an advocate.",
+      "The planned experience includes individual and advocate profiles; registration is not active in this preview.",
   },
   {
     step: 2,
     title: "Submit a Legal Request",
     description:
-      "Share the key context of your legal matter in a clear, organized request.",
+      "A future request flow will collect key context in an organized format.",
   },
   {
     step: 3,
     title: "Lawyer Reviews the Request",
     description:
-      "An advocate reviews the submitted details to understand how they can assist.",
+      "The planned workflow allows an advocate to review a submitted request.",
   },
   {
     step: 4,
     title: "Manage Your Legal Matter",
     description:
-      "Keep matter updates, documents, and next steps structured in one place.",
+      "A future workspace will organize matter updates, documents, and next steps.",
   },
 ];
 
@@ -107,7 +107,7 @@ export default function HomePage() {
               <div className="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-border dark:border-dark-border">
                 <span className="w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true" />
                 <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-                  Indian Legal Assistance Platform
+                  Frontend Preview • Indian Legal Assistance Concept
                 </span>
               </div>
 
@@ -116,8 +116,8 @@ export default function HomePage() {
               </h1>
 
               <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
-                Connect with legal professionals, explore legal information, and manage
-                your legal matters through one organized platform.
+                Explore sample legal information, advocate discovery, and matter
+                management screens for a planned legal-assistance platform.
               </p>
 
               <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
@@ -309,7 +309,8 @@ export default function HomePage() {
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
                   Looking for legal assistance? Explore the platform, submit your legal
-                  request, and connect with verified advocates.
+                  request, and explore advocate profiles. Verification is not active in
+                  this preview.
                 </p>
               </div>
               <div>
