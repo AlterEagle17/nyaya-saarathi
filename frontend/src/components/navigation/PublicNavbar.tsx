@@ -23,7 +23,7 @@ export function PublicNavbar() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 bg-ivory/95 backdrop-blur-sm border-b border-ink/15">
+    <header className="fixed top-0 inset-x-0 w-full z-40 bg-ivory border-b border-ink/15">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="flex items-center justify-between h-20 gap-6">
           {/* Brand */}

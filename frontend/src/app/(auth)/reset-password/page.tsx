@@ -57,25 +57,25 @@ export default function ResetPasswordPage() {
           className="border border-ink/15 rounded-sm overflow-hidden bg-ivory"
         >
           {/* Top Ink Security Header Band */}
-          <div className="bg-ink text-ivory p-7 sm:p-8 flex items-start gap-4">
-            <div className="w-12 h-12 rounded-sm bg-lime text-ink flex items-center justify-center shrink-0">
-              <KeyRound className="h-6 w-6" aria-hidden="true" />
+          <div className="bg-ink text-ivory px-6 py-5 flex items-center gap-4">
+            <div className="w-10 h-10 rounded-sm bg-lime text-ink flex items-center justify-center shrink-0">
+              <KeyRound className="h-5 w-5" aria-hidden="true" />
             </div>
-            <div className="flex flex-col gap-1">
-              <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-ivory">
+            <div className="flex flex-col gap-0.5">
+              <h1 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ivory">
                 Create a new password.
               </h1>
-              <p className="text-sm text-ivory/75">
+              <p className="text-xs sm:text-sm text-ivory/75">
                 Choose a strong password to keep your account secure.
               </p>
             </div>
           </div>
 
           {/* Form Area */}
-          <div className="p-7 sm:p-8 flex flex-col gap-5">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+          <div className="p-5 sm:p-6 flex flex-col gap-4">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-3.5" noValidate>
               {/* New Password */}
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1">
                 <label
                   htmlFor="rp-pwd"
                   className="text-xs font-semibold uppercase tracking-wide text-ink/80"
@@ -98,7 +98,7 @@ export default function ResetPasswordPage() {
                     }}
                     placeholder="Create a strong password"
                     aria-invalid={pwdError ? "true" : undefined}
-                    className="w-full h-11 pl-10 pr-11 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
+                    className="w-full h-10 pl-10 pr-11 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
                   />
                   <button
                     type="button"
@@ -122,7 +122,7 @@ export default function ResetPasswordPage() {
               </div>
 
               {/* Strength Indicator */}
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-ink/65">Password strength</span>
                   <span
@@ -165,7 +165,7 @@ export default function ResetPasswordPage() {
               </div>
 
               {/* Requirement Checklist */}
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3.5 rounded-sm border border-ink/15 bg-ivory text-xs">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-3 rounded-sm border border-ink/15 bg-ivory text-xs">
                 {[
                   { label: "At least 8 characters", met: hasLen },
                   { label: "Upper & lowercase", met: hasCase },
@@ -180,9 +180,9 @@ export default function ResetPasswordPage() {
                     )}
                   >
                     {req.met ? (
-                      <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     ) : (
-                      <Circle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <Circle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     )}
                     <span>{req.label}</span>
                   </li>
@@ -190,7 +190,7 @@ export default function ResetPasswordPage() {
               </ul>
 
               {/* Confirm New Password */}
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1">
                 <label
                   htmlFor="rp-confirm"
                   className="text-xs font-semibold uppercase tracking-wide text-ink/80"
@@ -213,7 +213,7 @@ export default function ResetPasswordPage() {
                     }}
                     placeholder="Re-enter new password"
                     aria-invalid={confirmError ? "true" : undefined}
-                    className="w-full h-11 pl-10 pr-11 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
+                    className="w-full h-10 pl-10 pr-11 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
                   />
                   <button
                     type="button"
@@ -238,17 +238,17 @@ export default function ResetPasswordPage() {
 
               <button
                 type="submit"
-                className="w-full h-12 mt-1 inline-flex items-center justify-center gap-2 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors cursor-pointer"
+                className="w-full h-11 mt-1 inline-flex items-center justify-center gap-2 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors cursor-pointer"
               >
                 <span>Reset Password</span>
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               </button>
             </form>
 
-            <div className="pt-4 border-t border-ink/15 text-center">
+            <div className="pt-3 border-t border-ink/15 text-center">
               <Link
                 href="/login"
-                className="text-sm font-semibold text-cobalt hover:underline"
+                className="text-xs sm:text-sm font-semibold text-cobalt hover:underline"
               >
                 Return to Login
               </Link>
@@ -259,17 +259,17 @@ export default function ResetPasswordPage() {
         <section
           role="status"
           aria-label="Password Updated"
-          className="border border-ink/15 rounded-sm bg-ivory p-8 sm:p-10 flex flex-col items-center text-center gap-6"
+          className="border border-ink/15 rounded-sm bg-ivory p-8 flex flex-col items-center text-center gap-5"
         >
-          <div className="w-16 h-16 rounded-sm bg-lime border border-ink/15 flex items-center justify-center text-ink">
-            <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
+          <div className="w-14 h-14 rounded-sm bg-lime border border-ink/15 flex items-center justify-center text-ink">
+            <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
           </div>
 
-          <div className="flex flex-col gap-2">
-            <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-ink">
+          <div className="flex flex-col gap-1.5">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-ink">
               Password updated.
             </h1>
-            <p className="text-sm sm:text-base text-ink/70 leading-relaxed">
+            <p className="text-sm text-ink/70 leading-relaxed">
               Your password has passed local validation. Actual password updates
               require an active Supabase Auth recovery session.
             </p>
@@ -277,7 +277,7 @@ export default function ResetPasswordPage() {
 
           <Link
             href="/login"
-            className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors"
+            className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors"
           >
             <span>Continue to Login</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

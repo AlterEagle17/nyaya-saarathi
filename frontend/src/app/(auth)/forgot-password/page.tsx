@@ -24,21 +24,21 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto flex flex-col items-center text-center gap-7">
+    <div className="w-full max-w-md mx-auto flex flex-col items-center text-center gap-5">
       {!sentEmail ? (
         <section
           aria-label="Forgot Password"
-          className="w-full flex flex-col items-center gap-6"
+          className="w-full flex flex-col items-center gap-5"
         >
-          <div className="w-20 h-20 rounded-sm bg-lime border border-ink/15 flex items-center justify-center text-ink">
-            <Mail className="h-9 w-9" aria-hidden="true" />
+          <div className="w-16 h-16 rounded-sm bg-lime border border-ink/15 flex items-center justify-center text-ink">
+            <Mail className="h-7 w-7" aria-hidden="true" />
           </div>
 
-          <div className="flex flex-col gap-2">
-            <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-ink">
+          <div className="flex flex-col gap-1.5">
+            <h1 className="font-display text-3xl font-bold tracking-[-0.025em] text-ink">
               Forgot your password?
             </h1>
-            <p className="text-sm sm:text-base text-ink/70 leading-relaxed">
+            <p className="text-sm text-ink/70 leading-relaxed">
               It happens. Enter your registered email address and we&apos;ll help you
               regain access.
             </p>
@@ -46,10 +46,10 @@ export default function ForgotPasswordPage() {
 
           <form
             onSubmit={handleSubmit}
-            className="w-full flex flex-col gap-4 text-left pt-2 border-t border-ink/15"
+            className="w-full flex flex-col gap-4 text-left pt-3 border-t border-ink/15"
             noValidate
           >
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <label
                 htmlFor="fp-email"
                 className="text-xs font-semibold uppercase tracking-wide text-ink/80"
@@ -72,7 +72,7 @@ export default function ForgotPasswordPage() {
                   }}
                   placeholder="Enter your registered email"
                   aria-invalid={error ? "true" : undefined}
-                  className="w-full h-12 pl-10 pr-4 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
+                  className="w-full h-11 pl-10 pr-4 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
                 />
               </div>
               {error ? (
@@ -84,14 +84,14 @@ export default function ForgotPasswordPage() {
 
             <button
               type="submit"
-              className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors cursor-pointer"
+              className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors cursor-pointer"
             >
               <span>Send Reset Link</span>
               <Send className="h-4 w-4" aria-hidden="true" />
             </button>
           </form>
 
-          <p className="text-sm text-ink/70 pt-2">
+          <p className="text-sm text-ink/70">
             Remember your password?{" "}
             <Link
               href="/login"
@@ -105,28 +105,27 @@ export default function ForgotPasswordPage() {
         <section
           role="status"
           aria-label="Reset Link Sent"
-          className="w-full flex flex-col items-center gap-6"
+          className="w-full flex flex-col items-center gap-5"
         >
-          <div className="w-20 h-20 rounded-sm bg-ink text-lime flex items-center justify-center">
-            <MailCheck className="h-9 w-9" aria-hidden="true" />
+          <div className="w-16 h-16 rounded-sm bg-ink text-lime flex items-center justify-center">
+            <MailCheck className="h-7 w-7" aria-hidden="true" />
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             <h1 className="font-display text-3xl font-bold tracking-[-0.025em] text-ink">
               Check your inbox.
             </h1>
-            <p className="text-sm sm:text-base text-ink/70 leading-relaxed">
+            <p className="text-sm text-ink/70 leading-relaxed">
               We have prepared a password reset link for{" "}
               <strong className="text-ink">{sentEmail}</strong>. Follow the link in
-              your email to set a new password. (Frontend demo preview — email
-              delivery connects to Supabase Auth.)
+              your email to set a new password.
             </p>
           </div>
 
-          <div className="w-full flex flex-col gap-3">
+          <div className="w-full flex flex-col gap-2.5">
             <Link
               href="/login"
-              className="w-full h-12 inline-flex items-center justify-center rounded-sm bg-ink text-ivory text-sm font-semibold hover:bg-cobalt transition-colors"
+              className="w-full h-11 inline-flex items-center justify-center rounded-sm bg-ink text-ivory text-sm font-semibold hover:bg-cobalt transition-colors"
             >
               Return to Login
             </Link>

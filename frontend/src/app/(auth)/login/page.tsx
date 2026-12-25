@@ -40,25 +40,25 @@ export default function LoginPage() {
 
   return (
     <div className="w-full max-w-7xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Column (6 cols): Primary Login Form */}
         <section
           aria-label="Sign in to Nyaya Saarathi"
-          className="lg:col-span-6 flex flex-col gap-7 lg:pr-6"
+          className="lg:col-span-6 flex flex-col gap-5 lg:pr-4"
         >
-          <div className="flex flex-col items-start gap-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-lime text-ink">
+          <div className="flex flex-col items-start gap-2.5">
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-sm bg-lime text-ink">
               <span className="w-1.5 h-1.5 rounded-sm bg-ink shrink-0" aria-hidden="true" />
               <span className="text-[11px] font-semibold uppercase tracking-[0.1em]">
                 Account Sign In
               </span>
             </div>
 
-            <div className="flex flex-col gap-2">
-              <h1 className="font-display font-bold text-3xl sm:text-4xl tracking-[-0.025em] leading-[1.12] text-ink">
+            <div className="flex flex-col gap-1">
+              <h1 className="font-display font-bold text-3xl sm:text-4xl tracking-[-0.025em] leading-[1.1] text-ink">
                 Welcome back.
               </h1>
-              <p className="text-sm sm:text-base text-ink/70 leading-relaxed">
+              <p className="text-sm text-ink/70 leading-relaxed">
                 Sign in to continue to your Nyaya Saarathi workspace.
               </p>
             </div>
@@ -67,27 +67,26 @@ export default function LoginPage() {
           {demoNotice ? (
             <div
               role="status"
-              className="p-4 rounded-sm bg-lime/40 border border-ink/20 flex items-start gap-2.5"
+              className="p-3 rounded-sm bg-lime/40 border border-ink/20 flex items-start gap-2"
             >
               <CheckCircle2
-                className="h-5 w-5 text-ink shrink-0 mt-0.5"
+                className="h-4 w-4 text-ink shrink-0 mt-0.5"
                 aria-hidden="true"
               />
-              <div className="space-y-2 text-xs sm:text-sm text-ink leading-relaxed">
+              <div className="space-y-1 text-xs text-ink leading-relaxed">
                 <p>
-                  <strong>Frontend Demo Notice:</strong> Live authentication will
-                  connect to Supabase Auth in the integration phase. No session was
-                  created.
+                  <strong>Frontend Demo Notice:</strong> Live authentication connects
+                  to Supabase Auth in integration. No session was created.
                 </p>
-                <div className="flex flex-wrap gap-3 text-xs font-semibold text-cobalt">
+                <div className="flex flex-wrap gap-3 font-semibold text-cobalt">
                   <Link href="/individual/dashboard" className="hover:underline">
-                    Preview Individual Portal →
+                    Individual Portal →
                   </Link>
                   <Link href="/advocate/dashboard" className="hover:underline">
-                    Preview Advocate Portal →
+                    Advocate Portal →
                   </Link>
                   <Link href="/admin/dashboard" className="hover:underline">
-                    Preview Admin Portal →
+                    Admin Portal →
                   </Link>
                 </div>
               </div>
@@ -96,11 +95,11 @@ export default function LoginPage() {
 
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col gap-5 pt-2 border-t border-ink/15"
+            className="flex flex-col gap-4 pt-3 border-t border-ink/15"
             noValidate
           >
             {/* Email Address */}
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <label
                 htmlFor="login-email"
                 className="text-xs font-semibold uppercase tracking-wide text-ink/80"
@@ -124,7 +123,7 @@ export default function LoginPage() {
                   }}
                   placeholder="Enter your email address"
                   aria-invalid={emailError ? "true" : undefined}
-                  className="w-full h-12 pl-10 pr-4 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
+                  className="w-full h-11 pl-10 pr-4 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
                 />
               </div>
               {emailError ? (
@@ -135,7 +134,7 @@ export default function LoginPage() {
             </div>
 
             {/* Password */}
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <label
                 htmlFor="login-password"
                 className="text-xs font-semibold uppercase tracking-wide text-ink/80"
@@ -159,7 +158,7 @@ export default function LoginPage() {
                   }}
                   placeholder="Enter your password"
                   aria-invalid={passwordError ? "true" : undefined}
-                  className="w-full h-12 pl-10 pr-11 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
+                  className="w-full h-11 pl-10 pr-11 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
                 />
                 <button
                   type="button"
@@ -183,8 +182,8 @@ export default function LoginPage() {
             </div>
 
             {/* Remember Me & Forgot Password */}
-            <div className="flex items-center justify-between gap-3 pt-1">
-              <label className="inline-flex items-center gap-2.5 cursor-pointer">
+            <div className="flex items-center justify-between gap-3">
+              <label className="inline-flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={remember}
@@ -204,7 +203,7 @@ export default function LoginPage() {
             {/* Sign In Button */}
             <button
               type="submit"
-              className="w-full h-12 mt-2 inline-flex items-center justify-center gap-2 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt transition-colors cursor-pointer"
+              className="w-full h-11 mt-1 inline-flex items-center justify-center gap-2 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt transition-colors cursor-pointer"
             >
               <span>Sign In</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -212,7 +211,7 @@ export default function LoginPage() {
           </form>
 
           {/* Create Account Link */}
-          <div className="pt-5 border-t border-ink/15 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-3.5 border-t border-ink/15 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-ink/75">
               New to Nyaya Saarathi?{" "}
               <Link
@@ -232,19 +231,19 @@ export default function LoginPage() {
           className="lg:col-span-6 flex flex-col border border-ink/15 rounded-sm overflow-hidden"
         >
           {/* Upper Ink Block */}
-          <div className="bg-ink text-ivory p-8 sm:p-10 flex flex-col gap-5">
-            <div className="inline-flex items-center gap-2 self-start px-2.5 py-1 rounded-sm bg-lime text-ink">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+          <div className="bg-ink text-ivory p-6 sm:p-7 flex flex-col gap-3.5">
+            <div className="inline-flex items-center gap-2 self-start px-2.5 py-0.5 rounded-sm bg-lime text-ink">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="text-[11px] font-semibold uppercase tracking-[0.08em]">
                 Protected Workspace
               </span>
             </div>
 
-            <h2 className="font-display font-bold text-2xl sm:text-3xl leading-[1.2] tracking-[-0.02em] text-ivory">
+            <h2 className="font-display font-bold text-xl sm:text-2xl leading-[1.2] tracking-[-0.02em] text-ivory">
               Structured legal assistance for citizens and advocates across India.
             </h2>
 
-            <p className="text-sm sm:text-base text-ivory/75 leading-relaxed">
+            <p className="text-xs sm:text-sm text-ivory/75 leading-relaxed">
               Sign in to review active legal requests, explore plain-language guides, and
               communicate securely with verified legal professionals.
             </p>
@@ -252,27 +251,27 @@ export default function LoginPage() {
 
           {/* Lower Structured Two-Column Audience Index on Ivory */}
           <div className="bg-ivory grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-ink/15 border-t border-ink/15">
-            <div className="p-6 sm:p-7 flex flex-col gap-2">
+            <div className="p-5 flex flex-col gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">
                 01 / Individuals
               </span>
-              <h3 className="font-display font-bold text-base text-ink">
+              <h3 className="font-display font-bold text-sm text-ink">
                 Legal Guidance &amp; Requests
               </h3>
-              <p className="text-xs sm:text-sm text-ink/70 leading-relaxed">
+              <p className="text-xs text-ink/70 leading-relaxed">
                 Track submitted matters, access saved legal resources, and connect with
                 verified counsel.
               </p>
             </div>
 
-            <div className="p-6 sm:p-7 flex flex-col gap-2">
+            <div className="p-5 flex flex-col gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">
                 02 / Advocates
               </span>
-              <h3 className="font-display font-bold text-base text-ink">
+              <h3 className="font-display font-bold text-sm text-ink">
                 Matter &amp; Client Portal
               </h3>
-              <p className="text-xs sm:text-sm text-ink/70 leading-relaxed">
+              <p className="text-xs text-ink/70 leading-relaxed">
                 Respond to incoming requests, manage case documents, and maintain your
                 Bar-verified profile.
               </p>
@@ -280,7 +279,7 @@ export default function LoginPage() {
           </div>
 
           {/* Trust Footer Strip */}
-          <div className="px-6 sm:px-7 py-4 border-t border-ink/15 bg-ivory flex items-center justify-between gap-4 text-xs text-ink/65">
+          <div className="px-5 py-3 border-t border-ink/15 bg-ivory flex items-center justify-between gap-4 text-xs text-ink/65">
             <span>Your account. Your information. Protected.</span>
             <span className="font-medium text-ink">Nyaya Saarathi</span>
           </div>
