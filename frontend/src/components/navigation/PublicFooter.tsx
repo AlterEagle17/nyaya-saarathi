@@ -1,43 +1,46 @@
 import Link from "next/link";
-import { Logo } from "@/components/common/Logo";
+import { Scale } from "lucide-react";
 
 export function PublicFooter() {
   return (
-    <footer className="bg-light-background dark:bg-dark-background border-t border-light-border dark:border-dark-border pt-section-sm pb-24">
-      <div className="max-w-7xl mx-auto px-gutter-md sm:px-page-margin lg:px-gutter-xl flex flex-col gap-gutter-xl">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-border dark:border-dark-border">
-          <div className="md:col-span-5 flex flex-col gap-gutter-md">
-            <Logo href="/" compact />
-            <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-sm">
-              A frontend preview of a planned Indian digital legal-assistance platform.
+    <footer id="contact" className="bg-white border-t border-line pt-14 pb-24">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-line">
+          <div className="md:col-span-5 flex flex-col gap-4">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded-xl"
+            >
+              <span className="w-9 h-9 rounded-xl ai-gradient flex items-center justify-center text-white shrink-0">
+                <Scale className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="font-display font-bold text-lg text-ink">
+                Nyaya Saarathi
+              </span>
+            </Link>
+            <p className="text-sm text-muted max-w-sm leading-relaxed">
+              An Indian digital legal assistance platform bringing legal information,
+              advocate connection, and organized matter management together.
             </p>
           </div>
 
-          <div className="md:col-span-3 flex flex-col gap-gutter-sm">
-            <h3 className="font-title text-title-md text-light-on-background dark:text-dark-on-background">
-              Platform
-            </h3>
-            <ul className="flex flex-col gap-gutter-xs">
+          <div className="md:col-span-3 flex flex-col gap-3">
+            <h3 className="font-display font-bold text-sm text-ink">Platform</h3>
+            <ul className="flex flex-col gap-2 text-sm text-muted">
               <li>
-                <Link
-                  href="/about"
-                  className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change"
-                >
+                <Link href="/about" className="hover:text-electric transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services"
-                  className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change"
-                >
+                <Link href="/services" className="hover:text-electric transition-colors">
                   Services
                 </Link>
               </li>
               <li>
                 <Link
                   href="/how-it-works"
-                  className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change"
+                  className="hover:text-electric transition-colors"
                 >
                   How It Works
                 </Link>
@@ -45,47 +48,38 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/resources"
-                  className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change"
+                  className="hover:text-electric transition-colors"
                 >
                   Legal Resources
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/contact"
-                  className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change"
-                >
+                <Link href="/contact" className="hover:text-electric transition-colors">
                   Contact Us
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="md:col-span-4 flex flex-col gap-gutter-sm">
-            <h3 className="font-title text-title-md text-light-on-background dark:text-dark-on-background">
+          <div className="md:col-span-4 flex flex-col gap-3">
+            <h3 className="font-display font-bold text-sm text-ink">
               Governance &amp; Legal
             </h3>
-            <ul className="flex flex-col gap-gutter-xs">
+            <ul className="flex flex-col gap-2 text-sm text-muted">
               <li>
-                <Link
-                  href="/privacy"
-                  className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change"
-                >
-                  Privacy Notice (Preview)
+                <Link href="/privacy" className="hover:text-electric transition-colors">
+                  Privacy Policy (Preview)
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/terms"
-                  className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change"
-                >
-                  Terms of Use (Preview)
+                <Link href="/terms" className="hover:text-electric transition-colors">
+                  Terms and Conditions (Preview)
                 </Link>
               </li>
               <li>
                 <Link
                   href="/resources"
-                  className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change"
+                  className="hover:text-electric transition-colors"
                 >
                   Public Legal Knowledge Library
                 </Link>
@@ -93,7 +87,7 @@ export function PublicFooter() {
               <li>
                 <Link
                   href="/register"
-                  className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change"
+                  className="hover:text-electric transition-colors"
                 >
                   Get Started (Individual / Advocate)
                 </Link>
@@ -102,13 +96,9 @@ export function PublicFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
-          <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            © 2026 Nyaya Saarathi. All rights reserved.
-          </p>
-          <p className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            Informational platform; not a substitute for formal legal counsel.
-          </p>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted">
+          <p>© 2026 Nyaya Saarathi. All rights reserved.</p>
+          <p>Informational platform; not a substitute for formal legal counsel.</p>
         </div>
       </div>
     </footer>
