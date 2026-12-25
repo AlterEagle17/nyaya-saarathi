@@ -1,10 +1,6 @@
-# Public resource viewer specification
+# Online PDF Viewer Specification (Editorial Redesign)
 
-- **Purpose / users:** Provide an accessible browser preview for a public resource.
-- **Route:** `/resources/viewer?doc={id}`; public document preview.
-- **Block order:** Viewer header and resource title; document controls; document preview; resource metadata; related links.
-- **Interactions:** Page navigation, zoom bounds, in-document search feedback, return to library, and download only when a file exists.
-- **States:** Loading, unavailable, unknown ID, and preview-only sample content; do not report a download that did not occur.
-- **Responsive / accessibility:** Controls wrap on narrow screens; icon buttons have accessible names; preview text remains readable when zoomed.
-- **Components / data:** Resource lookup, Button, Input, LoadingState; use real PDF storage only after integration.
-- **Dependencies:** Resource catalogue and future file-storage endpoint.
+- **Source of Truth:** Stitch `screens/resource-pdf-viewer-redesign/OnlinePDFViewerRedesign.html` (`node_10918911943905784535`).
+- **Route:** `/resources/viewer?doc=[id]` (`src/app/(public)/resources/viewer/page.tsx`).
+- **Design System:** Four-colour editorial palette (`#17212B` Ink, `#315CFF` Cobalt, `#F6F5F0` Ivory, `#C8E6A0` Lime) with `Manrope` headings and `Inter` body text.
+- **Features:** Reads `?doc=[id]` from URL; redirects/renders unavailable state when `?doc` is missing or invalid; previous/next page navigation (`1..pages`); zoom controls (`75%..150%`); search-within-preview input; loading preview toggle; `Download PDF` triggers real file download when `pdfPath` exists or navigates to `/resources/unavailable?doc=[id]` when missing; metadata sidebar with `Source`, `Last Updated`, `Unofficial reference copy` notice, and `Related Resources` linking to `/resources/[id]`.

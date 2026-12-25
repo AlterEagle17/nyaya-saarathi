@@ -1,11 +1,7 @@
-# Legal resources library specification
+# Legal Resources & Knowledge Centre Specification (Editorial Redesign)
 
-- **Purpose / users:** Let visitors browse sample public legal education materials.
-- **Route:** `/resources`; public searchable library.
-- **Block order:** Introduction and search; category filters; featured items; recent/popular groups; empty state; resource notice.
-- **Content:** Show title, category, summary, source, update date, and document availability accurately.
-- **Interactions:** Search and category selection; navigate to resource details, search results, or the viewer.
-- **States:** Empty category and empty search results; indicate that catalogue entries and preview text are samples until real files are published.
-- **Responsive / accessibility:** Cards reflow at mobile/tablet sizes; category controls expose selected state; search has a label.
-- **Components / data:** `LegalResource` catalogue, Badge, Input, Button, resource cards.
-- **Dependencies:** Search, detail, viewer, and unavailable routes; actual PDF storage is not connected.
+- **Source of Truth:** Stitch `screens/resources-redesign/ResourcesRedesign.html` (`node_3349261635968587201`).
+- **Route:** `/resources` (`src/app/(public)/resources/page.tsx`).
+- **Design System:** Four-colour editorial palette (`#17212B` Ink, `#315CFF` Cobalt, `#F6F5F0` Ivory, `#C8E6A0` Lime) with `Manrope` headings and `Inter` body text.
+- **Sections:** Hero with search bar (`/resources/search?q=...`); Browse by Legal Category pills + `Advanced Search & Filters` link; Featured Legal Documents grid; Recently Added & Popular Resources two-column split; empty category state.
+- **Card Actions:** Title links to `/resources/[id]` (Resource Detail); `View Document` links to `/resources/[id]`; `Download PDF` triggers download when `pdfPath` exists or navigates to `/resources/unavailable?doc=[id]` when the PDF file is unavailable.

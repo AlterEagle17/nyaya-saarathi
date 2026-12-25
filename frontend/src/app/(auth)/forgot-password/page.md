@@ -1,10 +1,12 @@
-# Forgot password specification
+# Forgot Password Page Specification — Nyaya Saarathi (Split Concept)
 
-- **Purpose / users:** Let an account holder request a password-recovery email.
-- **Route:** `/forgot-password`; public recovery form.
-- **Block order:** Explanation; email field; submit; login return link.
-- **Interactions:** Validate email and request a reset through configured Auth service.
-- **States:** Pending, generic confirmation that avoids account enumeration, delivery failure, and demo-only preview when no Auth service exists.
-- **Responsive / accessibility:** Centered form; associated email label; error and status announcements.
-- **Components / data:** Input, Button, Mail status icon, Supabase Auth recovery API when configured.
-- **Security:** Never reveal whether an email address belongs to an account.
+- **Purpose:** Allow users to request a password reset link for their registered email address.
+- **Google Stitch Design Reference:** `screens/forgot-password-redesign/ForgotPasswordRedesign.html` (`node_1909757953828622675`).
+- **Route:** `/forgot-password` (`src/app/(auth)/forgot-password/page.tsx`).
+- **Layout Structure & Section Arrangement:**
+  - Centered `max-w-md` open recovery composition on Warm Ivory:
+  - **Default Request State:** Lime mail icon box, H1 `"Forgot your password?"`, subtitle, `Registered Email Address` input, `"Send Reset Link"` cobalt submit button, and `"Back to Login"` (`/login`) link.
+  - **Success State (`role="status"`):** Midnight Ink icon box with lime `MailCheck`, H2 `"Check your inbox."`, confirmation message echoing the entered email, `"Return to Login"` (`/login`), and `"Preview Reset Password Screen →"` (`/reset-password`).
+- **Color Usage & Typography:** `#17212B` Ink, `#315CFF` Cobalt, `#F6F5F0` Ivory, `#C8E6A0` Lime; `Manrope` headings, `Inter` body.
+- **Validation & Interactions:** Validates email format on submit, shows inline cobalt error if invalid, and transitions cleanly to the success state when valid.
+- **Responsive Behaviour:** Centered single-column layout adapting cleanly down to `375px`.

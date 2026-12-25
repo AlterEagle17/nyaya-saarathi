@@ -7,15 +7,15 @@ import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
-  Download,
+  Hourglass,
   Minus,
   Plus,
-  Search,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { LoadingState } from "@/components/common/LoadingState";
-import { MOCK_RESOURCES, findResourceById } from "@/features/resources/mock-data";
+import { ResourceDownloadButton } from "@/components/resources/ResourceDownloadButton";
+import {
+  findResourceById,
+  getRelatedResources,
+} from "@/features/resources/mock-data";
 
 function OnlinePdfViewerContent() {
   const searchParams = useSearchParams();
@@ -26,243 +26,276 @@ function OnlinePdfViewerContent() {
   const [zoom, setZoom] = React.useState(100);
   const [searchTerm, setSearchTerm] = React.useState("");
   const [previewLoading, setPreviewLoading] = React.useState(false);
-  const [downloadFeedback, setDownloadFeedback] = React.useState(false);
+
+  React.useEffect(() => {
+    setPage(1);
+    setZoom(100);
+    setSearchTerm("");
+    setPreviewLoading(false);
+  }, [docId]);
 
   if (!resource) {
     return (
-      <div className="py-gutter-lg">
-        <div className="max-w-3xl mx-auto px-gutter-md space-y-gutter-md">
-          <h1 className="font-headline text-headline-lg text-light-on-background dark:text-dark-on-background">
-            Resource not found
+      <div className="py-16 px-5 sm:px-8">
+        <div className="max-w-lg mx-auto bg-ivory border border-ink/20 rounded-sm p-8 text-center flex flex-col items-center gap-4">
+          <h1 className="font-display font-bold text-2xl text-ink">
+            PDF Document Not Found
           </h1>
-          <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            This resource is unavailable or the link is invalid.
+          <p className="text-sm text-ink/75 leading-relaxed">
+            The requested document identifier is missing or invalid.
           </p>
-          <Link
-            href="/resources"
-            className="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary hover:underline"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to Resources</span>
-          </Link>
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <Link
+              href="/resources"
+              className="inline-flex items-center justify-center h-10 px-6 rounded-sm bg-cobalt text-ivory hover:bg-ink text-xs font-semibold transition-colors"
+            >
+              Browse All Resources
+            </Link>
+            <Link
+              href="/resources/unavailable"
+              className="inline-flex items-center justify-center h-10 px-6 rounded-sm border border-ink/25 hover:border-cobalt hover:text-cobalt text-xs font-semibold transition-colors"
+            >
+              View Unavailable Page
+            </Link>
+          </div>
         </div>
       </div>
     );
   }
 
-  const related = MOCK_RESOURCES.filter((r) => r.id !== resource.id).slice(0, 2);
+  const related = getRelatedResources(resource);
+  const normalizedSearch = searchTerm.trim().toLowerCase();
+  const matchingSections = normalizedSearch
+    ? resource.sampleSections.filter(
+        (sec) =>
+          sec.heading.toLowerCase().includes(normalizedSearch) ||
+          sec.body.toLowerCase().includes(normalizedSearch)
+      )
+    : resource.sampleSections;
 
   return (
-    <div className="py-gutter-lg">
-      <div className="max-w-7xl mx-auto px-gutter-md sm:px-page-margin lg:px-gutter-xl space-y-gutter-md">
-        {/* Viewer Header (PDF download belongs in the PDF Viewer header) */}
-        <div className="p-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2 font-label text-label-sm text-light-on-surface-variant">
-              <Link
-                href="/resources"
-                className="inline-flex items-center gap-1 hover:text-light-primary"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                <span>Back to Resources</span>
-              </Link>
-              <span>•</span>
-              <span>Resources / {resource.category}</span>
-            </div>
-            <h1 className="font-headline text-title-lg text-light-on-background dark:text-dark-on-background">
+    <div className="flex flex-col">
+      {/* Top Viewer Header */}
+      <div className="border-b border-ink/15 px-4 sm:px-6 lg:px-8 py-3 bg-ivory flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <Link
+            href={`/resources/${encodeURIComponent(resource.id)}`}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-ink/25 text-ink hover:border-cobalt hover:text-cobalt text-xs font-semibold shrink-0 transition-colors"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Back to Details</span>
+          </Link>
+          <div className="hidden sm:flex flex-col min-w-0">
+            <span className="text-[11px] font-medium text-ink/60">
+              Resources / {resource.category}
+            </span>
+            <h1 className="font-display font-semibold text-sm text-ink truncate">
               {resource.title}
             </h1>
           </div>
-
-          <div className="flex flex-wrap items-center gap-gutter-sm">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setPreviewLoading((prev) => !prev)}
-            >
-              {previewLoading ? "Exit Loading Preview" : "Preview Loading"}
-            </Button>
-            <Link
-              href={`/resources/unavailable?doc=${encodeURIComponent(resource.id)}`}
-              className="inline-flex items-center justify-center px-3 py-1.5 rounded border border-light-border dark:border-dark-border font-label text-label-sm text-light-on-surface hover:bg-light-surface-container"
-            >
-              Error State
-            </Link>
-            <Button
-              size="sm"
-              onClick={() => setDownloadFeedback(true)}
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download PDF</span>
-            </Button>
-          </div>
         </div>
 
-        {downloadFeedback ? (
-          <div
-            role="status"
-            className="p-3 rounded bg-tertiary-95 border border-accent/40 font-body text-body-sm text-on-accent flex items-center justify-between"
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setPreviewLoading((prev) => !prev)}
+            className="hidden md:inline-flex items-center h-9 px-3 rounded-sm border border-ink/20 text-xs font-medium text-ink/75 hover:border-cobalt hover:text-cobalt transition-colors cursor-pointer"
           >
-            <span>
-              Demo notice: Download triggered for{" "}
-              <strong>{resource.id}.pdf</strong> (PDF file storage via Supabase
-              Storage will be wired in backend integration).
-            </span>
-            <button
-              type="button"
-              onClick={() => setDownloadFeedback(false)}
-              className="font-label text-label-sm underline cursor-pointer"
-            >
-              Dismiss
-            </button>
-          </div>
-        ) : null}
-
-        {/* Toolbar */}
-        <div className="p-3 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-gutter-sm">
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Previous page"
-              disabled={page <= 1}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-            >
-              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <span className="font-label text-label-sm px-2">
-              Page {page} of {resource.pages}
-            </span>
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Next page"
-              disabled={page >= resource.pages}
-              onClick={() => setPage((p) => Math.min(resource.pages, p + 1))}
-            >
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Zoom out"
-              onClick={() => setZoom((z) => Math.max(75, z - 10))}
-            >
-              <Minus className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <span className="font-label text-label-sm w-12 text-center">{zoom}%</span>
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Zoom in"
-              onClick={() => setZoom((z) => Math.min(150, z + 10))}
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </div>
-
-          <div className="relative w-full sm:w-64">
-            <Search
-              className="h-4 w-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2"
-              aria-hidden="true"
-            />
-            <Input
-              type="search"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search within PDF..."
-              aria-label="Search within PDF"
-              className="pl-9"
-            />
-          </div>
+            {previewLoading ? "Exit Loading Preview" : "Preview Loading"}
+          </button>
+          <Link
+            href={`/resources/unavailable?doc=${encodeURIComponent(resource.id)}`}
+            className="hidden md:inline-flex items-center h-9 px-3 rounded-sm border border-ink/20 text-xs font-medium text-ink/75 hover:border-cobalt hover:text-cobalt transition-colors"
+          >
+            Error State
+          </Link>
+          <ResourceDownloadButton
+            resource={resource}
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-sm bg-cobalt text-ivory hover:bg-ink text-xs font-semibold transition-colors cursor-pointer"
+          />
         </div>
+      </div>
 
-        {/* Viewer Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-          <div className="lg:col-span-8">
-            {previewLoading ? (
-              <LoadingState
-                title="Loading PDF document..."
-                description="Preparing pages for online reading."
+      {/* Main Viewer + Info Sidebar */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[560px]">
+        {/* Embedded PDF Reading Area */}
+        <section
+          aria-label="PDF Reader"
+          className="lg:col-span-9 bg-ink/5 flex flex-col"
+        >
+          {/* PDF Toolbar */}
+          <div className="px-4 sm:px-6 py-2.5 bg-ivory border-b border-ink/15 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Previous page"
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="w-8 h-8 rounded-sm border border-ink/25 flex items-center justify-center text-ink hover:border-cobalt hover:text-cobalt disabled:opacity-40 transition-colors cursor-pointer disabled:cursor-not-allowed"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <span className="text-xs font-semibold tabular-nums px-1.5 text-ink">
+                Page {page} of {resource.pages}
+              </span>
+              <button
+                type="button"
+                aria-label="Next page"
+                disabled={page >= resource.pages}
+                onClick={() => setPage((p) => Math.min(resource.pages, p + 1))}
+                className="w-8 h-8 rounded-sm border border-ink/25 flex items-center justify-center text-ink hover:border-cobalt hover:text-cobalt disabled:opacity-40 transition-colors cursor-pointer disabled:cursor-not-allowed"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Zoom out"
+                disabled={zoom <= 75}
+                onClick={() => setZoom((z) => Math.max(75, z - 25))}
+                className="w-8 h-8 rounded-sm border border-ink/25 flex items-center justify-center text-ink hover:border-cobalt hover:text-cobalt disabled:opacity-40 transition-colors cursor-pointer disabled:cursor-not-allowed"
+              >
+                <Minus className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <span className="text-xs font-semibold tabular-nums w-11 text-center text-ink">
+                {zoom}%
+              </span>
+              <button
+                type="button"
+                aria-label="Zoom in"
+                disabled={zoom >= 150}
+                onClick={() => setZoom((z) => Math.min(150, z + 25))}
+                className="w-8 h-8 rounded-sm border border-ink/25 flex items-center justify-center text-ink hover:border-cobalt hover:text-cobalt disabled:opacity-40 transition-colors cursor-pointer disabled:cursor-not-allowed"
+              >
+                <Plus className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search within PDF..."
+                aria-label="Search within PDF"
+                className="w-36 sm:w-52 h-8 px-2.5 rounded-sm border border-ink/25 bg-ivory text-xs text-ink placeholder:text-ink/50 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none"
               />
-            ) : (
-              <div className="p-gutter-xl rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-gutter-lg min-h-[480px]">
-                <div className="flex items-center justify-between pb-gutter-sm border-b border-light-border dark:border-dark-border font-label text-label-sm text-light-on-surface-variant">
-                  <span>NYAYA SAARATHI KNOWLEDGE LIBRARY</span>
-                  <span>
+            </div>
+          </div>
+
+          {/* Loading State or Document Page Canvas */}
+          {previewLoading ? (
+            <div className="flex-1 p-10 flex flex-col items-center justify-center gap-2.5 text-center">
+              <Hourglass className="h-8 w-8 text-cobalt" aria-hidden="true" />
+              <p className="font-display font-semibold text-base text-ink">
+                Loading PDF document...
+              </p>
+              <p className="text-xs text-ink/65">
+                Preparing pages for online reading.
+              </p>
+            </div>
+          ) : (
+            <div className="flex-1 p-5 sm:p-8 lg:p-10 flex justify-center overflow-auto">
+              <article
+                style={{ fontSize: `${zoom}%` }}
+                className="w-full max-w-3xl bg-ivory border border-ink/20 rounded-sm p-6 sm:p-12 flex flex-col gap-6"
+              >
+                <div className="flex items-center justify-between border-b border-ink/15 pb-3.5">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">
+                    NYAYA SAARATHI KNOWLEDGE LIBRARY
+                  </span>
+                  <span className="text-xs font-medium text-ink/60 tabular-nums">
                     Page {page} / {resource.pages}
                   </span>
                 </div>
 
-                <div style={{ fontSize: `${zoom}%` }} className="space-y-gutter-md">
-                  <h2 className="font-headline text-headline-md text-light-on-background dark:text-dark-on-background">
-                    {resource.title}
-                  </h2>
-                  <p className="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
-                    {resource.summary}
-                  </p>
-                  {resource.sampleSections.map((sec) => (
-                    <div key={sec.heading} className="space-y-1.5">
-                      <h3 className="font-title text-title-md text-light-primary dark:text-dark-primary">
+                <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-[-0.02em] leading-snug text-ink">
+                  {resource.title}
+                </h2>
+
+                <p className="text-sm sm:text-base text-ink/80 leading-relaxed text-pretty">
+                  {resource.summary}
+                </p>
+
+                {matchingSections.length > 0 ? (
+                  matchingSections.map((sec) => (
+                    <div
+                      key={sec.heading}
+                      className="p-5 rounded-sm bg-ink/5 border border-ink/15 flex flex-col gap-2"
+                    >
+                      <h3 className="font-display font-semibold text-base text-ink">
                         {sec.heading}
                       </h3>
-                      <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <p className="text-xs sm:text-sm text-ink/75 leading-relaxed">
                         {sec.body}
                       </p>
                     </div>
-                  ))}
-                  {searchTerm.trim() ? (
-                    <p className="p-2 rounded bg-tertiary-95 text-on-accent font-body text-label-sm">
-                      Demo search filter active for &ldquo;{searchTerm}&rdquo;.
-                    </p>
-                  ) : null}
-                </div>
-              </div>
-            )}
+                  ))
+                ) : (
+                  <p className="p-4 rounded-sm bg-lime/35 border-l-2 border-ink text-xs text-ink">
+                    No preview sections matched &ldquo;{searchTerm}&rdquo;.
+                  </p>
+                )}
+
+                <p className="text-xs text-ink/55 pt-2 border-t border-ink/10">
+                  Sample reference preview. Live PDF binary streaming will connect once
+                  document storage is configured.
+                </p>
+              </article>
+            </div>
+          )}
+        </section>
+
+        {/* Document Info Sidebar */}
+        <aside
+          aria-label="Document Metadata"
+          className="lg:col-span-3 bg-ivory border-t lg:border-t-0 lg:border-l border-ink/15 p-6 flex flex-col gap-6"
+        >
+          <h2 className="font-display font-semibold text-base pb-3 border-b border-ink/15 text-ink">
+            Document Information
+          </h2>
+
+          <div className="flex flex-col gap-1">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink/60">
+              Source
+            </span>
+            <p className="text-sm font-medium text-ink">{resource.source}</p>
           </div>
 
-          <aside className="lg:col-span-4 space-y-gutter-md">
-            <div className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-gutter-sm">
-              <h2 className="font-title text-title-md">Document Information</h2>
-              <dl className="space-y-2 font-body text-body-sm">
-                <div className="flex justify-between gap-2">
-                  <dt className="text-light-on-surface-variant">Source</dt>
-                  <dd className="font-medium text-right">{resource.source}</dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="text-light-on-surface-variant">Last Updated</dt>
-                  <dd className="font-medium text-right">{resource.updatedAt}</dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="text-light-on-surface-variant">File Size</dt>
-                  <dd className="font-medium text-right">{resource.fileSize}</dd>
-                </div>
-              </dl>
-              <p className="pt-2 border-t border-light-border dark:border-dark-border font-body text-label-sm text-light-on-surface-variant">
-                Unofficial reference copy for general legal awareness.
-              </p>
-            </div>
+          <div className="flex flex-col gap-1">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink/60">
+              Last Updated
+            </span>
+            <p className="text-sm font-medium text-ink">{resource.updatedAt}</p>
+          </div>
 
-            <div className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-gutter-sm">
-              <h2 className="font-title text-title-md">Related Resources</h2>
-              <ul className="space-y-2">
-                {related.map((item) => (
-                  <li key={item.id}>
-                    <Link
-                      href={`/resources/viewer?doc=${encodeURIComponent(item.id)}`}
-                      className="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline"
-                    >
-                      {item.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-        </div>
+          <div className="flex flex-col gap-1">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink/60">
+              File Size
+            </span>
+            <p className="text-sm font-medium text-ink">{resource.fileSize}</p>
+          </div>
+
+          <div className="p-3.5 rounded-sm bg-lime/35 border-l-2 border-ink">
+            <p className="text-xs leading-relaxed text-ink">
+              Unofficial reference copy for general legal awareness.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2.5 pt-4 border-t border-ink/15">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink/60">
+              Related Resources
+            </span>
+            {related.map((item) => (
+              <Link
+                key={item.id}
+                href={`/resources/${encodeURIComponent(item.id)}`}
+                className="text-xs font-semibold text-cobalt hover:underline"
+              >
+                {item.title}
+              </Link>
+            ))}
+          </div>
+        </aside>
       </div>
     </div>
   );
@@ -272,7 +305,7 @@ export default function OnlinePdfViewerPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="max-w-7xl mx-auto p-gutter-xl font-body text-body-sm">
+        <div className="max-w-7xl mx-auto p-10 text-sm text-ink/75">
           Loading PDF viewer...
         </div>
       }

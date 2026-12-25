@@ -3,18 +3,11 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Stitch 2026 AI Redesign Tokens */
-  --color-electric: #3867FF;
-  --color-violet: #7957FF;
-  --color-cyan: #22C7D9;
-  --color-lavender: #F1EFFF;
-  --color-canvas: #FAFBFF;
-  --color-ink: #171A2B;
-  --color-muted: #687087;
-  --color-line: #E6E9F4;
-
-  --shadow-soft: 0 12px 36px -12px rgba(23, 26, 43, 0.08);
-  --shadow-lift: 0 20px 50px -16px rgba(56, 103, 255, 0.16);
+  /* Stitch Editorial Redesign 4-Colour Tokens */
+  --color-ink: #17212B;
+  --color-cobalt: #315CFF;
+  --color-ivory: #F6F5F0;
+  --color-lime: #C8E6A0;
 
   /* Core Brand & Judicial Palette */
   --color-accent: #B49A68;
@@ -72,7 +65,7 @@
   --radius-full: 9999px;
 
   /* Font Families */
-  --font-display: var(--font-plus-jakarta-sans), var(--font-inter), var(--font-noto-sans), system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), var(--font-noto-sans), system-ui, sans-serif;
   --font-headline: var(--font-inter), var(--font-noto-sans), system-ui, sans-serif;
   --font-title: var(--font-inter), var(--font-noto-sans), system-ui, sans-serif;
   --font-body: var(--font-inter), var(--font-noto-sans), system-ui, sans-serif;
@@ -171,21 +164,4 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-.ai-gradient {
-  background: linear-gradient(135deg, #3867FF 0%, #7957FF 100%);
-}
-
-.ai-gradient-text {
-  background: linear-gradient(135deg, #3867FF 0%, #7957FF 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-mesh {
-  background-image:
-    radial-gradient(at 88% 12%, rgba(121, 87, 255, 0.10) 0px, transparent 48%),
-    radial-gradient(at 68% 65%, rgba(34, 199, 217, 0.10) 0px, transparent 45%),
-    radial-gradient(at 10% 15%, rgba(56, 103, 255, 0.06) 0px, transparent 42%);
 }

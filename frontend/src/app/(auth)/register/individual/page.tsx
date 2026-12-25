@@ -2,9 +2,20 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeft, Eye, EyeOff, Info, Lock, Mail, Phone, User } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import {
+  ArrowLeft,
+  Check,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  Phone,
+  Shield,
+  User,
+} from "lucide-react";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function IndividualRegistrationPage() {
   const [fullName, setFullName] = React.useState("");
@@ -14,201 +25,428 @@ export default function IndividualRegistrationPage() {
   const [confirmPassword, setConfirmPassword] = React.useState("");
   const [accepted, setAccepted] = React.useState(false);
   const [showPass, setShowPass] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
+  const [showConfirm, setShowConfirm] = React.useState(false);
   const [submitted, setSubmitted] = React.useState(false);
+
+  const [errors, setErrors] = React.useState<{
+    name?: boolean;
+    email?: boolean;
+    mobile?: boolean;
+    password?: boolean;
+    confirm?: boolean;
+    terms?: boolean;
+  }>({});
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(false);
-    if (!fullName.trim()) return setError("Please enter your full name.");
-    if (!email.includes("@")) return setError("Please enter a valid email address.");
-    if (mobile.replace(/\D/g, "").length < 10) {
-      return setError("Please enter a valid mobile number (at least 10 digits).");
+    const nextErrors = {
+      name: !fullName.trim(),
+      email: !EMAIL_REGEX.test(email.trim()),
+      mobile: mobile.replace(/\D/g, "").length < 10,
+      password: password.length < 8,
+      confirm: confirmPassword !== password || confirmPassword.length === 0,
+      terms: !accepted,
+    };
+    setErrors(nextErrors);
+
+    if (Object.values(nextErrors).some(Boolean)) {
+      setSubmitted(false);
+      return;
     }
-    if (password.length < 8) {
-      return setError("Password must be at least 8 characters.");
-    }
-    if (password !== confirmPassword) {
-      return setError("Passwords do not match.");
-    }
-    if (!accepted) {
-      return setError("Please accept the Terms & Conditions and Privacy Policy.");
-    }
-    setError(null);
     setSubmitted(true);
   };
 
   return (
-    <div className="w-full max-w-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-gutter-xl space-y-gutter-lg">
-      <div className="flex items-center justify-between gap-2 pb-gutter-sm border-b border-light-border dark:border-dark-border">
-        <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface">
-          <User className="h-4 w-4 text-light-primary" aria-hidden="true" />
-          <span>Step 2 of 2 • Individual Account</span>
-        </span>
-        <Link
-          href="/register"
-          className="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline"
+    <div className="w-full max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Left Column: Step Indicator */}
+        <aside
+          aria-label="Registration progress"
+          className="lg:col-span-3 flex flex-col gap-6"
         >
-          Change
-        </Link>
-      </div>
+          <div className="border border-ink/15 rounded-sm p-5 flex flex-col gap-5 bg-ivory">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink/60">
+              Onboarding Steps
+            </p>
 
-      <div className="space-y-1">
-        <h1 className="font-headline text-headline-md text-light-on-background dark:text-dark-on-background">
-          Create Individual Account
-        </h1>
-        <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Enter your details to get started with Nyaya Saarathi.
-        </p>
-      </div>
+            <ol className="flex flex-col gap-5">
+              <li className="flex items-start gap-3">
+                <span className="w-7 h-7 rounded-sm bg-lime border border-ink/15 text-ink flex items-center justify-center shrink-0">
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div className="flex flex-col">
+                  <span className="text-[11px] font-semibold uppercase tracking-wide text-ink/65">
+                    Step 1 • Completed
+                  </span>
+                  <span className="text-sm font-display font-bold text-ink">
+                    Account Type
+                  </span>
+                  <Link
+                    href="/register"
+                    className="text-xs font-medium text-cobalt hover:underline mt-0.5"
+                  >
+                    Individual Account (Change)
+                  </Link>
+                </div>
+              </li>
 
-      {error ? (
-        <div role="alert" className="p-3 rounded bg-red-50 border border-red-200 font-body text-body-sm text-red-800">
-          {error}
-        </div>
-      ) : null}
-
-      {submitted ? (
-        <div role="status" className="p-3 rounded bg-tertiary-95 border border-accent/40 flex items-start gap-2 font-body text-body-sm text-on-accent">
-          <Info className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
-          <span>
-            <strong>Frontend Demo Notice:</strong> Validation passed locally. Account
-            creation will connect to Supabase Auth in backend integration.
-          </span>
-        </div>
-      ) : null}
-
-      <form onSubmit={handleSubmit} className="space-y-gutter-md" noValidate>
-        <div className="space-y-1.5">
-          <label htmlFor="ind-name" className="block font-label text-label-sm">
-            Full Name
-          </label>
-          <div className="relative">
-            <User className="h-4 w-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
-            <Input
-              id="ind-name"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="Enter your full name"
-              className="pl-9"
-            />
+              <li className="flex items-start gap-3">
+                <span className="w-7 h-7 rounded-sm bg-cobalt text-ivory font-bold text-xs flex items-center justify-center shrink-0">
+                  2
+                </span>
+                <div className="flex flex-col">
+                  <span className="text-[11px] font-semibold uppercase tracking-wide text-cobalt">
+                    Step 2 • Current
+                  </span>
+                  <span className="text-sm font-display font-bold text-ink">
+                    Personal Details
+                  </span>
+                  <span className="text-xs text-ink/65 mt-0.5">
+                    Contact &amp; password setup
+                  </span>
+                </div>
+              </li>
+            </ol>
           </div>
-        </div>
+        </aside>
 
-        <div className="space-y-1.5">
-          <label htmlFor="ind-email" className="block font-label text-label-sm">
-            Email Address
-          </label>
-          <div className="relative">
-            <Mail className="h-4 w-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
-            <Input
-              id="ind-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email address"
-              className="pl-9"
-            />
-          </div>
-        </div>
-
-        <div className="space-y-1.5">
-          <label htmlFor="ind-mobile" className="block font-label text-label-sm">
-            Mobile Number
-          </label>
-          <div className="relative">
-            <Phone className="h-4 w-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
-            <Input
-              id="ind-mobile"
-              type="tel"
-              value={mobile}
-              onChange={(e) => setMobile(e.target.value)}
-              placeholder="Enter your mobile number"
-              className="pl-9"
-            />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-          <div className="space-y-1.5">
-            <label htmlFor="ind-pass" className="block font-label text-label-sm">
-              Password
-            </label>
-            <div className="relative">
-              <Lock className="h-4 w-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
-              <Input
-                id="ind-pass"
-                type={showPass ? "text" : "password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Min 8 characters"
-                className="pl-9 pr-9"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPass((p) => !p)}
-                aria-label="Toggle password visibility"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant cursor-pointer"
-              >
-                {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              </button>
+        {/* Center Column: Registration Form */}
+        <section
+          aria-label="Individual Registration Form"
+          className="lg:col-span-6 border border-ink/15 rounded-sm p-6 sm:p-9 bg-ivory flex flex-col gap-6"
+        >
+          <div className="flex flex-col items-start gap-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-lime text-ink">
+              <span className="w-1.5 h-1.5 rounded-sm bg-ink shrink-0" aria-hidden="true" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.1em]">
+                Individual Account
+              </span>
             </div>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-ink">
+              Let&apos;s get you started.
+            </h1>
+            <p className="text-sm text-ink/70">
+              Create your personal account to access legal assistance.
+            </p>
           </div>
 
-          <div className="space-y-1.5">
-            <label htmlFor="ind-confirm" className="block font-label text-label-sm">
-              Confirm Password
-            </label>
-            <Input
-              id="ind-confirm"
-              type={showPass ? "text" : "password"}
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Re-enter password"
-            />
-          </div>
-        </div>
+          {submitted ? (
+            <div
+              role="status"
+              className="p-4 rounded-sm bg-lime/40 border border-ink/20 flex items-start gap-2.5"
+            >
+              <CheckCircle2
+                className="h-5 w-5 text-ink shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <p className="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong>Frontend Demo Notice:</strong> Validation passed locally for{" "}
+                {fullName}. Account creation will connect to Supabase Auth in backend
+                integration.
+              </p>
+            </div>
+          ) : null}
 
-        <label className="flex items-start gap-2 font-body text-body-sm text-light-on-surface-variant cursor-pointer">
-          <input
-            type="checkbox"
-            checked={accepted}
-            onChange={(e) => setAccepted(e.target.checked)}
-            className="mt-1 rounded border-light-border text-light-primary focus:ring-accent"
-          />
-          <span>
-            I agree to the{" "}
-            <Link href="/terms" className="text-light-primary underline">
-              Terms &amp; Conditions
-            </Link>{" "}
-            and{" "}
-            <Link href="/privacy" className="text-light-primary underline">
-              Privacy Policy
-            </Link>
-            . These preview notices are drafts, not final production policies.
-          </span>
-        </label>
-
-        <div className="flex flex-wrap items-center gap-gutter-sm">
-          <Button type="submit" className="flex-1">
-            Create Individual Account
-          </Button>
-          <Link
-            href="/register"
-            className="inline-flex items-center gap-1 px-4 py-2.5 rounded border border-light-border font-label text-label-sm hover:bg-light-surface-container"
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-4 pt-3 border-t border-ink/15"
+            noValidate
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back</span>
-          </Link>
-        </div>
-      </form>
+            {/* Full Name */}
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="ind-full-name"
+                className="text-xs font-semibold uppercase tracking-wide text-ink/80"
+              >
+                Full Name
+              </label>
+              <div className="relative">
+                <User
+                  className="h-4 w-4 text-ink/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  id="ind-full-name"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  value={fullName}
+                  onChange={(e) => {
+                    setFullName(e.target.value);
+                    if (errors.name) setErrors((p) => ({ ...p, name: false }));
+                  }}
+                  placeholder="Enter your full name"
+                  aria-invalid={errors.name ? "true" : undefined}
+                  className="w-full h-11 pl-10 pr-4 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
+                />
+              </div>
+              {errors.name ? (
+                <p className="text-xs font-medium text-cobalt">
+                  Please enter your full name.
+                </p>
+              ) : null}
+            </div>
 
-      <p className="text-center font-body text-body-sm text-light-on-surface-variant">
-        Already have an account?{" "}
-        <Link href="/login" className="font-label text-light-primary hover:underline">
-          Sign In
-        </Link>
-      </p>
+            {/* Email Address */}
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="ind-email"
+                className="text-xs font-semibold uppercase tracking-wide text-ink/80"
+              >
+                Email Address
+              </label>
+              <div className="relative">
+                <Mail
+                  className="h-4 w-4 text-ink/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  id="ind-email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (errors.email) setErrors((p) => ({ ...p, email: false }));
+                  }}
+                  placeholder="Enter your email address"
+                  aria-invalid={errors.email ? "true" : undefined}
+                  className="w-full h-11 pl-10 pr-4 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
+                />
+              </div>
+              {errors.email ? (
+                <p className="text-xs font-medium text-cobalt">
+                  Please enter a valid email address.
+                </p>
+              ) : null}
+            </div>
+
+            {/* Mobile Number */}
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="ind-mobile"
+                className="text-xs font-semibold uppercase tracking-wide text-ink/80"
+              >
+                Mobile Number
+              </label>
+              <div className="relative">
+                <Phone
+                  className="h-4 w-4 text-ink/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  id="ind-mobile"
+                  type="tel"
+                  required
+                  autoComplete="tel"
+                  value={mobile}
+                  onChange={(e) => {
+                    setMobile(e.target.value);
+                    if (errors.mobile) setErrors((p) => ({ ...p, mobile: false }));
+                  }}
+                  placeholder="+91 98765 43210"
+                  aria-invalid={errors.mobile ? "true" : undefined}
+                  className="w-full h-11 pl-10 pr-4 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
+                />
+              </div>
+              {errors.mobile ? (
+                <p className="text-xs font-medium text-cobalt">
+                  Please enter a valid mobile number (at least 10 digits).
+                </p>
+              ) : null}
+            </div>
+
+            {/* Password & Confirm Password */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="ind-password"
+                  className="text-xs font-semibold uppercase tracking-wide text-ink/80"
+                >
+                  Password
+                </label>
+                <div className="relative">
+                  <Lock
+                    className="h-4 w-4 text-ink/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="ind-password"
+                    type={showPass ? "text" : "password"}
+                    required
+                    autoComplete="new-password"
+                    value={password}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      if (errors.password) setErrors((p) => ({ ...p, password: false }));
+                    }}
+                    placeholder="Min. 8 characters"
+                    aria-invalid={errors.password ? "true" : undefined}
+                    className="w-full h-11 pl-10 pr-10 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPass((p) => !p)}
+                    aria-label={showPass ? "Hide password" : "Show password"}
+                    aria-pressed={showPass}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-sm text-ink/60 hover:text-cobalt transition-colors cursor-pointer"
+                  >
+                    {showPass ? (
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
+                {errors.password ? (
+                  <p className="text-xs font-medium text-cobalt">
+                    At least 8 characters required.
+                  </p>
+                ) : null}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="ind-confirm-password"
+                  className="text-xs font-semibold uppercase tracking-wide text-ink/80"
+                >
+                  Confirm Password
+                </label>
+                <div className="relative">
+                  <Lock
+                    className="h-4 w-4 text-ink/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="ind-confirm-password"
+                    type={showConfirm ? "text" : "password"}
+                    required
+                    autoComplete="new-password"
+                    value={confirmPassword}
+                    onChange={(e) => {
+                      setConfirmPassword(e.target.value);
+                      if (errors.confirm) setErrors((p) => ({ ...p, confirm: false }));
+                    }}
+                    placeholder="Re-enter password"
+                    aria-invalid={errors.confirm ? "true" : undefined}
+                    className="w-full h-11 pl-10 pr-10 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirm((p) => !p)}
+                    aria-label={showConfirm ? "Hide password" : "Show password"}
+                    aria-pressed={showConfirm}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-sm text-ink/60 hover:text-cobalt transition-colors cursor-pointer"
+                  >
+                    {showConfirm ? (
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
+                {errors.confirm ? (
+                  <p className="text-xs font-medium text-cobalt">
+                    Passwords do not match.
+                  </p>
+                ) : null}
+              </div>
+            </div>
+
+            {/* Terms & Conditions */}
+            <div className="flex flex-col gap-1.5 pt-1">
+              <label className="inline-flex items-start gap-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={accepted}
+                  onChange={(e) => {
+                    setAccepted(e.target.checked);
+                    if (errors.terms) setErrors((p) => ({ ...p, terms: false }));
+                  }}
+                  className="mt-0.5 w-4 h-4 rounded-sm border-ink/30 text-cobalt focus:ring-cobalt bg-ivory shrink-0"
+                />
+                <span className="text-xs sm:text-sm text-ink/80 leading-snug">
+                  I agree to the{" "}
+                  <Link href="/terms" className="font-semibold text-cobalt hover:underline">
+                    Terms &amp; Conditions
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="/privacy"
+                    className="font-semibold text-cobalt hover:underline"
+                  >
+                    Privacy Policy
+                  </Link>
+                  .
+                </span>
+              </label>
+              {errors.terms ? (
+                <p className="text-xs font-medium text-cobalt">
+                  Please accept the Terms &amp; Conditions and Privacy Policy.
+                </p>
+              ) : null}
+            </div>
+
+            {/* Actions */}
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <button
+                type="submit"
+                className="flex-1 h-12 inline-flex items-center justify-center rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors cursor-pointer"
+              >
+                Create Individual Account
+              </button>
+
+              <Link
+                href="/register"
+                className="sm:w-28 h-12 inline-flex items-center justify-center gap-1.5 rounded-sm border border-ink/25 bg-ivory text-ink text-sm font-semibold hover:border-ink transition-colors"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Back</span>
+              </Link>
+            </div>
+          </form>
+
+          <p className="text-center text-sm text-ink/70 pt-2 border-t border-ink/15">
+            Already have an account?{" "}
+            <Link href="/login" className="font-semibold text-cobalt hover:underline">
+              Sign In
+            </Link>
+          </p>
+        </section>
+
+        {/* Right Column: Editorial Information Panel */}
+        <aside aria-label="Account benefits" className="lg:col-span-3 flex flex-col">
+          <div className="rounded-sm bg-ink text-ivory p-6 flex flex-col gap-4">
+            <div className="w-10 h-10 rounded-sm bg-lime text-ink flex items-center justify-center">
+              <Shield className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <h2 className="font-display text-base font-bold text-ivory">
+                Why register as an Individual?
+              </h2>
+              <p className="text-xs text-ivory/75 leading-relaxed">
+                Your personal workspace keeps legal guides, document reviews, and
+                advocate requests organized in one private place.
+              </p>
+            </div>
+            <ul className="flex flex-col gap-2.5 text-xs text-ivory/85 pt-3 border-t border-ivory/15">
+              <li className="flex items-start gap-2">
+                <Check className="h-4 w-4 text-lime shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Track legal requests in real time</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="h-4 w-4 text-lime shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Connect with verified advocates</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="h-4 w-4 text-lime shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Private &amp; encrypted document storage</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

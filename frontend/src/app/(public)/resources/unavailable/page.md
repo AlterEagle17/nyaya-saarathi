@@ -1,10 +1,6 @@
-# Resource unavailable specification
+# PDF Unavailable Specification (Editorial Redesign)
 
-- **Purpose / users:** Explain when a requested resource file cannot be provided.
-- **Route:** `/resources/unavailable`; public error/recovery page.
-- **Block order:** Back navigation; concise unavailable message; retry when a valid resource is known; browse-library action.
-- **Interactions:** Retry the requested resource or return to the catalogue.
-- **States:** Preserve a valid resource ID when supplied; never imply that retry succeeded without loading a real file.
-- **Responsive / accessibility:** Centered narrow card; clear heading; action labels describe destinations.
-- **Components / data:** Shared public shell, Alert icon, resource lookup where available.
-- **Dependencies:** Resource viewer and catalogue; actual file availability depends on storage integration.
+- **Source of Truth:** Stitch `screens/resource-error-redesign/PDFUnavailableRedesign.html` (`node_4324067530160442867`).
+- **Route:** `/resources/unavailable?doc=[id]` (`src/app/(public)/resources/unavailable/page.tsx`).
+- **Design System:** Four-colour editorial palette (`#17212B` Ink, `#315CFF` Cobalt, `#F6F5F0` Ivory, `#C8E6A0` Lime) with `Manrope` headings and `Inter` body text.
+- **Features:** Displays clear `"PDF Document Temporarily Unavailable"` message (and document title when `?doc=[id]` resolves); `Retry Loading` → `/resources/viewer?doc=[id]` (or `/resources`); `View Resource Details` → `/resources/[id]` when a valid document ID is present; `Browse All Resources` → `/resources`.

@@ -34,35 +34,20 @@ const TOPICS: TopicItem[] = [
 ];
 
 const TOPIC_MAP: Record<TopicKey, TopicItem> = {
-  consumer: {
-    key: "consumer",
-    label: "Consumer Complaint",
-    title: "Topic: Consumer Complaint Filing",
-    body: "Understand notice requirements, supporting receipts, and how matters are submitted to the appropriate commission.",
-  },
-  tenancy: {
-    key: "tenancy",
-    label: "Rental Agreement",
-    title: "Topic: Rental & Tenancy Agreements",
-    body: "Review standard clauses, notice periods, and security deposit terms before preparing a formal request.",
-  },
-  notice: {
-    key: "notice",
-    label: "Written Notice",
-    title: "Topic: Written Legal Notice",
-    body: "Learn what key facts, dates, and supporting records are typically organized prior to advocate review.",
-  },
+  consumer: TOPICS[0]!,
+  tenancy: TOPICS[1]!,
+  notice: TOPICS[2]!,
 };
 
 /**
- * Interactive topic switcher for the AI Legal Information Assistant bento card.
+ * Interactive topic switcher for the AI Legal Information Assistant inside the Midnight Ink Services band.
  */
 export function HomeServiceTopicPreview() {
   const [activeKey, setActiveKey] = React.useState<TopicKey>("consumer");
   const activeTopic = TOPIC_MAP[activeKey];
 
   return (
-    <div className="rounded-2xl bg-white border border-line p-4 sm:p-5 shadow-soft flex flex-col gap-4">
+    <div className="border border-ivory/20 rounded-sm p-4 sm:p-5 bg-ivory/5 flex flex-col gap-4">
       <div
         className="flex flex-wrap items-center gap-2"
         role="tablist"
@@ -78,10 +63,10 @@ export function HomeServiceTopicPreview() {
               aria-selected={isActive}
               onClick={() => setActiveKey(topic.key)}
               className={cn(
-                "px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric",
+                "px-3 py-1.5 rounded-sm text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
                 isActive
-                  ? "bg-electric text-white"
-                  : "bg-canvas text-muted border border-line hover:text-ink"
+                  ? "bg-lime text-ink"
+                  : "bg-transparent text-ivory/80 border border-ivory/20 hover:border-ivory/50"
               )}
             >
               {topic.label}
@@ -91,10 +76,10 @@ export function HomeServiceTopicPreview() {
       </div>
       <div
         role="tabpanel"
-        className="rounded-xl bg-canvas border border-line p-3.5 text-xs sm:text-sm text-ink leading-relaxed"
+        className="border-t border-ivory/15 pt-3.5 text-xs sm:text-sm leading-relaxed"
       >
-        <p className="font-semibold text-ink mb-1">{activeTopic.title}</p>
-        <p className="text-muted">{activeTopic.body}</p>
+        <p className="font-semibold text-ivory mb-1">{activeTopic.title}</p>
+        <p className="text-ivory/75">{activeTopic.body}</p>
       </div>
     </div>
   );

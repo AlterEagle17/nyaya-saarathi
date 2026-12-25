@@ -2,166 +2,290 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Eye, EyeOff, Info, Lock, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  ShieldCheck,
+} from "lucide-react";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function LoginPage() {
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [showPassword, setShowPassword] = React.useState(false);
   const [remember, setRemember] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
+  const [emailError, setEmailError] = React.useState(false);
+  const [passwordError, setPasswordError] = React.useState(false);
   const [demoNotice, setDemoNotice] = React.useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setDemoNotice(false);
-    if (!email.includes("@")) {
-      setError("Please enter a valid email address.");
+    const isEmailOk = EMAIL_REGEX.test(email.trim());
+    const isPasswordOk = password.trim().length > 0;
+    setEmailError(!isEmailOk);
+    setPasswordError(!isPasswordOk);
+
+    if (!isEmailOk || !isPasswordOk) {
+      setDemoNotice(false);
       return;
     }
-    if (!password) {
-      setError("Please enter your password.");
-      return;
-    }
-    setError(null);
+
     setDemoNotice(true);
   };
 
   return (
-    <div className="w-full max-w-md rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-gutter-xl space-y-gutter-lg">
-      <div className="space-y-1 text-center">
-        <h1 className="font-headline text-headline-md text-light-on-background dark:text-dark-on-background">
-          Welcome Back
-        </h1>
-        <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Sign in to continue to your Nyaya Saarathi account.
-        </p>
-      </div>
-
-      {error ? (
-        <div
-          role="alert"
-          className="p-3 rounded bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 font-body text-body-sm text-red-800 dark:text-red-200"
+    <div className="w-full max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Left Column (6 cols): Primary Login Form */}
+        <section
+          aria-label="Sign in to Nyaya Saarathi"
+          className="lg:col-span-6 flex flex-col gap-7 lg:pr-6"
         >
-          {error}
-        </div>
-      ) : null}
+          <div className="flex flex-col items-start gap-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-lime text-ink">
+              <span className="w-1.5 h-1.5 rounded-sm bg-ink shrink-0" aria-hidden="true" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.1em]">
+                Account Sign In
+              </span>
+            </div>
 
-      {demoNotice ? (
-        <div
-          role="status"
-          className="p-3 rounded bg-tertiary-95 border border-accent/40 flex items-start gap-2 font-body text-body-sm text-on-accent"
-        >
-          <Info className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
-          <div className="space-y-2">
-            <p>
-              <strong>Frontend Demo Notice:</strong> Live authentication will connect
-              to Supabase Auth in the integration phase. No session was created.
-            </p>
-            <div className="flex flex-wrap gap-2 font-label text-label-sm">
-              <Link href="/individual/dashboard" className="underline">
-                Preview Individual Portal →
-              </Link>
-              <Link href="/advocate/dashboard" className="underline">
-                Preview Advocate Portal →
-              </Link>
-              <Link href="/admin/dashboard" className="underline">
-                Preview Admin Portal →
-              </Link>
+            <div className="flex flex-col gap-2">
+              <h1 className="font-display font-bold text-3xl sm:text-4xl tracking-[-0.025em] leading-[1.12] text-ink">
+                Welcome back.
+              </h1>
+              <p className="text-sm sm:text-base text-ink/70 leading-relaxed">
+                Sign in to continue to your Nyaya Saarathi workspace.
+              </p>
             </div>
           </div>
-        </div>
-      ) : null}
 
-      <form onSubmit={handleSubmit} className="space-y-gutter-md" noValidate>
-        <div className="space-y-1.5">
-          <label htmlFor="login-email" className="block font-label text-label-sm">
-            Email Address
-          </label>
-          <div className="relative">
-            <Mail
-              className="h-4 w-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2"
-              aria-hidden="true"
-            />
-            <Input
-              id="login-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email address"
-              className="pl-9"
-              required
-            />
-          </div>
-        </div>
-
-        <div className="space-y-1.5">
-          <label htmlFor="login-password" className="block font-label text-label-sm">
-            Password
-          </label>
-          <div className="relative">
-            <Lock
-              className="h-4 w-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2"
-              aria-hidden="true"
-            />
-            <Input
-              id="login-password"
-              type={showPassword ? "text" : "password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              className="pl-9 pr-10"
-              required
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword((prev) => !prev)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant hover:text-light-on-surface cursor-pointer"
+          {demoNotice ? (
+            <div
+              role="status"
+              className="p-4 rounded-sm bg-lime/40 border border-ink/20 flex items-start gap-2.5"
             >
-              {showPassword ? (
-                <EyeOff className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Eye className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-          </div>
-        </div>
+              <CheckCircle2
+                className="h-5 w-5 text-ink shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <div className="space-y-2 text-xs sm:text-sm text-ink leading-relaxed">
+                <p>
+                  <strong>Frontend Demo Notice:</strong> Live authentication will
+                  connect to Supabase Auth in the integration phase. No session was
+                  created.
+                </p>
+                <div className="flex flex-wrap gap-3 text-xs font-semibold text-cobalt">
+                  <Link href="/individual/dashboard" className="hover:underline">
+                    Preview Individual Portal →
+                  </Link>
+                  <Link href="/advocate/dashboard" className="hover:underline">
+                    Preview Advocate Portal →
+                  </Link>
+                  <Link href="/admin/dashboard" className="hover:underline">
+                    Preview Admin Portal →
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ) : null}
 
-        <div className="flex items-center justify-between text-sm">
-          <label className="inline-flex items-center gap-2 font-body text-body-sm text-light-on-surface-variant cursor-pointer">
-            <input
-              type="checkbox"
-              checked={remember}
-              onChange={(e) => setRemember(e.target.checked)}
-              className="rounded border-light-border text-light-primary focus:ring-accent"
-            />
-            <span>Remember Me</span>
-          </label>
-          <Link
-            href="/forgot-password"
-            className="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline"
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-5 pt-2 border-t border-ink/15"
+            noValidate
           >
-            Forgot Password?
-          </Link>
-        </div>
+            {/* Email Address */}
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="login-email"
+                className="text-xs font-semibold uppercase tracking-wide text-ink/80"
+              >
+                Email Address
+              </label>
+              <div className="relative">
+                <Mail
+                  className="h-4 w-4 text-ink/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  id="login-email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (emailError) setEmailError(false);
+                  }}
+                  placeholder="Enter your email address"
+                  aria-invalid={emailError ? "true" : undefined}
+                  className="w-full h-12 pl-10 pr-4 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
+                />
+              </div>
+              {emailError ? (
+                <p className="text-xs font-medium text-cobalt">
+                  Please enter a valid email address.
+                </p>
+              ) : null}
+            </div>
 
-        <Button type="submit" className="w-full">
-          Sign In
-        </Button>
-      </form>
+            {/* Password */}
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="login-password"
+                className="text-xs font-semibold uppercase tracking-wide text-ink/80"
+              >
+                Password
+              </label>
+              <div className="relative">
+                <Lock
+                  className="h-4 w-4 text-ink/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  id="login-password"
+                  type={showPassword ? "text" : "password"}
+                  required
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (passwordError) setPasswordError(false);
+                  }}
+                  placeholder="Enter your password"
+                  aria-invalid={passwordError ? "true" : undefined}
+                  className="w-full h-12 pl-10 pr-11 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-sm text-ink/60 hover:text-cobalt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt transition-colors cursor-pointer"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+              {passwordError ? (
+                <p className="text-xs font-medium text-cobalt">
+                  Please enter your password.
+                </p>
+              ) : null}
+            </div>
 
-      <p className="text-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        New to Nyaya Saarathi?{" "}
-        <Link
-          href="/register"
-          className="font-label text-light-primary dark:text-dark-primary hover:underline"
+            {/* Remember Me & Forgot Password */}
+            <div className="flex items-center justify-between gap-3 pt-1">
+              <label className="inline-flex items-center gap-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={remember}
+                  onChange={(e) => setRemember(e.target.checked)}
+                  className="w-4 h-4 rounded-sm border-ink/30 text-cobalt focus:ring-cobalt bg-ivory"
+                />
+                <span className="text-xs sm:text-sm text-ink/80">Remember Me</span>
+              </label>
+              <Link
+                href="/forgot-password"
+                className="text-xs sm:text-sm font-semibold text-cobalt hover:text-ink hover:underline transition-colors"
+              >
+                Forgot Password?
+              </Link>
+            </div>
+
+            {/* Sign In Button */}
+            <button
+              type="submit"
+              className="w-full h-12 mt-2 inline-flex items-center justify-center gap-2 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt transition-colors cursor-pointer"
+            >
+              <span>Sign In</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </form>
+
+          {/* Create Account Link */}
+          <div className="pt-5 border-t border-ink/15 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-ink/75">
+              New to Nyaya Saarathi?{" "}
+              <Link
+                href="/register"
+                className="font-semibold text-cobalt hover:text-ink hover:underline transition-colors ml-1"
+              >
+                Create an account
+              </Link>
+            </p>
+            <span className="text-xs text-ink/55">Individuals &amp; Advocates</span>
+          </div>
+        </section>
+
+        {/* Right Column (6 cols): Structured Editorial Context & Trust Panel */}
+        <aside
+          aria-label="Platform Overview"
+          className="lg:col-span-6 flex flex-col border border-ink/15 rounded-sm overflow-hidden"
         >
-          Create an account
-        </Link>
-      </p>
+          {/* Upper Ink Block */}
+          <div className="bg-ink text-ivory p-8 sm:p-10 flex flex-col gap-5">
+            <div className="inline-flex items-center gap-2 self-start px-2.5 py-1 rounded-sm bg-lime text-ink">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.08em]">
+                Protected Workspace
+              </span>
+            </div>
+
+            <h2 className="font-display font-bold text-2xl sm:text-3xl leading-[1.2] tracking-[-0.02em] text-ivory">
+              Structured legal assistance for citizens and advocates across India.
+            </h2>
+
+            <p className="text-sm sm:text-base text-ivory/75 leading-relaxed">
+              Sign in to review active legal requests, explore plain-language guides, and
+              communicate securely with verified legal professionals.
+            </p>
+          </div>
+
+          {/* Lower Structured Two-Column Audience Index on Ivory */}
+          <div className="bg-ivory grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-ink/15 border-t border-ink/15">
+            <div className="p-6 sm:p-7 flex flex-col gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">
+                01 / Individuals
+              </span>
+              <h3 className="font-display font-bold text-base text-ink">
+                Legal Guidance &amp; Requests
+              </h3>
+              <p className="text-xs sm:text-sm text-ink/70 leading-relaxed">
+                Track submitted matters, access saved legal resources, and connect with
+                verified counsel.
+              </p>
+            </div>
+
+            <div className="p-6 sm:p-7 flex flex-col gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-cobalt">
+                02 / Advocates
+              </span>
+              <h3 className="font-display font-bold text-base text-ink">
+                Matter &amp; Client Portal
+              </h3>
+              <p className="text-xs sm:text-sm text-ink/70 leading-relaxed">
+                Respond to incoming requests, manage case documents, and maintain your
+                Bar-verified profile.
+              </p>
+            </div>
+          </div>
+
+          {/* Trust Footer Strip */}
+          <div className="px-6 sm:px-7 py-4 border-t border-ink/15 bg-ivory flex items-center justify-between gap-4 text-xs text-ink/65">
+            <span>Your account. Your information. Protected.</span>
+            <span className="font-medium text-ink">Nyaya Saarathi</span>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

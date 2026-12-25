@@ -2,87 +2,143 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Mail, MailCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Mail, MailCheck, Send } from "lucide-react";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = React.useState("");
-  const [error, setError] = React.useState<string | null>(null);
-  const [sent, setSent] = React.useState(false);
+  const [error, setError] = React.useState(false);
+  const [sentEmail, setSentEmail] = React.useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.includes("@")) {
-      setError("Please enter a valid email address.");
-      setSent(false);
+    const trimmed = email.trim();
+    if (!EMAIL_REGEX.test(trimmed)) {
+      setError(true);
+      setSentEmail(null);
       return;
     }
-    setError(null);
-    setSent(true);
+    setError(false);
+    setSentEmail(trimmed);
   };
 
   return (
-    <div className="w-full max-w-md rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border p-gutter-xl space-y-gutter-lg">
-      <div className="space-y-1 text-center">
-        <h1 className="font-headline text-headline-md text-light-on-background dark:text-dark-on-background">
-          Forgot Password
-        </h1>
-        <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Enter your registered email address and we will prepare a password reset link.
-        </p>
-      </div>
-
-      {sent ? (
-        <div role="status" className="p-gutter-md rounded bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
-          <div className="flex items-center gap-2 font-title text-label-lg">
-            <MailCheck className="h-4 w-4" aria-hidden="true" />
-            <span>Reset Link Prepared (Demo Preview)</span>
+    <div className="w-full max-w-md mx-auto flex flex-col items-center text-center gap-7">
+      {!sentEmail ? (
+        <section
+          aria-label="Forgot Password"
+          className="w-full flex flex-col items-center gap-6"
+        >
+          <div className="w-20 h-20 rounded-sm bg-lime border border-ink/15 flex items-center justify-center text-ink">
+            <Mail className="h-9 w-9" aria-hidden="true" />
           </div>
-          <p className="font-body text-body-sm">
-            Email delivery will connect to Supabase Auth. You can preview the reset
-            screen below:
+
+          <div className="flex flex-col gap-2">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-ink">
+              Forgot your password?
+            </h1>
+            <p className="text-sm sm:text-base text-ink/70 leading-relaxed">
+              It happens. Enter your registered email address and we&apos;ll help you
+              regain access.
+            </p>
+          </div>
+
+          <form
+            onSubmit={handleSubmit}
+            className="w-full flex flex-col gap-4 text-left pt-2 border-t border-ink/15"
+            noValidate
+          >
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="fp-email"
+                className="text-xs font-semibold uppercase tracking-wide text-ink/80"
+              >
+                Registered Email Address
+              </label>
+              <div className="relative">
+                <Mail
+                  className="h-4 w-4 text-ink/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  id="fp-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (error) setError(false);
+                  }}
+                  placeholder="Enter your registered email"
+                  aria-invalid={error ? "true" : undefined}
+                  className="w-full h-12 pl-10 pr-4 rounded-sm bg-ivory border border-ink/25 text-sm text-ink placeholder:text-ink/45 focus:border-cobalt focus:ring-1 focus:ring-cobalt focus:outline-none transition-colors"
+                />
+              </div>
+              {error ? (
+                <p className="text-xs font-medium text-cobalt">
+                  Please enter a valid registered email address.
+                </p>
+              ) : null}
+            </div>
+
+            <button
+              type="submit"
+              className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors cursor-pointer"
+            >
+              <span>Send Reset Link</span>
+              <Send className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </form>
+
+          <p className="text-sm text-ink/70 pt-2">
+            Remember your password?{" "}
+            <Link
+              href="/login"
+              className="font-semibold text-cobalt hover:underline ml-1"
+            >
+              Back to Login
+            </Link>
           </p>
-          <Link href="/reset-password" className="inline-block font-label text-label-sm underline">
-            Continue to Reset Password Screen →
-          </Link>
-        </div>
-      ) : null}
-
-      {error ? (
-        <div role="alert" className="p-3 rounded bg-red-50 border border-red-200 font-body text-body-sm text-red-800">
-          {error}
-        </div>
-      ) : null}
-
-      <form onSubmit={handleSubmit} className="space-y-gutter-md" noValidate>
-        <div className="space-y-1.5">
-          <label htmlFor="forgot-email" className="block font-label text-label-sm">
-            Email Address
-          </label>
-          <div className="relative">
-            <Mail className="h-4 w-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
-            <Input
-              id="forgot-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email address"
-              className="pl-9"
-            />
+        </section>
+      ) : (
+        <section
+          role="status"
+          aria-label="Reset Link Sent"
+          className="w-full flex flex-col items-center gap-6"
+        >
+          <div className="w-20 h-20 rounded-sm bg-ink text-lime flex items-center justify-center">
+            <MailCheck className="h-9 w-9" aria-hidden="true" />
           </div>
-        </div>
 
-        <Button type="submit" className="w-full">
-          Send Reset Link
-        </Button>
-      </form>
+          <div className="flex flex-col gap-2">
+            <h1 className="font-display text-3xl font-bold tracking-[-0.025em] text-ink">
+              Check your inbox.
+            </h1>
+            <p className="text-sm sm:text-base text-ink/70 leading-relaxed">
+              We have prepared a password reset link for{" "}
+              <strong className="text-ink">{sentEmail}</strong>. Follow the link in
+              your email to set a new password. (Frontend demo preview — email
+              delivery connects to Supabase Auth.)
+            </p>
+          </div>
 
-      <div className="text-center">
-        <Link href="/login" className="font-label text-label-sm text-light-primary hover:underline">
-          Back to Login
-        </Link>
-      </div>
+          <div className="w-full flex flex-col gap-3">
+            <Link
+              href="/login"
+              className="w-full h-12 inline-flex items-center justify-center rounded-sm bg-ink text-ivory text-sm font-semibold hover:bg-cobalt transition-colors"
+            >
+              Return to Login
+            </Link>
+            <Link
+              href="/reset-password"
+              className="text-xs font-semibold text-cobalt hover:underline"
+            >
+              Preview Reset Password Screen →
+            </Link>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

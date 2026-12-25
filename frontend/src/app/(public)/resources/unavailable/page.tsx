@@ -1,45 +1,90 @@
-import Link from "next/link";
-import { AlertCircle, ArrowLeft } from "lucide-react";
+"use client";
 
-export default function PdfUnavailablePage() {
+import * as React from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { ArrowLeft, FileText } from "lucide-react";
+import { findResourceById } from "@/features/resources/mock-data";
+
+function PdfUnavailableContent() {
+  const searchParams = useSearchParams();
+  const docId = searchParams.get("doc");
+  const resource = findResourceById(docId);
+
   return (
-    <div className="py-section-lg">
-      <div className="max-w-lg mx-auto px-gutter-md space-y-gutter-md">
+    <div className="py-16 lg:py-24 px-5 sm:px-8">
+      <div className="max-w-lg mx-auto flex flex-col gap-6">
         <Link
           href="/resources"
-          className="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-primary"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-cobalt transition-colors w-fit"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to Resources</span>
         </Link>
 
-        <div className="p-gutter-xl rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-center space-y-gutter-md">
-          <div className="w-12 h-12 rounded-full mx-auto bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 flex items-center justify-center text-red-700 dark:text-red-300">
-            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+        <section
+          aria-label="PDF Unavailable"
+          className="w-full bg-ivory border border-ink/20 rounded-sm p-8 sm:p-12 text-center flex flex-col items-center gap-5"
+        >
+          <span className="w-14 h-14 rounded-sm bg-ink text-ivory flex items-center justify-center">
+            <FileText className="h-7 w-7" aria-hidden="true" />
+          </span>
+
+          <div className="flex flex-col gap-2">
+            <h1 className="font-display font-bold text-2xl tracking-[-0.02em] text-ink">
+              PDF Document Temporarily Unavailable
+            </h1>
+            {resource ? (
+              <p className="text-xs font-semibold text-cobalt">{resource.title}</p>
+            ) : null}
+            <p className="text-sm text-ink/75 leading-relaxed text-pretty">
+              We could not load or locate the requested PDF file. It may have been
+              moved, updated, or is temporarily unavailable.
+            </p>
           </div>
-          <h1 className="font-headline text-headline-md text-light-on-background dark:text-dark-on-background">
-            PDF Document Temporarily Unavailable
-          </h1>
-          <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            We could not load or locate the requested PDF file. It may have been
-            moved, updated, or is temporarily unavailable.
-          </p>
-          <div className="flex flex-wrap justify-center gap-gutter-sm pt-gutter-xs">
+
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2 w-full">
             <Link
-              href="/resources/viewer?doc=consumer-protection-handbook"
-              className="px-gutter-lg py-2.5 rounded bg-light-primary dark:bg-cta text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors"
+              href={
+                resource
+                  ? `/resources/viewer?doc=${encodeURIComponent(resource.id)}`
+                  : "/resources"
+              }
+              className="inline-flex items-center justify-center h-10 px-6 rounded-sm bg-cobalt text-ivory hover:bg-ink text-xs font-semibold transition-colors"
             >
               Retry Loading
             </Link>
+            {resource ? (
+              <Link
+                href={`/resources/${encodeURIComponent(resource.id)}`}
+                className="inline-flex items-center justify-center h-10 px-6 rounded-sm border border-ink/25 text-ink hover:border-cobalt hover:text-cobalt text-xs font-semibold transition-colors"
+              >
+                Resource Details
+              </Link>
+            ) : null}
             <Link
               href="/resources"
-              className="px-gutter-lg py-2.5 rounded border border-light-border dark:border-dark-border font-label text-label-lg text-light-on-surface hover:bg-light-surface-container transition-colors"
+              className="inline-flex items-center justify-center h-10 px-6 rounded-sm border border-ink/25 text-ink hover:border-cobalt hover:text-cobalt text-xs font-semibold transition-colors"
             >
               Browse All Resources
             </Link>
           </div>
-        </div>
+        </section>
       </div>
     </div>
+  );
+}
+
+export default function PdfUnavailablePage() {
+  return (
+    <React.Suspense
+      fallback={
+        <div className="max-w-lg mx-auto p-10 text-sm text-ink/75">
+          Loading status...
+        </div>
+      }
+    >
+      <PdfUnavailableContent />
+    </React.Suspense>
   );
 }
