@@ -4,6 +4,7 @@ Nyaya Saarathi is an Indian legal assistance platform connecting individuals wit
 
 - **Individual Portal (`/individual/*`)**: 20 implemented Stitch-aligned pages covering Dashboard, 6-step AI Legal Case Preparation (`assistant`, `consultation`, `proof-upload`, `proof-analysis`, `document-draft`, `final-approval`), Documents & Case Folders, Find an Advocate, Legal Requests, Messages, Notifications, Profile, and Settings.
 - **Advocate Portal (`/advocate/*`)**: 17 Stitch-aligned screens implemented as demo UI (`Implemented Demo UI` backed by `localStorage` in `src/features/advocate/portal-store.ts`), sharing `AdvocateLayout` / `AdvocateSidebar` and `PortalShell`, covering Dashboard, Professional Verification, Two-Stage Requests (`requests` & `requests/[requestId]`), Messages (`messages` & `messages/[conversationId]`), Active Cases & Case Workspace (including scoped AI Case Assistant, Document Viewer, and Evidence Viewer), My Documents, Public Profile, Availability, Notifications, Settings, and independent AI Legal Workspace (`ai/workspace`).
+- **Admin Portal (`/admin/*`)**: 5 route folders (`dashboard`, `verification-queue`, `audit-log`, `ai-monitoring`, and preserved `users`) with `page.tsx` + `page.md` in each, backed by 4 Stitch HTML references in `frontend/stitch-reference/admin/` (`AdminDashboard.html`, `VerificationQueue.html`, `AuditLog.html`, `AIMonitoring.html`).
 - Product backend integrations (database schema migrations, production Supabase Auth/Storage/Realtime, and live AI/RAG services) remain pending.
 
 ## Main Planned Features
@@ -331,14 +332,19 @@ nyaya-saarathi/
 │   │   │   │
 │   │   │   ├── admin/
 │   │   │   │   ├── ai-monitoring/
+│   │   │   │   │   ├── page.md
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── audit-log/
+│   │   │   │   │   ├── page.md
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── dashboard/
+│   │   │   │   │   ├── page.md
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── users/
+│   │   │   │   │   ├── page.md
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── verification-queue/
+│   │   │   │   │   ├── page.md
 │   │   │   │   │   └── page.tsx
 │   │   │   │   └── layout.tsx
 │   │   │   │

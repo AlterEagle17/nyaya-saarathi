@@ -287,23 +287,21 @@ The project is organized into the following major modules:
 
 ---
 
-## 13. Admin and Verification Module (Proposed)
+## 13. Admin Governance Module
 
-**Purpose:** Support administrative operations and advocate verification.
+**Purpose:** Support platform governance, Bar Council advocate verification, AI compliance monitoring, audit logging, and user role oversight.
 
-### Proposed Features
-- Admin dashboard.
-- User management.
-- Advocate verification review.
-- Profile moderation.
-- Platform monitoring.
+### Admin Routes (`src/app/admin/`)
 
-### Responsibilities
-- Review advocate verification information.
-- Manage permitted administrative operations.
-- Support platform integrity.
+| Route | Stitch Reference | Responsibilities |
+|---|---|---|
+| `/admin/dashboard` | `frontend/stitch-reference/admin/AdminDashboard.html` | Operations KPIs, priority verification overview, and AI compliance summary. |
+| `/admin/verification-queue` | `frontend/stitch-reference/admin/VerificationQueue.html` | Review Bar Council credentials and approve/reject advocate applications. |
+| `/admin/audit-log` | `frontend/stitch-reference/admin/AuditLog.html` | Search and inspect chronological consent, stage transition, and verification events. |
+| `/admin/ai-monitoring` | `frontend/stitch-reference/admin/AIMonitoring.html` | Track disclaimer enforcement, fact attribution rates, and guardrail alerts. |
+| `/admin/users` | *(Preserved existing module)* | Search and filter registered `individual`, `advocate`, and `admin` accounts. |
 
-**Note:** Admin workflows and permissions must be finalized before implementation.
+Each route folder contains `page.tsx` (route implementation) and `page.md` (route specification), wrapped by `src/app/admin/layout.tsx` (`AdminLayout` + `AdminSidebar`).
 
 ---
 

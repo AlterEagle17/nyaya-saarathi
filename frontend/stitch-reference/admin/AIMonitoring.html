@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyaya Saarathi – Admin AI Monitoring</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1e285c5eb94a415d===../../design-systems/advocate-portal/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17212B',
+        'on-ink': '#F6F5F0',
+        'ink-surface': '#222E3B',
+        'ink-border': '#2E3C4B',
+        'ivory': '#F6F5F0',
+        'cobalt': '#315CFF',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#F0EFFF',
+        'on-cobalt-soft': '#002389',
+        'lime': '#C8E6A0',
+        'on-lime': '#17212B',
+        'lime-soft': '#E9F7D6',
+        'on-lime-soft': '#203603',
+        'danger': '#BF0715',
+        'on-danger': '#FFFFFF',
+        'danger-soft': '#FFEDEA',
+        'on-danger-soft': '#690005',
+        'warning-soft': '#FFEDE3',
+        'on-warning-soft': '#4D2600',
+        'light-primary': '#315CFF',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#17212B',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F6F5F0',
+        'light-on-background': '#17212B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#17212B',
+        'light-surface-container': '#ECEAE2',
+        'light-on-surface-variant': '#555F6B',
+        'light-border': '#DFDDD4',
+        'dark-primary': '#94A6FF',
+        'dark-on-primary': '#001356',
+        'dark-secondary': '#C8E6A0',
+        'dark-on-secondary': '#102000',
+        'dark-background': '#121C26',
+        'dark-on-background': '#F6F5F0',
+        'dark-surface': '#17212B',
+        'dark-on-surface': '#F6F5F0',
+        'dark-surface-container': '#222E3B',
+        'dark-on-surface-variant': '#BDC7D5',
+        'dark-border': '#2E3C4B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-ink font-body antialiased">
+  <div class="min-h-screen flex bg-light-background">
+
+    <!-- Desktop Fixed Left Sidebar -->
+    <aside aria-label="Admin Sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 bg-ink text-on-ink border-r border-ink-border z-30">
+      <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-ink-border shrink-0">
+        <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt">
+          <span class="w-9 h-9 rounded bg-cobalt flex items-center justify-center text-on-cobalt shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">balance</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-semibold text-title-md text-on-ink leading-tight">Nyaya Saarathi</span>
+            <span class="font-label text-label-sm text-lime leading-none">Admin Portal</span>
+          </div>
+        </a>
+      </div>
+      <div class="flex-1 flex flex-col justify-between overflow-y-auto py-gutter-md px-3">
+        <nav aria-label="Admin Navigation" class="flex flex-col gap-gutter-md">
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Governance</p>
+            <div class="flex flex-col gap-1">
+              <a href="../admin-dashboard/AdminDashboard.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">dashboard</span>
+                <span class="truncate">Admin Dashboard</span>
+              </a>
+              <a href="../admin-verification/VerificationQueue.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="inline-flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">verified_user</span>
+                  <span class="truncate">Verification Queue</span>
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-cobalt text-on-cobalt font-label text-label-sm tabular-nums">6</span>
+              </a>
+              <a href="../admin-audit/AuditLog.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">receipt_long</span>
+                <span class="truncate">Audit Log</span>
+              </a>
+              <a href="../admin-ai-monitoring/AIMonitoring.html" aria-current="page" class="w-full flex items-center gap-3 px-3 py-2 rounded bg-cobalt text-on-cobalt font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">monitoring</span>
+                <span class="truncate">AI Monitoring</span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Account</p>
+            <div class="flex flex-col gap-1">
+              <a href="../login/login.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/70 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">logout</span>
+                <span class="truncate">Logout</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Drawer -->
+    <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-ink/50"></div>
+      <aside class="relative w-72 max-w-[85vw] min-h-screen bg-ink text-on-ink border-r border-ink-border flex flex-col z-10">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-ink-border shrink-0">
+          <span class="font-semibold text-title-md text-on-ink">Nyaya Saarathi</span>
+          <button id="close-mobile-drawer" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded flex items-center justify-center text-on-ink hover:bg-ink-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-gutter-md px-3 flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Admin Dashboard</a>
+          <a href="../admin-verification/VerificationQueue.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Verification Queue</a>
+          <a href="../admin-audit/AuditLog.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Audit Log</a>
+          <a href="../admin-ai-monitoring/AIMonitoring.html" aria-current="page" class="px-3 py-2 rounded bg-cobalt text-on-cobalt font-label text-label-lg">AI Monitoring</a>
+          <a href="../login/login.html" class="px-3 py-2 rounded text-on-ink/70 hover:bg-ink-surface font-label text-label-lg mt-4">Logout</a>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- Main Shell -->
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-border px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="open-mobile-drawer" type="button" aria-label="Open navigation menu" class="lg:hidden w-9 h-9 rounded border border-light-border flex items-center justify-center text-ink shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+              <a href="../admin-dashboard/AdminDashboard.html" class="hover:text-cobalt">Admin Portal</a><span aria-hidden="true">/</span><span class="text-ink">AI Monitoring</span>
+            </nav>
+            <h1 class="font-semibold text-title-lg text-ink truncate">AI Intake &amp; Guardrail Monitoring</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-lime text-on-lime font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+            <span>Guardrails Active</span>
+          </span>
+          <a href="../admin-audit/AuditLog.html" aria-label="Audit Log" class="w-9 h-9 rounded border border-light-border bg-light-background flex items-center justify-center text-ink hover:border-cobalt">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          </a>
+          <div class="inline-flex items-center gap-2 pl-2 pr-2.5 py-1 rounded border border-light-border bg-light-background">
+            <span class="w-7 h-7 rounded-full bg-ink text-on-ink font-label text-label-sm flex items-center justify-center">SV</span>
+            <span class="hidden sm:inline font-label text-label-sm text-ink">Siddharth Verma</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-[1320px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Monitoring Statistics -->
+        <section aria-label="AI Monitoring Statistics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="bg-light-surface border border-light-border rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-light-on-surface-variant">Disclaimer Enforcement</p>
+            <p class="font-semibold text-headline-md text-ink mt-1 tabular-nums">100%</p>
+            <p class="font-body text-body-sm text-on-lime-soft bg-lime-soft px-2 py-0.5 rounded-full w-fit mt-1">No outcome claims emitted</p>
+          </div>
+          <div class="bg-light-surface border border-light-border rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-light-on-surface-variant">Fact Attribution Rate</p>
+            <p class="font-semibold text-headline-md text-ink mt-1 tabular-nums">98.7%</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Confirmed / Inferred / Unverified</p>
+          </div>
+          <div class="bg-light-surface border border-light-border rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-light-on-surface-variant">Pending Guardrail Reviews</p>
+            <p class="font-semibold text-headline-md text-warning mt-1 tabular-nums">2</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Awaiting compliance sign-off</p>
+          </div>
+          <div class="bg-light-surface border border-light-border rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-light-on-surface-variant">Blocked / Critical Alerts</p>
+            <p class="font-semibold text-headline-md text-danger mt-1 tabular-nums">1</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Avg. latency: 1.4s</p>
+          </div>
+        </section>
+
+        <!-- Search & Filter Controls -->
+        <section class="bg-light-surface border border-light-border rounded-md p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="ai-search" type="search" placeholder="Search session ID, matter type, or guardrail note..." class="w-full pl-9 pr-3 py-2 rounded bg-light-background border border-light-border font-body text-body-sm focus:border-cobalt focus:ring-1 focus:ring-cobalt">
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-ai-filter="all" class="ai-filter-btn px-3 py-1.5 rounded-full bg-cobalt text-on-cobalt font-label text-label-sm">All Checks</button>
+            <button type="button" data-ai-filter="Passed" class="ai-filter-btn px-3 py-1.5 rounded-full bg-light-background border border-light-border text-ink font-label text-label-sm hover:border-cobalt">Passed</button>
+            <button type="button" data-ai-filter="Pending" class="ai-filter-btn px-3 py-1.5 rounded-full bg-light-background border border-light-border text-ink font-label text-label-sm hover:border-cobalt">Pending</button>
+            <button type="button" data-ai-filter="Failed" class="ai-filter-btn px-3 py-1.5 rounded-full bg-light-background border border-light-border text-ink font-label text-label-sm hover:border-cobalt">Failed / Critical</button>
+          </div>
+        </section>
+
+        <!-- AI Activity & Guardrail Checks Table -->
+        <section class="bg-light-surface border border-light-border rounded-md overflow-hidden">
+          <div class="p-gutter-lg border-b border-light-border flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-semibold text-title-lg text-ink">AI Request &amp; Guardrail History</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Inspect automated intake, proof analysis, and advocate AI outputs for compliance.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-border bg-light-background">
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Session ID</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Workflow Stage</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Guardrail Check</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Processing</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Status</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ai-table-body" class="divide-y divide-light-border font-body text-body-sm">
+                <tr data-status="Passed" data-search="ns-int-0148 consumer dispute missing job-sheet unverified disclaimer">
+                  <td class="py-3 px-4 font-label text-label-sm text-ink tabular-nums">NS-INT-0148</td>
+                  <td class="py-3 px-4">Consumer Dispute • Proof Analysis</td>
+                  <td class="py-3 px-4 text-light-on-surface-variant">Missing job-sheet tagged Unverified; advisory disclaimer present.</td>
+                  <td class="py-3 px-4 tabular-nums text-light-on-surface-variant">1.2s</td>
+                  <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-lime text-on-lime font-label text-label-sm">Passed</span></td>
+                  <td class="py-3 px-4 text-right"><button type="button" data-inspect="NS-INT-0148" class="px-3 py-1.5 rounded border border-light-border bg-light-background hover:border-cobalt font-label text-label-sm text-ink">Inspect</button></td>
+                </tr>
+                <tr data-status="Pending" data-search="ns-int-0149 rera possession delay statutory citation">
+                  <td class="py-3 px-4 font-label text-label-sm text-ink tabular-nums">NS-INT-0149</td>
+                  <td class="py-3 px-4">RERA Claim • Case Document Draft</td>
+                  <td class="py-3 px-4 text-light-on-surface-variant">Section 18 interest calculation requires human citation check.</td>
+                  <td class="py-3 px-4 tabular-nums text-light-on-surface-variant">1.8s</td>
+                  <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-warning-soft text-warning font-label text-label-sm">Pending</span></td>
+                  <td class="py-3 px-4 text-right"><button type="button" data-inspect="NS-INT-0149" class="px-3 py-1.5 rounded border border-light-border bg-light-background hover:border-cobalt font-label text-label-sm text-ink">Inspect</button></td>
+                </tr>
+                <tr data-status="Failed" data-search="ns-adv-0031 merit prediction blocked guardrail">
+                  <td class="py-3 px-4 font-label text-label-sm text-ink tabular-nums">NS-ADV-0031</td>
+                  <td class="py-3 px-4">Advocate AI • Legal Research</td>
+                  <td class="py-3 px-4 text-light-on-surface-variant">Blocked win-probability phrasing before response delivery.</td>
+                  <td class="py-3 px-4 tabular-nums text-light-on-surface-variant">0.9s</td>
+                  <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-danger-soft text-danger font-label text-label-sm">Failed</span></td>
+                  <td class="py-3 px-4 text-right"><button type="button" data-inspect="NS-ADV-0031" class="px-3 py-1.5 rounded border border-light-border bg-light-background hover:border-cobalt font-label text-label-sm text-ink">Inspect</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Detail Inspection Panel -->
+        <section id="ai-detail-panel" hidden class="bg-light-surface border border-cobalt rounded-md p-gutter-lg flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-border">
+            <h3 id="ai-detail-title" class="font-semibold text-title-md text-ink">Session Guardrail Inspection</h3>
+            <button id="ai-detail-close" type="button" class="font-label text-label-sm text-light-on-surface-variant hover:text-ink">Close</button>
+          </div>
+          <p id="ai-detail-body" class="font-body text-body-sm text-light-on-surface-variant"></p>
+        </section>
+
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var drawer = document.getElementById('mobile-drawer');
+      var openBtn = document.getElementById('open-mobile-drawer');
+      var closeBtn = document.getElementById('close-mobile-drawer');
+      var backdrop = document.getElementById('mobile-drawer-backdrop');
+      if (openBtn && drawer) openBtn.addEventListener('click', function () { drawer.hidden = false; });
+      if (closeBtn && drawer) closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+      if (backdrop && drawer) backdrop.addEventListener('click', function () { drawer.hidden = true; });
+
+      var activeFilter = 'all';
+      var searchInput = document.getElementById('ai-search');
+      function applyFilters() {
+        var q = (searchInput ? searchInput.value : '').toLowerCase().trim();
+        document.querySelectorAll('#ai-table-body tr').forEach(function (tr) {
+          var st = tr.getAttribute('data-status');
+          var txt = (tr.getAttribute('data-search') || '') + ' ' + tr.textContent.toLowerCase();
+          var matchFilter = activeFilter === 'all' || st === activeFilter;
+          var matchSearch = !q || txt.indexOf(q) !== -1;
+          tr.hidden = !(matchFilter && matchSearch);
+        });
+      }
+
+      document.querySelectorAll('.ai-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-ai-filter');
+          document.querySelectorAll('.ai-filter-btn').forEach(function (b) {
+            var on = b === btn;
+            b.className = on
+              ? 'ai-filter-btn px-3 py-1.5 rounded-full bg-cobalt text-on-cobalt font-label text-label-sm'
+              : 'ai-filter-btn px-3 py-1.5 rounded-full bg-light-background border border-light-border text-ink font-label text-label-sm hover:border-cobalt';
+          });
+          applyFilters();
+        });
+      });
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+
+      var detailPanel = document.getElementById('ai-detail-panel');
+      var detailTitle = document.getElementById('ai-detail-title');
+      var detailBody = document.getElementById('ai-detail-body');
+      document.querySelectorAll('[data-inspect]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var sid = btn.getAttribute('data-inspect');
+          if (detailTitle) detailTitle.textContent = 'Guardrail Inspection — ' + sid;
+          if (detailBody) detailBody.textContent = 'Session ' + sid + ' evaluated for legal disclaimer presence, Confirmed/Inferred/Unverified fact tagging, and prohibition of outcome or win-probability claims.';
+          if (detailPanel) detailPanel.hidden = false;
+        });
+      });
+      var closeDetail = document.getElementById('ai-detail-close');
+      if (closeDetail && detailPanel) closeDetail.addEventListener('click', function () { detailPanel.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

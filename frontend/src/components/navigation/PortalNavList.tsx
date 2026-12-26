@@ -25,7 +25,7 @@ interface PortalSidebarContentProps {
   onNavigate?: () => void;
   onLogout?: () => void;
   logoutDescription?: string;
-  variant?: "default" | "ink";
+  variant?: "default" | "ink" | "light-admin";
 }
 
 export function PortalSidebarContent({
@@ -42,6 +42,7 @@ export function PortalSidebarContent({
   const [logoutOpen, setLogoutOpen] = React.useState(false);
 
   const isInk = variant === "ink";
+  const isLightAdmin = variant === "light-admin";
 
   const renderItem = (item: PortalNavItem) => {
     const Icon = item.icon;
@@ -53,7 +54,7 @@ export function PortalSidebarContent({
         pathname.startsWith(`${item.href}/`));
 
     if (isInk) {
-      return (
+  return (
         <Link
           key={item.href}
           href={item.href}
@@ -86,7 +87,7 @@ export function PortalSidebarContent({
       );
     }
 
-    return (
+  return (
       <Link
         key={item.href}
         href={item.href}
@@ -120,7 +121,7 @@ export function PortalSidebarContent({
   };
 
   if (isInk) {
-    return (
+  return (
       <>
         <div className="flex h-full flex-col justify-between bg-ink text-ivory border-r border-white/10">
           {/* Brand Header */}
@@ -205,6 +206,113 @@ export function PortalSidebarContent({
           description={
             logoutDescription ??
             "Are you sure you want to log out of your Individual Portal? Any unsaved AI intake drafts in this demo session should be saved first."
+          }
+          confirmLabel="Logout"
+          cancelLabel="Stay Signed In"
+          danger
+        />
+      </>
+    );
+  }
+
+  if (isLightAdmin) {
+    return (
+      <>
+        <div className="h-full flex flex-col justify-between bg-white border-r border-slate-200 select-none">
+          <div className="flex flex-col min-h-0 flex-1">
+            {/* Brand Section */}
+            <div className="h-[68px] px-5 border-b border-slate-200 flex items-center gap-3 shrink-0">
+              <div className="w-9 h-9 rounded-md bg-[#17212B] flex items-center justify-center shrink-0">
+                <Scale className="h-4 w-4 text-white" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <p className="font-display font-bold text-sm text-[#17212B] leading-tight truncate">
+                  Nyaya Saarathi
+                </p>
+                <p className="text-[11px] font-medium text-slate-500 leading-tight truncate">
+                  {portalTitle ?? "Admin Governance"}
+                </p>
+              </div>
+            </div>
+
+            {/* Primary Navigation */}
+            <nav
+              aria-label="Admin Governance navigation"
+              className="flex-1 overflow-y-auto px-3.5 py-4 space-y-1.5"
+            >
+              {primaryItems.map((item) => {
+                const Icon = item.icon;
+                const isActive =
+                  pathname === item.href ||
+                  (item.href !== "/admin/dashboard" &&
+                    pathname.startsWith(`${item.href}/`));
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={onNavigate}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                      "flex items-center justify-between gap-2 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
+                      isActive
+                        ? "bg-[#315CFF] text-white"
+                        : "bg-white text-[#17212B] hover:bg-[#F6F5F0]"
+                    )}
+                  >
+                    <span className="flex items-center gap-3 min-w-0">
+                      <Icon
+                        className={cn(
+                          "h-[18px] w-[18px] shrink-0",
+                          isActive ? "text-white" : "text-slate-500"
+                        )}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    {typeof item.badge === "number" && item.badge > 0 ? (
+                      <span
+                        className={cn(
+                          "inline-flex items-center justify-center px-2 py-0.5 text-[11px] font-semibold rounded-full tabular-nums shrink-0",
+                          isActive
+                            ? "bg-white/20 text-white"
+                            : "bg-[#C8E6A0] text-[#17212B]"
+                        )}
+                      >
+                        {item.badge}
+                      </span>
+                    ) : null}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Bottom Logout Section */}
+          <div className="p-3.5 border-t border-slate-200 shrink-0">
+            <button
+              type="button"
+              onClick={() => setLogoutOpen(true)}
+              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-[#17212B] hover:bg-[#F6F5F0] transition-colors text-left cursor-pointer"
+            >
+              <LogOut className="h-[18px] w-[18px] text-slate-500 shrink-0" aria-hidden="true" />
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+
+        <ConfirmDialog
+          open={logoutOpen}
+          onClose={() => setLogoutOpen(false)}
+          onConfirm={() => {
+            setLogoutOpen(false);
+            onNavigate?.();
+            onLogout?.();
+          }}
+          title="Confirm Logout"
+          description={
+            logoutDescription ??
+            "Are you sure you want to log out of your Admin Governance Console?"
           }
           confirmLabel="Logout"
           cancelLabel="Stay Signed In"

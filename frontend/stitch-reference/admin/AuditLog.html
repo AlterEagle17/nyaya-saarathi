@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyaya Saarathi – Admin Audit Log</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1e285c5eb94a415d===../../design-systems/advocate-portal/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17212B',
+        'on-ink': '#F6F5F0',
+        'ink-surface': '#222E3B',
+        'ink-border': '#2E3C4B',
+        'ivory': '#F6F5F0',
+        'cobalt': '#315CFF',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#F0EFFF',
+        'on-cobalt-soft': '#002389',
+        'lime': '#C8E6A0',
+        'on-lime': '#17212B',
+        'lime-soft': '#E9F7D6',
+        'on-lime-soft': '#203603',
+        'danger': '#BF0715',
+        'on-danger': '#FFFFFF',
+        'danger-soft': '#FFEDEA',
+        'on-danger-soft': '#690005',
+        'warning-soft': '#FFEDE3',
+        'on-warning-soft': '#4D2600',
+        'light-primary': '#315CFF',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#17212B',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F6F5F0',
+        'light-on-background': '#17212B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#17212B',
+        'light-surface-container': '#ECEAE2',
+        'light-on-surface-variant': '#555F6B',
+        'light-border': '#DFDDD4',
+        'dark-primary': '#94A6FF',
+        'dark-on-primary': '#001356',
+        'dark-secondary': '#C8E6A0',
+        'dark-on-secondary': '#102000',
+        'dark-background': '#121C26',
+        'dark-on-background': '#F6F5F0',
+        'dark-surface': '#17212B',
+        'dark-on-surface': '#F6F5F0',
+        'dark-surface-container': '#222E3B',
+        'dark-on-surface-variant': '#BDC7D5',
+        'dark-border': '#2E3C4B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-ink font-body antialiased">
+  <div class="min-h-screen flex bg-light-background">
+
+    <!-- Desktop Fixed Left Sidebar -->
+    <aside aria-label="Admin Sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 bg-ink text-on-ink border-r border-ink-border z-30">
+      <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-ink-border shrink-0">
+        <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt">
+          <span class="w-9 h-9 rounded bg-cobalt flex items-center justify-center text-on-cobalt shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">balance</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-semibold text-title-md text-on-ink leading-tight">Nyaya Saarathi</span>
+            <span class="font-label text-label-sm text-lime leading-none">Admin Portal</span>
+          </div>
+        </a>
+      </div>
+      <div class="flex-1 flex flex-col justify-between overflow-y-auto py-gutter-md px-3">
+        <nav aria-label="Admin Navigation" class="flex flex-col gap-gutter-md">
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Governance</p>
+            <div class="flex flex-col gap-1">
+              <a href="../admin-dashboard/AdminDashboard.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">dashboard</span>
+                <span class="truncate">Admin Dashboard</span>
+              </a>
+              <a href="../admin-verification/VerificationQueue.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="inline-flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">verified_user</span>
+                  <span class="truncate">Verification Queue</span>
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-cobalt text-on-cobalt font-label text-label-sm tabular-nums">6</span>
+              </a>
+              <a href="../admin-audit/AuditLog.html" aria-current="page" class="w-full flex items-center gap-3 px-3 py-2 rounded bg-cobalt text-on-cobalt font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">receipt_long</span>
+                <span class="truncate">Audit Log</span>
+              </a>
+              <a href="../admin-ai-monitoring/AIMonitoring.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">monitoring</span>
+                <span class="truncate">AI Monitoring</span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Account</p>
+            <div class="flex flex-col gap-1">
+              <a href="../login/login.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/70 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">logout</span>
+                <span class="truncate">Logout</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Drawer -->
+    <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-ink/50"></div>
+      <aside class="relative w-72 max-w-[85vw] min-h-screen bg-ink text-on-ink border-r border-ink-border flex flex-col z-10">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-ink-border shrink-0">
+          <span class="font-semibold text-title-md text-on-ink">Nyaya Saarathi</span>
+          <button id="close-mobile-drawer" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded flex items-center justify-center text-on-ink hover:bg-ink-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-gutter-md px-3 flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Admin Dashboard</a>
+          <a href="../admin-verification/VerificationQueue.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Verification Queue</a>
+          <a href="../admin-audit/AuditLog.html" aria-current="page" class="px-3 py-2 rounded bg-cobalt text-on-cobalt font-label text-label-lg">Audit Log</a>
+          <a href="../admin-ai-monitoring/AIMonitoring.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">AI Monitoring</a>
+          <a href="../login/login.html" class="px-3 py-2 rounded text-on-ink/70 hover:bg-ink-surface font-label text-label-lg mt-4">Logout</a>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- Main Shell -->
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-border px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="open-mobile-drawer" type="button" aria-label="Open navigation menu" class="lg:hidden w-9 h-9 rounded border border-light-border flex items-center justify-center text-ink shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+              <a href="../admin-dashboard/AdminDashboard.html" class="hover:text-cobalt">Admin Portal</a><span aria-hidden="true">/</span><span class="text-ink">Audit Log</span>
+            </nav>
+            <h1 class="font-semibold text-title-lg text-ink truncate">Immutable Workflow &amp; Consent Audit Log</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-lime text-on-lime font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span>Tamper-Evident Log</span>
+          </span>
+          <div class="inline-flex items-center gap-2 pl-2 pr-2.5 py-1 rounded border border-light-border bg-light-background">
+            <span class="w-7 h-7 rounded-full bg-ink text-on-ink font-label text-label-sm flex items-center justify-center">SV</span>
+            <span class="hidden sm:inline font-label text-label-sm text-ink">Siddharth Verma</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-[1320px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Search & Filter Controls -->
+        <section class="bg-light-surface border border-light-border rounded-md p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="audit-search" type="search" placeholder="Search actor, event description, or matter ID..." class="w-full pl-9 pr-3 py-2 rounded bg-light-background border border-light-border font-body text-body-sm focus:border-cobalt focus:ring-1 focus:ring-cobalt">
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-audit-filter="all" class="audit-filter-btn px-3 py-1.5 rounded-full bg-cobalt text-on-cobalt font-label text-label-sm">All Events</button>
+            <button type="button" data-audit-filter="Consent" class="audit-filter-btn px-3 py-1.5 rounded-full bg-light-background border border-light-border text-ink font-label text-label-sm hover:border-cobalt">Document Consent</button>
+            <button type="button" data-audit-filter="Stage" class="audit-filter-btn px-3 py-1.5 rounded-full bg-light-background border border-light-border text-ink font-label text-label-sm hover:border-cobalt">Stage Transitions</button>
+            <button type="button" data-audit-filter="Verification" class="audit-filter-btn px-3 py-1.5 rounded-full bg-light-background border border-light-border text-ink font-label text-label-sm hover:border-cobalt">Verifications</button>
+          </div>
+        </section>
+
+        <!-- Audit Log Table -->
+        <section class="bg-light-surface border border-light-border rounded-md overflow-hidden">
+          <div class="p-gutter-lg border-b border-light-border flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-semibold text-title-lg text-ink">Audit Event History</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Chronological record of document approvals, stage transitions, and verification actions.</p>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">318 events in last 24h</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-border bg-light-background">
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Timestamp</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Actor</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Action Details</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Related Entity</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Status</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant text-right">Inspect</th>
+                </tr>
+              </thead>
+              <tbody id="audit-table-body" class="divide-y divide-light-border font-body text-body-sm">
+                <tr data-cat="Consent" data-id="EVT-90421">
+                  <td class="py-3 px-4 tabular-nums text-light-on-surface-variant">18 Dec 2026, 16:18</td>
+                  <td class="py-3 px-4 font-medium text-ink">Aarav Sharma (Individual)</td>
+                  <td class="py-3 px-4">Case Document Approved &amp; Locked (v1.2)</td>
+                  <td class="py-3 px-4 tabular-nums text-cobalt">DOC-NS-2026-0148</td>
+                  <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-lime text-on-lime font-label text-label-sm">Verified</span></td>
+                  <td class="py-3 px-4 text-right"><button type="button" data-evt="EVT-90421" class="px-3 py-1 rounded border border-light-border bg-light-background hover:border-cobalt font-label text-label-sm text-ink">Details</button></td>
+                </tr>
+                <tr data-cat="Stage" data-id="EVT-90418">
+                  <td class="py-3 px-4 tabular-nums text-light-on-surface-variant">18 Dec 2026, 14:05</td>
+                  <td class="py-3 px-4 font-medium text-ink">Adv. Meera Deshmukh</td>
+                  <td class="py-3 px-4">Stage 1 Conversation Accepted</td>
+                  <td class="py-3 px-4 tabular-nums text-cobalt">NS-2026-0145</td>
+                  <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-lime text-on-lime font-label text-label-sm">Recorded</span></td>
+                  <td class="py-3 px-4 text-right"><button type="button" data-evt="EVT-90418" class="px-3 py-1 rounded border border-light-border bg-light-background hover:border-cobalt font-label text-label-sm text-ink">Details</button></td>
+                </tr>
+                <tr data-cat="Stage" data-id="EVT-90392">
+                  <td class="py-3 px-4 tabular-nums text-light-on-surface-variant">10 Dec 2026, 11:42</td>
+                  <td class="py-3 px-4 font-medium text-ink">Adv. Rajesh Kulkarni</td>
+                  <td class="py-3 px-4">Stage 2 Case Accepted (Workspace Created)</td>
+                  <td class="py-3 px-4 tabular-nums text-cobalt">CASE-2026-0089</td>
+                  <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-lime text-on-lime font-label text-label-sm">Recorded</span></td>
+                  <td class="py-3 px-4 text-right"><button type="button" data-evt="EVT-90392" class="px-3 py-1 rounded border border-light-border bg-light-background hover:border-cobalt font-label text-label-sm text-ink">Details</button></td>
+                </tr>
+                <tr data-cat="Verification" data-id="EVT-90375">
+                  <td class="py-3 px-4 tabular-nums text-light-on-surface-variant">09 Dec 2026, 09:15</td>
+                  <td class="py-3 px-4 font-medium text-ink">Siddharth Verma (Admin)</td>
+                  <td class="py-3 px-4">Approved Bar Council Credentials (TN/1842/2018)</td>
+                  <td class="py-3 px-4 tabular-nums text-cobalt">VER-2026-0092</td>
+                  <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-lime text-on-lime font-label text-label-sm">Approved</span></td>
+                  <td class="py-3 px-4 text-right"><button type="button" data-evt="EVT-90375" class="px-3 py-1 rounded border border-light-border bg-light-background hover:border-cobalt font-label text-label-sm text-ink">Details</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Event Inspection Panel -->
+        <section id="audit-detail-panel" hidden class="bg-light-surface border border-cobalt rounded-md p-gutter-lg flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-border">
+            <h3 id="audit-detail-title" class="font-semibold text-title-md text-ink">Audit Event Metadata</h3>
+            <button id="audit-detail-close" type="button" class="font-label text-label-sm text-light-on-surface-variant hover:text-ink">Close</button>
+          </div>
+          <p id="audit-detail-body" class="font-body text-body-sm text-light-on-surface-variant"></p>
+        </section>
+
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var drawer = document.getElementById('mobile-drawer');
+      var openBtn = document.getElementById('open-mobile-drawer');
+      var closeBtn = document.getElementById('close-mobile-drawer');
+      var backdrop = document.getElementById('mobile-drawer-backdrop');
+      if (openBtn && drawer) openBtn.addEventListener('click', function () { drawer.hidden = false; });
+      if (closeBtn && drawer) closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+      if (backdrop && drawer) backdrop.addEventListener('click', function () { drawer.hidden = true; });
+
+      var activeCat = 'all';
+      var searchInp = document.getElementById('audit-search');
+      function filterRows() {
+        var q = (searchInp ? searchInp.value : '').toLowerCase().trim();
+        document.querySelectorAll('#audit-table-body tr').forEach(function (tr) {
+          var cat = tr.getAttribute('data-cat');
+          var okCat = activeCat === 'all' || cat === activeCat;
+          var okSearch = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+          tr.hidden = !(okCat && okSearch);
+        });
+      }
+
+      document.querySelectorAll('.audit-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCat = btn.getAttribute('data-audit-filter');
+          document.querySelectorAll('.audit-filter-btn').forEach(function (b) {
+            var on = b === btn;
+            b.className = on
+              ? 'audit-filter-btn px-3 py-1.5 rounded-full bg-cobalt text-on-cobalt font-label text-label-sm'
+              : 'audit-filter-btn px-3 py-1.5 rounded-full bg-light-background border border-light-border text-ink font-label text-label-sm hover:border-cobalt';
+          });
+          filterRows();
+        });
+      });
+      if (searchInp) searchInp.addEventListener('input', filterRows);
+
+      var panel = document.getElementById('audit-detail-panel');
+      var titleEl = document.getElementById('audit-detail-title');
+      var bodyEl = document.getElementById('audit-detail-body');
+      document.querySelectorAll('[data-evt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-evt');
+          if (titleEl) titleEl.textContent = 'Immutable Event Record — ' + id;
+          if (bodyEl) bodyEl.textContent = 'Event ' + id + ' • SHA-256 Digest: 8f4c...b92e • Authenticated session • Consent & timestamp verified against platform ledger.';
+          if (panel) panel.hidden = false;
+        });
+      });
+      var closeBtnPanel = document.getElementById('audit-detail-close');
+      if (closeBtnPanel && panel) closeBtnPanel.addEventListener('click', function () { panel.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

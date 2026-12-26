@@ -1,267 +1,310 @@
 "use client";
 
-import * as React from "react";
-import { FileText } from "lucide-react";
-import { PageHeader } from "@/components/common/PageHeader";
-import { StatusBadge } from "@/components/common/StatusBadge";
-import { Button } from "@/components/ui/button";
-import { Dialog } from "@/components/ui/dialog";
-import { Textarea } from "@/components/ui/textarea";
+import React, { useMemo, useState } from "react";
+import {
+  BadgeCheck,
+  CheckCircle2,
+  FileText,
+  Search,
+  XCircle,
+} from "lucide-react";
+import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import {
   INITIAL_VERIFICATION_QUEUE,
   type VerificationQueueItem,
 } from "@/features/admin/mock-data";
 
+type StatusFilter = "all" | "Under Review" | "Approved" | "Rejected";
+
+interface DecisionRecord {
+  id: string;
+  advocateName: string;
+  decision: "Approved" | "Rejected";
+  timestamp: string;
+  note?: string;
+}
+
 export default function AdminVerificationQueuePage() {
-  const [queue, setQueue] = React.useState(INITIAL_VERIFICATION_QUEUE);
-  const [selected, setSelected] = React.useState<VerificationQueueItem | null>(
-    INITIAL_VERIFICATION_QUEUE[0] ?? null
-  );
-  const [previewDoc, setPreviewDoc] = React.useState<string | null>(null);
-  const [rejectReason, setRejectReason] = React.useState("");
-  const [error, setError] = React.useState<string | null>(null);
+  const [queue, setQueue] = useState<VerificationQueueItem[]>(INITIAL_VERIFICATION_QUEUE);
+  const [filter, setFilter] = useState<StatusFilter>("all");
+  const [query, setQuery] = useState("");
+  const [decisions, setDecisions] = useState<DecisionRecord[]>([]);
+  const [pendingAction, setPendingAction] = useState<{
+    item: VerificationQueueItem;
+    action: "Approved" | "Rejected";
+  } | null>(null);
+  const [rejectReason, setRejectReason] = useState("");
 
-  const pending = queue.filter((q) => q.status === "Under Review");
-  const decided = queue.filter((q) => q.status !== "Under Review");
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return queue.filter((item) => {
+      if (filter !== "all" && item.status !== filter) return false;
+      if (!q) return true;
+      return (
+        item.name.toLowerCase().includes(q) ||
+        item.enrollmentNo.toLowerCase().includes(q) ||
+        item.barCouncil.toLowerCase().includes(q) ||
+        item.location.toLowerCase().includes(q)
+      );
+    });
+  }, [queue, filter, query]);
 
-  const handleDecision = (decision: "Approved" | "Rejected") => {
-    if (!selected) return;
-    if (decision === "Rejected" && !rejectReason.trim()) {
-      setError("Please enter a rejection reason before rejecting.");
-      return;
-    }
-    setError(null);
+  const underReviewCount = queue.filter((q) => q.status === "Under Review").length;
+  const approvedCount = queue.filter((q) => q.status === "Approved").length;
+  const rejectedCount = queue.filter((q) => q.status === "Rejected").length;
+
+  const confirmDecision = () => {
+    if (!pendingAction) return;
+    const { item, action } = pendingAction;
     setQueue((prev) =>
-      prev.map((item) =>
-        item.id === selected.id ? { ...item, status: decision } : item
-      )
+      prev.map((q) => (q.id === item.id ? { ...q, status: action } : q))
     );
-    setSelected((prev) => (prev ? { ...prev, status: decision } : null));
+    setDecisions((prev) => [
+      {
+        id: `dec-${Date.now()}`,
+        advocateName: item.name,
+        decision: action,
+        timestamp: "Just now (Demo Session)",
+        note: action === "Rejected" && rejectReason.trim() ? rejectReason.trim() : undefined,
+      },
+      ...prev,
+    ]);
+    setPendingAction(null);
     setRejectReason("");
   };
 
   return (
-    <div className="space-y-gutter-lg">
-      <PageHeader
-        title="Advocate Bar Council Verification Queue"
-        badge={<StatusBadge label="Only Approved advocates appear in client search" tone="gold" />}
-      />
-
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-        <div className="p-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
-          <p className="font-label text-label-sm text-light-on-surface-variant">
-            Under Review
-          </p>
-          <p className="font-headline text-headline-md">{pending.length}</p>
-        </div>
-        <div className="p-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
-          <p className="font-label text-label-sm text-light-on-surface-variant">
-            Approved in Session
-          </p>
-          <p className="font-headline text-headline-md">
-            {18 + queue.filter((q) => q.status === "Approved").length}
-          </p>
-        </div>
-        <div className="p-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
-          <p className="font-label text-label-sm text-light-on-surface-variant">
-            Rejected / Resubmit
-          </p>
-          <p className="font-headline text-headline-md">
-            {2 + queue.filter((q) => q.status === "Rejected").length}
-          </p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
-        <div className="lg:col-span-5 space-y-gutter-md">
-          <section className="space-y-2">
-            <h2 className="font-title text-title-md">
-              Pending &amp; Submitted Verifications
-            </h2>
-            <p className="font-body text-label-sm text-light-on-surface-variant">
-              Inspect registration details and uploaded Bar Council documents before
-              approving or rejecting.
-            </p>
-            <div className="space-y-2">
-              {pending.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setSelected(item);
-                    setError(null);
-                  }}
-                  className="w-full text-left p-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary transition-colors cursor-pointer space-y-1"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-title text-label-lg">{item.name}</span>
-                    <StatusBadge label={item.status} tone="warning" />
-                  </div>
-                  <p className="font-body text-label-sm text-light-on-surface-variant">
-                    {item.enrollmentNo} • {item.barCouncil}
-                  </p>
-                </button>
-              ))}
-            </div>
-          </section>
-
-          {decided.length > 0 ? (
-            <section className="space-y-2">
-              <h2 className="font-title text-title-md">
-                Recent Verification Decisions (Session Demo)
-              </h2>
-              <div className="space-y-2">
-                {decided.map((item) => (
-                  <div
-                    key={item.id}
-                    className="p-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex items-center justify-between gap-2"
-                  >
-                    <span className="font-label text-label-sm">{item.name}</span>
-                    <StatusBadge
-                      label={item.status}
-                      tone={item.status === "Approved" ? "success" : "danger"}
-                    />
-                  </div>
-                ))}
-              </div>
-            </section>
-          ) : null}
-        </div>
-
-        <section className="lg:col-span-7 p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-gutter-md">
-          {selected ? (
-            <>
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-gutter-sm border-b border-light-border dark:border-dark-border">
-                <h2 className="font-headline text-title-lg">
-                  Advocate Verification Review
-                </h2>
-                <StatusBadge
-                  label={selected.status}
-                  tone={
-                    selected.status === "Approved"
-                      ? "success"
-                      : selected.status === "Rejected"
-                      ? "danger"
-                      : "warning"
-                  }
-                />
-              </div>
-
-              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md font-body text-body-sm">
-                <div>
-                  <dt className="font-label text-label-sm text-light-on-surface-variant">
-                    Full Name
-                  </dt>
-                  <dd className="font-medium">{selected.name}</dd>
-                </div>
-                <div>
-                  <dt className="font-label text-label-sm text-light-on-surface-variant">
-                    Email
-                  </dt>
-                  <dd className="font-medium">{selected.email}</dd>
-                </div>
-                <div>
-                  <dt className="font-label text-label-sm text-light-on-surface-variant">
-                    Bar Council Enrollment No.
-                  </dt>
-                  <dd className="font-medium">{selected.enrollmentNo}</dd>
-                </div>
-                <div>
-                  <dt className="font-label text-label-sm text-light-on-surface-variant">
-                    Area of Practice
-                  </dt>
-                  <dd className="font-medium">{selected.practiceArea}</dd>
-                </div>
-                <div>
-                  <dt className="font-label text-label-sm text-light-on-surface-variant">
-                    State &amp; City
-                  </dt>
-                  <dd className="font-medium">{selected.location}</dd>
-                </div>
-                <div>
-                  <dt className="font-label text-label-sm text-light-on-surface-variant">
-                    Submitted
-                  </dt>
-                  <dd className="font-medium">{selected.submittedAt}</dd>
-                </div>
-              </dl>
-
-              <div className="space-y-2">
-                <h3 className="font-title text-label-lg">
-                  Uploaded Verification Documents
-                </h3>
-                {selected.documents.map((doc) => (
-                  <div
-                    key={doc.name}
-                    className="p-3 rounded bg-light-background dark:bg-dark-surface-container border border-light-border dark:border-dark-border flex items-center justify-between gap-2"
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <FileText className="h-4 w-4 text-light-primary shrink-0" aria-hidden="true" />
-                      <div className="min-w-0">
-                        <p className="font-label text-label-sm truncate">{doc.name}</p>
-                        <p className="font-body text-label-sm text-light-on-surface-variant">
-                          {doc.type} • {doc.size}
-                        </p>
-                      </div>
-                    </div>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => setPreviewDoc(doc.name)}
-                    >
-                      Preview
-                    </Button>
-                  </div>
-                ))}
-              </div>
-
-              <div className="space-y-2 pt-gutter-sm border-t border-light-border dark:border-dark-border">
-                <label
-                  htmlFor="reject-reason"
-                  className="block font-label text-label-sm"
-                >
-                  Rejection / Resubmission Reason (required if rejecting)
-                </label>
-                <Textarea
-                  id="reject-reason"
-                  rows={2}
-                  value={rejectReason}
-                  onChange={(e) => setRejectReason(e.target.value)}
-                  placeholder="Specify why the verification is rejected or needs resubmission..."
-                />
-                {error ? (
-                  <p role="alert" className="font-body text-body-sm text-red-700">
-                    {error}
-                  </p>
-                ) : null}
-                <div className="flex flex-wrap gap-2 pt-1">
-                  <Button
-                    variant="danger"
-                    onClick={() => handleDecision("Rejected")}
-                  >
-                    Reject Verification
-                  </Button>
-                  <Button onClick={() => handleDecision("Approved")}>
-                    Approve Verification
-                  </Button>
-                </div>
-              </div>
-            </>
-          ) : null}
-        </section>
-      </div>
-
-      <Dialog
-        open={Boolean(previewDoc)}
-        onClose={() => setPreviewDoc(null)}
-        title="Document Preview"
-        description={previewDoc ?? undefined}
-      >
-        <p className="font-body text-body-sm text-light-on-surface-variant">
-          Verified admin document streaming via Supabase Storage signed URLs will be
-          enabled in backend integration.
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-display text-2xl font-bold text-[#17212B]">
+          Advocate Verification Queue
+        </h1>
+        <p className="text-sm text-slate-600 mt-1">
+          Inspect Bar Council registration details and uploaded credentials before approving or
+          rejecting (frontend demo state only; not persisted to backend).
         </p>
-      </Dialog>
+      </div>
+
+      {/* Summary KPI Strip */}
+      <section
+        aria-label="Verification Queue Overview"
+        className="grid grid-cols-2 lg:grid-cols-4 gap-4"
+      >
+        <div className="bg-white border border-slate-200 rounded-md p-4">
+          <span className="text-xs font-medium text-slate-500">Under Review</span>
+          <p className="font-display text-2xl font-bold text-amber-700 tabular-nums mt-1">
+            {underReviewCount}
+          </p>
+        </div>
+        <div className="bg-white border border-slate-200 rounded-md p-4">
+          <span className="text-xs font-medium text-slate-500">Approved (Session)</span>
+          <p className="font-display text-2xl font-bold text-[#17212B] tabular-nums mt-1">
+            {18 + approvedCount}
+          </p>
+        </div>
+        <div className="bg-white border border-slate-200 rounded-md p-4">
+          <span className="text-xs font-medium text-slate-500">Rejected / Resubmit</span>
+          <p className="font-display text-2xl font-bold text-red-700 tabular-nums mt-1">
+            {2 + rejectedCount}
+          </p>
+        </div>
+        <div className="bg-white border border-slate-200 rounded-md p-4">
+          <span className="text-xs font-medium text-slate-500">Access Policy</span>
+          <p className="text-xs text-[#17212B] mt-1 font-medium">
+            Only Approved advocates appear in client search
+          </p>
+        </div>
+      </section>
+
+      {/* Search & Filter Bar */}
+      <section className="bg-white border border-slate-200 rounded-md p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="relative flex-1 max-w-md">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search advocate name, enrolment no., or state..."
+            aria-label="Search verification queue"
+            className="w-full pl-9 pr-3 py-2 rounded bg-[#F6F5F0] border border-slate-200 text-sm"
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {(
+            [
+              ["all", "All Applications"],
+              ["Under Review", "Pending / Review"],
+              ["Approved", "Approved"],
+              ["Rejected", "Rejected"],
+            ] as const
+          ).map(([key, label]) => {
+            const active = filter === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setFilter(key)}
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                  active
+                    ? "bg-[#315CFF] text-white"
+                    : "bg-[#F6F5F0] border border-slate-200 text-[#17212B] hover:border-[#315CFF]"
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Queue List */}
+      <section className="bg-white border border-slate-200 rounded-md overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-200">
+          <h2 className="font-display text-lg font-semibold text-[#17212B]">
+            Pending &amp; Submitted Verifications
+          </h2>
+          <p className="text-xs text-slate-500">
+            Inspect registration details and uploaded Bar Council documents before approving or
+            rejecting.
+          </p>
+        </div>
+
+        <div className="divide-y divide-slate-200">
+          {filtered.length === 0 ? (
+            <div className="p-10 text-center space-y-2">
+              <BadgeCheck className="w-8 h-8 text-slate-400 mx-auto" />
+              <p className="font-display text-base font-semibold text-[#17212B]">
+                No matching verification applications
+              </p>
+            </div>
+          ) : (
+            filtered.map((item) => (
+              <div
+                key={item.id}
+                className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+              >
+                <div className="space-y-2 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                        item.status === "Approved"
+                          ? "bg-[#C8E6A0] text-[#17212B]"
+                          : item.status === "Rejected"
+                          ? "bg-red-100 text-red-900"
+                          : "bg-amber-100 text-amber-900"
+                      }`}
+                    >
+                      {item.status}
+                    </span>
+                    <span className="text-xs font-semibold text-[#315CFF] tabular-nums">
+                      {item.enrollmentNo}
+                    </span>
+                    <span className="text-xs text-slate-400">• Submitted {item.submittedAt}</span>
+                  </div>
+
+                  <div>
+                    <h3 className="font-display text-base font-semibold text-[#17212B]">
+                      {item.name}
+                    </h3>
+                    <p className="text-xs text-slate-600">
+                      {item.barCouncil} • {item.practiceArea} • {item.location} • {item.email}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {item.documents.map((doc) => (
+                      <span
+                        key={doc.name}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#F6F5F0] border border-slate-200 text-xs text-[#17212B]"
+                      >
+                        <FileText className="w-3.5 h-3.5 text-[#315CFF]" />
+                        <span>{doc.name}</span>
+                        <span className="text-slate-400">({doc.size})</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    disabled={item.status === "Approved"}
+                    onClick={() => setPendingAction({ item, action: "Approved" })}
+                    className="px-3.5 py-2 rounded bg-[#315CFF] text-white hover:bg-[#17212B] disabled:opacity-40 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" /> Approve
+                  </button>
+                  <button
+                    type="button"
+                    disabled={item.status === "Rejected"}
+                    onClick={() => setPendingAction({ item, action: "Rejected" })}
+                    className="px-3.5 py-2 rounded border border-red-200 bg-red-50 text-red-700 hover:bg-red-600 hover:text-white disabled:opacity-40 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <XCircle className="w-3.5 h-3.5" /> Reject
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </section>
+
+      {/* Recorded Decisions Log */}
+      <section className="bg-white border border-slate-200 rounded-md p-5 space-y-3">
+        <h2 className="font-display text-base font-semibold text-[#17212B]">
+          Recent Verification Decisions (Demo Session)
+        </h2>
+        {decisions.length === 0 ? (
+          <p className="text-xs text-slate-500">
+            No decisions recorded in this session yet. Approve or reject an application above to
+            test.
+          </p>
+        ) : (
+          <div className="space-y-2">
+            {decisions.map((dec) => (
+              <div
+                key={dec.id}
+                className="p-3 rounded bg-[#F6F5F0] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+              >
+                <div>
+                  <span className="font-semibold text-[#17212B]">{dec.advocateName}</span> —{" "}
+                  <span
+                    className={
+                      dec.decision === "Approved" ? "text-emerald-700 font-semibold" : "text-red-700 font-semibold"
+                    }
+                  >
+                    {dec.decision}
+                  </span>
+                  {dec.note ? <span className="text-slate-600"> ({dec.note})</span> : null}
+                </div>
+                <span className="text-slate-500">{dec.timestamp}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <ConfirmDialog
+        open={Boolean(pendingAction)}
+        onClose={() => {
+          setPendingAction(null);
+          setRejectReason("");
+        }}
+        onConfirm={confirmDecision}
+        title={
+          pendingAction?.action === "Approved"
+            ? `Approve ${pendingAction.item.name}?`
+            : `Reject ${pendingAction?.item.name ?? "Applicant"}?`
+        }
+        description={
+          pendingAction?.action === "Approved"
+            ? "This marks the advocate as Approved in the frontend demo queue. Live Supabase persistence is not connected."
+            : "This marks the application as Rejected in the frontend demo queue. Live notification is not connected."
+        }
+        confirmLabel={pendingAction?.action === "Approved" ? "Confirm Approve" : "Confirm Reject"}
+        danger={pendingAction?.action === "Rejected"}
+      />
     </div>
   );
 }

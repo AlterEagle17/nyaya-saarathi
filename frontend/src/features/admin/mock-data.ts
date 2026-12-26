@@ -79,26 +79,132 @@ export const ADMIN_AUDIT_EVENTS = [
   },
 ];
 
-export const ADMIN_DEMO_USERS = [
+export type AdminUserRole = "individual" | "advocate" | "admin";
+export type AdminUserStatus =
+  | "Active"
+  | "Inactive"
+  | "Verification Pending"
+  | "Suspended";
+
+export interface AdminDemoUser {
+  id: string;
+  name: string;
+  initials: string;
+  email: string;
+  role: AdminUserRole;
+  status: AdminUserStatus;
+  registrationDate: string;
+  lastActive: string;
+  location: string;
+  advocateVerification?: {
+    enrollmentNo: string;
+    barCouncil: string;
+    verificationStatus: string;
+  };
+}
+
+export const ADMIN_DEMO_USERS: AdminDemoUser[] = [
   {
     id: "USR-001",
     name: "Aarav Sharma",
-    email: "individual@example.com",
+    initials: "AS",
+    email: "aarav.sharma@example.in",
     role: "individual",
     status: "Active",
+    registrationDate: "12 Nov 2026",
+    lastActive: "18 Dec 2026, 4:20 PM",
+    location: "Chennai, Tamil Nadu",
   },
   {
     id: "USR-002",
     name: "Adv. Meera Deshmukh",
-    email: "advocate@example.com",
+    initials: "MD",
+    email: "meera.deshmukh@example.in",
     role: "advocate",
     status: "Verification Pending",
+    registrationDate: "04 Dec 2026",
+    lastActive: "18 Dec 2026, 2:05 PM",
+    location: "Bengaluru, Karnataka",
+    advocateVerification: {
+      enrollmentNo: "KAR/1842/2015",
+      barCouncil: "Karnataka State Bar Council",
+      verificationStatus: "Under Review",
+    },
   },
   {
     id: "USR-003",
     name: "Platform Admin",
+    initials: "AD",
     email: "admin@example.com",
     role: "admin",
     status: "Active",
+    registrationDate: "01 Oct 2026",
+    lastActive: "Just now",
+    location: "New Delhi, Delhi",
+  },
+  {
+    id: "USR-004",
+    name: "Priya Nair",
+    initials: "PN",
+    email: "priya.nair@example.in",
+    role: "individual",
+    status: "Active",
+    registrationDate: "08 Dec 2026",
+    lastActive: "18 Dec 2026, 11:15 AM",
+    location: "Chennai, Tamil Nadu",
+  },
+  {
+    id: "USR-005",
+    name: "Adv. Rohan Deshpande",
+    initials: "RD",
+    email: "rohan.deshpande@example.in",
+    role: "advocate",
+    status: "Verification Pending",
+    registrationDate: "15 Dec 2026",
+    lastActive: "18 Dec 2026, 10:40 AM",
+    location: "Pune, Maharashtra",
+    advocateVerification: {
+      enrollmentNo: "MAH/4412/2018",
+      barCouncil: "Bar Council of Maharashtra & Goa",
+      verificationStatus: "Under Review",
+    },
+  },
+  {
+    id: "USR-006",
+    name: "Adv. Rajesh Kulkarni",
+    initials: "RK",
+    email: "rajesh.kulkarni@example.in",
+    role: "advocate",
+    status: "Active",
+    registrationDate: "19 Oct 2026",
+    lastActive: "17 Dec 2026, 6:10 PM",
+    location: "Mumbai, Maharashtra",
+    advocateVerification: {
+      enrollmentNo: "MAH/2109/2014",
+      barCouncil: "Bar Council of Maharashtra & Goa",
+      verificationStatus: "Approved (Demo)",
+    },
+  },
+  {
+    id: "USR-007",
+    name: "Vikram Mehta",
+    initials: "VM",
+    email: "vikram.mehta@example.in",
+    role: "individual",
+    status: "Inactive",
+    registrationDate: "22 Oct 2026",
+    lastActive: "02 Dec 2026, 9:05 AM",
+    location: "Pune, Maharashtra",
+  },
+  {
+    id: "USR-008",
+    name: "Kiran Verma",
+    initials: "KV",
+    email: "kiran.verma@example.in",
+    role: "individual",
+    status: "Suspended",
+    registrationDate: "14 Nov 2026",
+    lastActive: "29 Nov 2026, 3:45 PM",
+    location: "Jaipur, Rajasthan",
   },
 ];

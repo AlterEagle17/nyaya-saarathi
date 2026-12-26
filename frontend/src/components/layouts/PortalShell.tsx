@@ -38,9 +38,14 @@ const SEGMENT_LABELS: Record<string, string> = {
   notifications: "Notifications",
   profile: "My Profile",
   settings: "Settings",
+  users: "Users",
+  "verification-queue": "Verification Queue",
+  "audit-log": "Audit Log",
+  "ai-monitoring": "AI Monitoring",
 };
 
 function getPortalBreadcrumbLabel(pathname: string): string {
+  if (pathname === "/admin/dashboard") return "Admin Dashboard";
   const segments = pathname.split("/").filter(Boolean);
   const last = segments[segments.length - 1] ?? "dashboard";
   return SEGMENT_LABELS[last] ?? last.replace(/-/g, " ");
@@ -59,6 +64,8 @@ interface PortalShellProps {
   notificationsHref?: string;
   onLogout?: () => void;
   logoutDescription?: string;
+  sidebarWidth?: "default" | "wide";
+  headerSurface?: "ivory" | "white";
   children: React.ReactNode;
 }
 
@@ -75,6 +82,8 @@ export function PortalShell({
   notificationsHref = "/individual/notifications",
   onLogout,
   logoutDescription,
+  sidebarWidth = "default",
+  headerSurface = "ivory",
   children,
 }: PortalShellProps) {
   const pathname = usePathname();
@@ -111,10 +120,21 @@ export function PortalShell({
     savePortalNotifications(updated);
   };
 
+  const isWideSidebar = sidebarWidth === "wide";
+  const isWhiteHeader = headerSurface === "white";
+
   return (
-    <div className="h-dvh overflow-hidden flex bg-light-background dark:bg-dark-background">
+    <div
+      className={`h-dvh overflow-hidden flex ${
+        isWhiteHeader ? "bg-[#F6F5F0]" : "bg-light-background dark:bg-dark-background"
+      }`}
+    >
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block lg:fixed lg:inset-y-0 lg:left-0 w-64 h-dvh z-30">
+      <aside
+        className={`hidden lg:block lg:fixed lg:inset-y-0 lg:left-0 h-dvh z-30 ${
+          isWideSidebar ? "w-[280px]" : "w-64"
+        }`}
+      >
         {renderSidebar()}
       </aside>
 
@@ -142,11 +162,17 @@ export function PortalShell({
 
       {/* Main Content Area */}
       <div
-        className={`flex-1 min-w-0 lg:pl-64 h-dvh overflow-x-hidden flex flex-col ${
-          isConsultationRoute ? "overflow-hidden" : "overflow-y-auto"
-        }`}
+        className={`flex-1 min-w-0 h-dvh overflow-x-hidden flex flex-col ${
+          isWideSidebar ? "lg:pl-[280px]" : "lg:pl-64"
+        } ${isConsultationRoute ? "overflow-hidden" : "overflow-y-auto"}`}
       >
-        <header className="sticky top-0 z-30 h-16 shrink-0 bg-ivory/95 dark:bg-dark-surface backdrop-blur-sm border-b border-ink/15 dark:border-dark-border px-gutter-md sm:px-gutter-lg flex items-center justify-between gap-gutter-sm">
+        <header
+          className={`sticky top-0 z-30 shrink-0 px-gutter-md sm:px-gutter-lg flex items-center justify-between gap-gutter-sm ${
+            isWhiteHeader
+              ? "h-[68px] bg-white border-b border-slate-200"
+              : "h-16 bg-ivory/95 dark:bg-dark-surface backdrop-blur-sm border-b border-ink/15 dark:border-dark-border"
+          }`}
+        >
           {/* Left: Mobile drawer trigger, portal badge, breadcrumb */}
           <div className="flex items-center gap-gutter-sm min-w-0">
             <button

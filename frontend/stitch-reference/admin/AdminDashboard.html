@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyaya Saarathi – Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1e285c5eb94a415d===../../design-systems/advocate-portal/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17212B',
+        'on-ink': '#F6F5F0',
+        'ink-surface': '#222E3B',
+        'ink-border': '#2E3C4B',
+        'ivory': '#F6F5F0',
+        'cobalt': '#315CFF',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#F0EFFF',
+        'on-cobalt-soft': '#002389',
+        'lime': '#C8E6A0',
+        'on-lime': '#17212B',
+        'lime-soft': '#E9F7D6',
+        'on-lime-soft': '#203603',
+        'danger': '#BF0715',
+        'on-danger': '#FFFFFF',
+        'danger-soft': '#FFEDEA',
+        'on-danger-soft': '#690005',
+        'warning-soft': '#FFEDE3',
+        'on-warning-soft': '#4D2600',
+        'light-primary': '#315CFF',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#17212B',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F6F5F0',
+        'light-on-background': '#17212B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#17212B',
+        'light-surface-container': '#ECEAE2',
+        'light-on-surface-variant': '#555F6B',
+        'light-border': '#DFDDD4',
+        'dark-primary': '#94A6FF',
+        'dark-on-primary': '#001356',
+        'dark-secondary': '#C8E6A0',
+        'dark-on-secondary': '#102000',
+        'dark-background': '#121C26',
+        'dark-on-background': '#F6F5F0',
+        'dark-surface': '#17212B',
+        'dark-on-surface': '#F6F5F0',
+        'dark-surface-container': '#222E3B',
+        'dark-on-surface-variant': '#BDC7D5',
+        'dark-border': '#2E3C4B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-ink font-body antialiased">
+  <div class="min-h-screen flex bg-light-background">
+
+    <!-- Desktop Fixed Left Sidebar -->
+    <aside aria-label="Admin Sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 bg-ink text-on-ink border-r border-ink-border z-30">
+      <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-ink-border shrink-0">
+        <a href="AdminDashboard.html" class="inline-flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt">
+          <span class="w-9 h-9 rounded bg-cobalt flex items-center justify-center text-on-cobalt shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">balance</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-semibold text-title-md text-on-ink leading-tight">Nyaya Saarathi</span>
+            <span class="font-label text-label-sm text-lime leading-none">Admin Portal</span>
+          </div>
+        </a>
+      </div>
+      <div class="flex-1 flex flex-col justify-between overflow-y-auto py-gutter-md px-3">
+        <nav aria-label="Admin Navigation" class="flex flex-col gap-gutter-md">
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Governance</p>
+            <div class="flex flex-col gap-1">
+              <a href="../admin-dashboard/AdminDashboard.html" aria-current="page" class="w-full flex items-center gap-3 px-3 py-2 rounded bg-cobalt text-on-cobalt font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">dashboard</span>
+                <span class="truncate">Admin Dashboard</span>
+              </a>
+              <a href="../admin-verification/VerificationQueue.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="inline-flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">verified_user</span>
+                  <span class="truncate">Verification Queue</span>
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-cobalt text-on-cobalt font-label text-label-sm tabular-nums">6</span>
+              </a>
+              <a href="../admin-audit/AuditLog.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">receipt_long</span>
+                <span class="truncate">Audit Log</span>
+              </a>
+              <a href="../admin-ai-monitoring/AIMonitoring.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">monitoring</span>
+                <span class="truncate">AI Monitoring</span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Account</p>
+            <div class="flex flex-col gap-1">
+              <a href="../login/login.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/70 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">logout</span>
+                <span class="truncate">Logout</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Drawer -->
+    <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-ink/50"></div>
+      <aside class="relative w-72 max-w-[85vw] min-h-screen bg-ink text-on-ink border-r border-ink-border flex flex-col z-10">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-ink-border shrink-0">
+          <span class="font-semibold text-title-md text-on-ink">Nyaya Saarathi</span>
+          <button id="close-mobile-drawer" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded flex items-center justify-center text-on-ink hover:bg-ink-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-gutter-md px-3 flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" aria-current="page" class="px-3 py-2 rounded bg-cobalt text-on-cobalt font-label text-label-lg">Admin Dashboard</a>
+          <a href="../admin-verification/VerificationQueue.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Verification Queue</a>
+          <a href="../admin-audit/AuditLog.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Audit Log</a>
+          <a href="../admin-ai-monitoring/AIMonitoring.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">AI Monitoring</a>
+          <a href="../login/login.html" class="px-3 py-2 rounded text-on-ink/70 hover:bg-ink-surface font-label text-label-lg mt-4">Logout</a>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- Main Shell -->
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-border px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="open-mobile-drawer" type="button" aria-label="Open navigation menu" class="lg:hidden w-9 h-9 rounded border border-light-border flex items-center justify-center text-ink shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+              <a href="AdminDashboard.html" class="hover:text-cobalt">Admin Portal</a><span aria-hidden="true">/</span><span class="text-ink">Dashboard</span>
+            </nav>
+            <h1 class="font-semibold text-title-lg text-ink truncate">Platform Governance &amp; Operations</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0 relative">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-lime text-on-lime font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">shield</span>
+            <span>Systems Nominal</span>
+          </span>
+          <a href="../admin-ai-monitoring/AIMonitoring.html" aria-label="Alerts" class="relative w-9 h-9 rounded border border-light-border bg-light-background flex items-center justify-center text-ink hover:border-cobalt">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-cobalt text-on-cobalt font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </a>
+          <button id="admin-menu-btn" type="button" class="inline-flex items-center gap-2 pl-2 pr-2.5 py-1 rounded border border-light-border bg-light-background hover:border-cobalt">
+            <span class="w-7 h-7 rounded-full bg-ink text-on-ink font-label text-label-sm flex items-center justify-center">SV</span>
+            <div class="hidden sm:flex flex-col text-left">
+              <span class="font-label text-label-sm text-ink leading-tight">Siddharth Verma</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant leading-none">Platform Admin</span>
+            </div>
+            <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="admin-menu-dropdown" hidden class="absolute right-0 top-12 w-48 bg-light-surface border border-light-border rounded-md shadow-sm py-1 z-30">
+            <a href="../admin-verification/VerificationQueue.html" class="block px-3 py-2 font-label text-label-sm text-ink hover:bg-light-background">Verification Queue</a>
+            <a href="../admin-audit/AuditLog.html" class="block px-3 py-2 font-label text-label-sm text-ink hover:bg-light-background">Audit Log</a>
+            <a href="../login/login.html" class="block px-3 py-2 font-label text-label-sm text-danger hover:bg-light-background border-t border-light-border">Logout</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-[1320px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Platform Overview & Quick Actions -->
+        <section class="bg-light-surface border border-light-border rounded-md p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-lime text-on-lime font-label text-label-sm">Live Governance Console</span>
+            <h2 class="font-semibold text-headline-md text-ink mt-2">Nyaya Saarathi Operations Overview</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1">Monitor Bar Council advocate verifications, AI intake compliance, and immutable workflow audit events across India.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="../admin-verification/VerificationQueue.html" class="px-4 py-2.5 rounded bg-cobalt text-on-cobalt hover:bg-ink font-label text-label-lg">Review 6 Verifications</a>
+            <a href="../admin-ai-monitoring/AIMonitoring.html" class="px-4 py-2.5 rounded border border-light-border bg-light-background hover:border-cobalt font-label text-label-lg text-ink">AI Monitoring</a>
+            <a href="../admin-audit/AuditLog.html" class="px-4 py-2.5 rounded border border-light-border bg-light-background hover:border-cobalt font-label text-label-lg text-ink">Audit Log</a>
+          </div>
+        </section>
+
+        <!-- Key Administrative Statistics -->
+        <section aria-label="Key Administrative Statistics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <a href="../admin-verification/VerificationQueue.html" class="bg-light-surface border border-light-border hover:border-cobalt rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Pending Advocate KYC</span>
+            <span class="font-semibold text-headline-md text-cobalt tabular-nums">6</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Bar Council verification queue</span>
+          </a>
+          <div class="bg-light-surface border border-light-border rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Verified Advocates</span>
+            <span class="font-semibold text-headline-md text-ink tabular-nums">142</span>
+            <span class="font-body text-body-sm text-on-lime-soft bg-lime-soft px-2 py-0.5 rounded-full w-fit">Active across 14 states</span>
+          </div>
+          <a href="../admin-ai-monitoring/AIMonitoring.html" class="bg-light-surface border border-light-border hover:border-cobalt rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">AI Intake Compliance</span>
+            <span class="font-semibold text-headline-md text-ink tabular-nums">99.4%</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">2 flagged disclaimers reviewed</span>
+          </a>
+          <a href="../admin-audit/AuditLog.html" class="bg-light-surface border border-light-border hover:border-cobalt rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Audit Events (24h)</span>
+            <span class="font-semibold text-headline-md text-ink tabular-nums">318</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Doc approvals &amp; stage transitions</span>
+          </a>
+        </section>
+
+        <!-- Verification & AI Activity Overview -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+          <!-- Verification Overview -->
+          <div class="bg-light-surface border border-light-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between pb-3 border-b border-light-border">
+              <div>
+                <h2 class="font-semibold text-title-lg text-ink">Verification Overview</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Priority advocate applications awaiting credential review.</p>
+              </div>
+              <a href="../admin-verification/VerificationQueue.html" class="font-label text-label-sm text-cobalt hover:underline shrink-0">Open Queue</a>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div class="p-gutter-md rounded bg-light-background border border-light-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="px-2 py-0.5 rounded-full bg-warning-soft text-warning font-label text-label-sm">Under Review</span>
+                  <p class="font-label text-label-lg text-ink mt-1">Adv. Rohan Deshpande</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">MAH/4412/2018 • Bar Council of Maharashtra &amp; Goa • 3 docs</p>
+                </div>
+                <a href="../admin-verification/VerificationQueue.html" class="px-3.5 py-2 rounded bg-cobalt text-on-cobalt hover:bg-ink font-label text-label-sm shrink-0 text-center">Verify Credentials</a>
+              </div>
+              <div class="p-gutter-md rounded bg-light-background border border-light-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="px-2 py-0.5 rounded-full bg-warning-soft text-warning font-label text-label-sm">Pending</span>
+                  <p class="font-label text-label-lg text-ink mt-1">Adv. Ananya Chatterjee</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">WB/2190/2020 • Bar Council of West Bengal • 2 docs</p>
+                </div>
+                <a href="../admin-verification/VerificationQueue.html" class="px-3.5 py-2 rounded border border-light-border bg-light-surface hover:border-cobalt font-label text-label-sm text-ink shrink-0 text-center">Review Queue</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Activity Overview -->
+          <div class="bg-light-surface border border-light-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between pb-3 border-b border-light-border">
+              <div>
+                <h2 class="font-semibold text-title-lg text-ink">AI Activity &amp; User Overview</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Guardrail checks, disclaimer enforcement, and intake sessions.</p>
+              </div>
+              <a href="../admin-ai-monitoring/AIMonitoring.html" class="font-label text-label-sm text-cobalt hover:underline shrink-0">Inspect Console</a>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="p-3 rounded bg-light-background border border-light-border">
+                <p class="font-label text-label-sm text-light-on-surface-variant">Active Users (24h)</p>
+                <p class="font-semibold text-title-lg text-ink tabular-nums mt-0.5">1,284</p>
+              </div>
+              <div class="p-3 rounded bg-light-background border border-light-border">
+                <p class="font-label text-label-sm text-light-on-surface-variant">AI Sessions</p>
+                <p class="font-semibold text-title-lg text-ink tabular-nums mt-0.5">412</p>
+              </div>
+              <div class="p-3 rounded bg-light-background border border-light-border">
+                <p class="font-label text-label-sm text-light-on-surface-variant">Flagged Checks</p>
+                <p class="font-semibold text-title-lg text-warning tabular-nums mt-0.5">2</p>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded bg-light-background border border-light-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="px-2 py-0.5 rounded-full bg-lime text-on-lime font-label text-label-sm">Passed</span>
+                <p class="font-label text-label-lg text-ink mt-1">AI Guardrail Check: NS-INT-0148</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Unverified fact tag &amp; advisory disclaimer verified intact.</p>
+              </div>
+              <a href="../admin-ai-monitoring/AIMonitoring.html" class="px-3.5 py-2 rounded border border-light-border bg-light-surface hover:border-cobalt font-label text-label-sm text-ink shrink-0 text-center">Inspect Log</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Platform Activity -->
+        <section class="bg-light-surface border border-light-border rounded-md overflow-hidden">
+          <div class="p-gutter-lg border-b border-light-border flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-semibold text-title-lg text-ink">Recent Platform Activity</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Latest verified transitions across users, advocates, and AI workflows.</p>
+            </div>
+            <a href="../admin-audit/AuditLog.html" class="font-label text-label-sm text-cobalt hover:underline shrink-0">View Full Audit Log</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-border bg-light-background">
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Timestamp</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Actor</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Activity</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Reference</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-border font-body text-body-sm">
+                <tr>
+                  <td class="py-3 px-4 tabular-nums text-light-on-surface-variant">26 Dec 2026, 11:20</td>
+                  <td class="py-3 px-4 font-medium text-ink">Adv. Aarav Sharma</td>
+                  <td class="py-3 px-4">Professional Verification Approved (TN/1842/2018)</td>
+                  <td class="py-3 px-4 tabular-nums text-light-on-surface-variant">VER-2026-0092</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-lime text-on-lime font-label text-label-sm">Verified</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 tabular-nums text-light-on-surface-variant">26 Dec 2026, 10:45</td>
+                  <td class="py-3 px-4 font-medium text-ink">Priya Nair (Individual)</td>
+                  <td class="py-3 px-4">Case Document Approved &amp; Locked (v1.2)</td>
+                  <td class="py-3 px-4 tabular-nums text-light-on-surface-variant">DOC-NS-2026-0148</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-lime text-on-lime font-label text-label-sm">Completed</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 tabular-nums text-light-on-surface-variant">26 Dec 2026, 09:12</td>
+                  <td class="py-3 px-4 font-medium text-ink">AI Guardrail Engine</td>
+                  <td class="py-3 px-4">Intake session flagged for missing statutory citation review</td>
+                  <td class="py-3 px-4 tabular-nums text-light-on-surface-variant">NS-INT-0149</td>
+                  <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-warning-soft text-warning font-label text-label-sm">Pending Review</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var drawer = document.getElementById('mobile-drawer');
+      var openBtn = document.getElementById('open-mobile-drawer');
+      var closeBtn = document.getElementById('close-mobile-drawer');
+      var backdrop = document.getElementById('mobile-drawer-backdrop');
+      if (openBtn && drawer) openBtn.addEventListener('click', function () { drawer.hidden = false; });
+      if (closeBtn && drawer) closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+      if (backdrop && drawer) backdrop.addEventListener('click', function () { drawer.hidden = true; });
+
+      var menuBtn = document.getElementById('admin-menu-btn');
+      var menuDrop = document.getElementById('admin-menu-dropdown');
+      if (menuBtn && menuDrop) {
+        menuBtn.addEventListener('click', function () { menuDrop.hidden = !menuDrop.hidden; });
+      }
+    })();
+  </script>
+
+
+</body></html>

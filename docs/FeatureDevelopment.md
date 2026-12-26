@@ -615,6 +615,20 @@ The Advocate Portal follows the same documentation-first, shared-layout architec
 
 ---
 
+## 14B. Admin Portal Structure & Stitch References
+
+The Admin Portal uses `src/app/admin/layout.tsx` (`AdminLayout` + `AdminSidebar`) and pairs `page.tsx` + `page.md` in every route folder:
+
+| Route | Stitch Reference | Scope & Status |
+|---|---|---|
+| `/admin/dashboard` | `frontend/stitch-reference/admin/AdminDashboard.html` | Operations KPIs & quick actions (`Implemented Demo UI` + `page.md`). |
+| `/admin/verification-queue` | `frontend/stitch-reference/admin/VerificationQueue.html` | Bar Council credential review queue (`Implemented Demo UI` + `page.md`). |
+| `/admin/audit-log` | `frontend/stitch-reference/admin/AuditLog.html` | Chronological audit event history (`Implemented Demo UI` + `page.md`). |
+| `/admin/ai-monitoring` | `frontend/stitch-reference/admin/AIMonitoring.html` | AI disclaimer & guardrail monitoring (`Implemented Demo UI` + `page.md`). |
+| `/admin/users` | *(Preserved existing module)* | Platform user & role governance table (`Implemented Demo UI` + `page.md`). |
+
+---
+
 ## 15. Conclusion
 
 Nyaya Saarathi follows a documentation-first and modular development workflow.

@@ -1,0 +1,557 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyaya Saarathi – Admin Verification Queue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1e285c5eb94a415d===../../design-systems/advocate-portal/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17212B',
+        'on-ink': '#F6F5F0',
+        'ink-surface': '#222E3B',
+        'ink-border': '#2E3C4B',
+        'ivory': '#F6F5F0',
+        'cobalt': '#315CFF',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#F0EFFF',
+        'on-cobalt-soft': '#002389',
+        'lime': '#C8E6A0',
+        'on-lime': '#17212B',
+        'lime-soft': '#E9F7D6',
+        'on-lime-soft': '#203603',
+        'danger': '#BF0715',
+        'on-danger': '#FFFFFF',
+        'danger-soft': '#FFEDEA',
+        'on-danger-soft': '#690005',
+        'warning-soft': '#FFEDE3',
+        'on-warning-soft': '#4D2600',
+        'light-primary': '#315CFF',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#17212B',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F6F5F0',
+        'light-on-background': '#17212B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#17212B',
+        'light-surface-container': '#ECEAE2',
+        'light-on-surface-variant': '#555F6B',
+        'light-border': '#DFDDD4',
+        'dark-primary': '#94A6FF',
+        'dark-on-primary': '#001356',
+        'dark-secondary': '#C8E6A0',
+        'dark-on-secondary': '#102000',
+        'dark-background': '#121C26',
+        'dark-on-background': '#F6F5F0',
+        'dark-surface': '#17212B',
+        'dark-on-surface': '#F6F5F0',
+        'dark-surface-container': '#222E3B',
+        'dark-on-surface-variant': '#BDC7D5',
+        'dark-border': '#2E3C4B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-ink font-body antialiased">
+  <div class="min-h-screen flex bg-light-background">
+
+    <!-- Desktop Fixed Left Sidebar -->
+    <aside aria-label="Admin Sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 bg-ink text-on-ink border-r border-ink-border z-30">
+      <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-ink-border shrink-0">
+        <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt">
+          <span class="w-9 h-9 rounded bg-cobalt flex items-center justify-center text-on-cobalt shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">balance</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-semibold text-title-md text-on-ink leading-tight">Nyaya Saarathi</span>
+            <span class="font-label text-label-sm text-lime leading-none">Admin Portal</span>
+          </div>
+        </a>
+      </div>
+      <div class="flex-1 flex flex-col justify-between overflow-y-auto py-gutter-md px-3">
+        <nav aria-label="Admin Navigation" class="flex flex-col gap-gutter-md">
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Governance</p>
+            <div class="flex flex-col gap-1">
+              <a href="../admin-dashboard/AdminDashboard.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">dashboard</span>
+                <span class="truncate">Admin Dashboard</span>
+              </a>
+              <a href="../admin-verification/VerificationQueue.html" aria-current="page" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded bg-cobalt text-on-cobalt font-label text-label-lg">
+                <span class="inline-flex items-center gap-3 min-w-0">
+                  <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">verified_user</span>
+                  <span class="truncate">Verification Queue</span>
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-on-cobalt/20 text-on-cobalt font-label text-label-sm tabular-nums">6</span>
+              </a>
+              <a href="../admin-audit/AuditLog.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">receipt_long</span>
+                <span class="truncate">Audit Log</span>
+              </a>
+              <a href="../admin-ai-monitoring/AIMonitoring.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">monitoring</span>
+                <span class="truncate">AI Monitoring</span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Account</p>
+            <div class="flex flex-col gap-1">
+              <a href="../login/login.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/70 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">logout</span>
+                <span class="truncate">Logout</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Drawer -->
+    <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-ink/50"></div>
+      <aside class="relative w-72 max-w-[85vw] min-h-screen bg-ink text-on-ink border-r border-ink-border flex flex-col z-10">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-ink-border shrink-0">
+          <span class="font-semibold text-title-md text-on-ink">Nyaya Saarathi</span>
+          <button id="close-mobile-drawer" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded flex items-center justify-center text-on-ink hover:bg-ink-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-gutter-md px-3 flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Admin Dashboard</a>
+          <a href="../admin-verification/VerificationQueue.html" aria-current="page" class="px-3 py-2 rounded bg-cobalt text-on-cobalt font-label text-label-lg">Verification Queue</a>
+          <a href="../admin-audit/AuditLog.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Audit Log</a>
+          <a href="../admin-ai-monitoring/AIMonitoring.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">AI Monitoring</a>
+          <a href="../login/login.html" class="px-3 py-2 rounded text-on-ink/70 hover:bg-ink-surface font-label text-label-lg mt-4">Logout</a>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- Main Shell -->
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-border px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="open-mobile-drawer" type="button" aria-label="Open navigation menu" class="lg:hidden w-9 h-9 rounded border border-light-border flex items-center justify-center text-ink shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+              <a href="../admin-dashboard/AdminDashboard.html" class="hover:text-cobalt">Admin Portal</a><span aria-hidden="true">/</span><span class="text-ink">Verification Queue</span>
+            </nav>
+            <h1 class="font-semibold text-title-lg text-ink truncate">Advocate Bar Council Verification Queue</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-soft text-warning font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">pending_actions</span>
+            <span>Pending Review</span>
+          </span>
+          <div class="inline-flex items-center gap-2 pl-2 pr-2.5 py-1 rounded border border-light-border bg-light-background">
+            <span class="w-7 h-7 rounded-full bg-ink text-on-ink font-label text-label-sm flex items-center justify-center">SV</span>
+            <span class="hidden sm:inline font-label text-label-sm text-ink">Siddharth Verma</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-[1320px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Summary KPI Strip -->
+        <section aria-label="Verification Queue Overview" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="bg-light-surface border border-light-border rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Under Review</span>
+            <p id="vq-count-pending" class="font-semibold text-headline-md text-warning tabular-nums mt-1">3</p>
+          </div>
+          <div class="bg-light-surface border border-light-border rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Approved Advocates</span>
+            <p id="vq-count-approved" class="font-semibold text-headline-md text-ink tabular-nums mt-1">18</p>
+          </div>
+          <div class="bg-light-surface border border-light-border rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Rejected / Resubmit</span>
+            <p id="vq-count-rejected" class="font-semibold text-headline-md text-danger tabular-nums mt-1">2</p>
+          </div>
+          <div class="bg-light-surface border border-light-border rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Access Policy</span>
+            <p class="font-body text-body-sm text-ink mt-1">Only Approved advocates appear in client search</p>
+          </div>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section class="bg-light-surface border border-light-border rounded-md p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="vq-search" type="search" placeholder="Search advocate name, enrolment no., or state..." class="w-full pl-9 pr-3 py-2 rounded bg-light-background border border-light-border font-body text-body-sm focus:border-cobalt focus:ring-1 focus:ring-cobalt">
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-vq-filter="all" class="vq-filter-btn px-3 py-1.5 rounded-full bg-cobalt text-on-cobalt font-label text-label-sm">All Applications</button>
+            <button type="button" data-vq-filter="pending" class="vq-filter-btn px-3 py-1.5 rounded-full bg-light-background border border-light-border text-ink font-label text-label-sm hover:border-cobalt">Pending / Review</button>
+            <button type="button" data-vq-filter="Approved" class="vq-filter-btn px-3 py-1.5 rounded-full bg-light-background border border-light-border text-ink font-label text-label-sm hover:border-cobalt">Approved</button>
+            <button type="button" data-vq-filter="Rejected" class="vq-filter-btn px-3 py-1.5 rounded-full bg-light-background border border-light-border text-ink font-label text-label-sm hover:border-cobalt">Rejected</button>
+          </div>
+        </section>
+
+        <!-- Queue List -->
+        <section class="bg-light-surface border border-light-border rounded-md overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="font-semibold text-title-lg text-ink">Pending &amp; Submitted Verifications</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Inspect registration details and uploaded Bar Council documents before approving or rejecting.</p>
+            </div>
+          </div>
+
+          <div id="vq-list" class="divide-y divide-light-border"></div>
+        </section>
+
+        <!-- Recorded Decisions Log -->
+        <section class="bg-light-surface border border-light-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <h2 class="font-semibold text-title-md text-ink">Recent Verification Decisions</h2>
+          <div id="vq-decision-log" class="flex flex-col gap-2 text-body-sm font-body text-light-on-surface-variant">
+            <p>Decisions recorded in this session appear here and update the Advocate&#39;s portal status.</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Verification Review Modal -->
+  <div id="vq-review-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50" role="dialog" aria-modal="true" aria-labelledby="vq-modal-title">
+    <div class="bg-light-surface border border-light-border rounded-md max-w-2xl w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-light-border">
+        <div>
+          <span id="vq-modal-status" class="px-2.5 py-0.5 rounded-full bg-warning-soft font-label text-label-sm text-warning">Under Review</span>
+          <h2 id="vq-modal-title" class="font-semibold text-title-lg text-ink mt-1">Advocate Verification Review</h2>
+        </div>
+        <button id="vq-close-modal" type="button" aria-label="Close review modal" class="w-9 h-9 rounded flex items-center justify-center text-ink hover:bg-light-background">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Registration Info -->
+      <div class="bg-light-background border border-light-border rounded p-gutter-md grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-sm">
+        <div><span class="font-label text-label-sm text-light-on-surface-variant block">Full Name</span><span id="vq-m-name" class="font-body text-ink font-medium">—</span></div>
+        <div><span class="font-label text-label-sm text-light-on-surface-variant block">Email</span><span id="vq-m-email" class="font-body text-ink">—</span></div>
+        <div><span class="font-label text-label-sm text-light-on-surface-variant block">Bar Council Enrollment No.</span><span id="vq-m-enroll" class="font-body text-ink font-medium tabular-nums">—</span></div>
+        <div><span class="font-label text-label-sm text-light-on-surface-variant block">Area of Practice</span><span id="vq-m-area" class="font-body text-ink">—</span></div>
+        <div><span class="font-label text-label-sm text-light-on-surface-variant block">State &amp; City</span><span id="vq-m-loc" class="font-body text-ink">—</span></div>
+      </div>
+
+      <!-- Uploaded Documents -->
+      <div class="flex flex-col gap-2">
+        <h3 class="font-semibold text-title-md text-ink">Uploaded Verification Documents</h3>
+        <div id="vq-m-docs" class="flex flex-col gap-2"></div>
+        <div id="vq-m-doc-preview" hidden class="p-3 rounded bg-light-background border border-cobalt text-body-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span id="vq-m-preview-name" class="font-label text-label-sm text-cobalt">Document Preview</span>
+            <button id="vq-m-preview-close" type="button" class="font-label text-label-sm text-light-on-surface-variant hover:text-ink">Close Preview</button>
+          </div>
+          <p id="vq-m-preview-info" class="font-body text-body-sm text-light-on-surface-variant"></p>
+        </div>
+      </div>
+
+      <!-- Rejection Reason -->
+      <div class="flex flex-col gap-1.5">
+        <label for="vq-rejection-reason" class="font-label text-label-lg text-ink">Rejection / Resubmission Reason <span class="text-light-on-surface-variant font-normal">(required if rejecting)</span></label>
+        <textarea id="vq-rejection-reason" rows="3" placeholder="e.g., Bar Council Enrollment Certificate scan is blurry or missing seal. Please upload a clearer PDF." class="w-full px-3 py-2 rounded bg-light-background border border-light-border font-body text-body-sm text-ink focus:border-cobalt focus:ring-1 focus:ring-cobalt"></textarea>
+        <p id="vq-modal-err" hidden class="font-body text-body-sm text-danger">Please enter a rejection reason before rejecting.</p>
+      </div>
+
+      <!-- Decision Buttons -->
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-light-border">
+        <button id="vq-btn-reject" type="button" class="px-4 py-2 rounded border border-danger/40 bg-danger-soft text-danger hover:border-danger font-label text-label-lg">
+          Reject Verification
+        </button>
+        <button id="vq-btn-approve" type="button" class="px-5 py-2 rounded bg-cobalt text-on-cobalt hover:bg-ink font-label text-label-lg">
+          Approve Verification
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('mobile-drawer');
+      var openBtn = document.getElementById('open-mobile-drawer');
+      var closeBtn = document.getElementById('close-mobile-drawer');
+      var backdrop = document.getElementById('mobile-drawer-backdrop');
+      if (openBtn && drawer) openBtn.addEventListener('click', function () { drawer.hidden = false; });
+      if (closeBtn && drawer) closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+      if (backdrop && drawer) backdrop.addEventListener('click', function () { drawer.hidden = true; });
+
+      var savedProfile = null;
+      var savedDocs = {};
+      try {
+        savedProfile = JSON.parse(localStorage.getItem('nyayaSaarathiAdvocateProfile') || 'null');
+        savedDocs = JSON.parse(localStorage.getItem('nyayaSaarathiAdvocateDocs') || '{}');
+      } catch (e) {}
+
+      var savedStatus = localStorage.getItem('nyayaSaarathiAdvocateVerificationStatus') || 'Under Review';
+
+      var queue = [];
+      if (savedProfile && savedProfile.fullName) {
+        queue.push({
+          id: 'local-adv',
+          isLocal: true,
+          name: savedProfile.fullName,
+          email: savedProfile.email || 'advocate@nyayasaarathi.in',
+          enrollment: savedProfile.enrollmentNumber || 'MAH/2026/0012',
+          area: savedProfile.practiceArea || 'Consumer & Civil Law',
+          location: (savedProfile.city || 'Pune') + ', ' + (savedProfile.state || 'Maharashtra'),
+          status: savedStatus,
+          docs: [
+            { label: 'Bar Council Enrollment Certificate', file: savedDocs.enrollment ? savedDocs.enrollment.name : 'bar_council_enrollment_cert.pdf', size: savedDocs.enrollment ? savedDocs.enrollment.size : '420 KB' },
+            { label: 'Advocate Identity Proof', file: savedDocs.identity ? savedDocs.identity.name : 'advocate_id_proof.pdf', size: savedDocs.identity ? savedDocs.identity.size : '310 KB' },
+            { label: 'Certificate of Practice (where applicable)', file: savedDocs.cop ? savedDocs.cop.name : 'Not uploaded (optional)', size: savedDocs.cop ? savedDocs.cop.size : '—' }
+          ]
+        });
+      }
+
+      queue.push(
+        {
+          id: 'adv-rohan',
+          isLocal: false,
+          name: 'Adv. Rohan Deshpande',
+          email: 'rohan.deshpande@barcouncil.in',
+          enrollment: 'MAH/4412/2018',
+          area: 'Consumer Protection & Commercial',
+          location: 'Mumbai, Maharashtra',
+          status: 'Under Review',
+          docs: [
+            { label: 'Bar Council Enrollment Certificate', file: 'MAH_4412_2018_Enrollment.pdf', size: '512 KB' },
+            { label: 'Advocate Identity Proof', file: 'Bar_ID_Rohan_Deshpande.pdf', size: '284 KB' },
+            { label: 'Certificate of Practice', file: 'AIBE_COP_4412.pdf', size: '390 KB' }
+          ]
+        },
+        {
+          id: 'adv-ananya',
+          isLocal: false,
+          name: 'Adv. Ananya Chatterjee',
+          email: 'ananya.chatterjee@wbbar.in',
+          enrollment: 'WB/2190/2020',
+          area: 'Property & RERA',
+          location: 'Kolkata, West Bengal',
+          status: 'Pending',
+          docs: [
+            { label: 'Bar Council Enrollment Certificate', file: 'WB_2190_2020_Certificate.pdf', size: '480 KB' },
+            { label: 'Advocate Identity Proof', file: 'Advocate_ID_Ananya.jpg', size: '615 KB' }
+          ]
+        }
+      );
+
+      var listEl = document.getElementById('vq-list');
+      var modal = document.getElementById('vq-review-modal');
+      var searchInp = document.getElementById('vq-search');
+      var activeFilter = 'all';
+      var activeId = null;
+
+      function badgeClass(status) {
+        if (status === 'Approved') return 'bg-lime text-on-lime';
+        if (status === 'Rejected') return 'bg-danger-soft text-danger';
+        return 'bg-warning-soft text-warning';
+      }
+
+      function renderQueue() {
+        listEl.innerHTML = '';
+        var pendingCount = 0;
+        var q = (searchInp ? searchInp.value : '').toLowerCase().trim();
+        queue.forEach(function (item) {
+          if (item.status === 'Pending' || item.status === 'Under Review') pendingCount++;
+          var matchFilter = activeFilter === 'all' || (activeFilter === 'pending' ? (item.status === 'Pending' || item.status === 'Under Review') : item.status === activeFilter);
+          var matchSearch = !q || (item.name + ' ' + item.enrollment + ' ' + item.area + ' ' + item.location).toLowerCase().indexOf(q) !== -1;
+          if (!matchFilter || !matchSearch) return;
+
+          var row = document.createElement('div');
+          row.className = 'p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md';
+          row.innerHTML =
+            '<div>' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                '<span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ' + badgeClass(item.status) + '">' + item.status + '</span>' +
+                '<span class="px-2 py-0.5 rounded bg-light-background border border-light-border font-label text-label-sm text-light-on-surface-variant">' + item.docs.length + ' Documents</span>' +
+              '</div>' +
+              '<h3 class="font-semibold text-title-md text-ink mt-1.5">' + item.name + '</h3>' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant">Enrolment: ' + item.enrollment + ' • ' + item.area + ' • ' + item.location + '</p>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
+              '<button type="button" data-review="' + item.id + '" class="px-4 py-2 rounded bg-cobalt text-on-cobalt hover:bg-ink font-label text-label-sm">Review Documents</button>' +
+            '</div>';
+          listEl.appendChild(row);
+        });
+        document.getElementById('vq-count-pending').textContent = pendingCount;
+
+        listEl.querySelectorAll('[data-review]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openReviewModal(btn.getAttribute('data-review'));
+          });
+        });
+      }
+
+      document.querySelectorAll('.vq-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-vq-filter');
+          document.querySelectorAll('.vq-filter-btn').forEach(function (b) {
+            var on = b === btn;
+            b.className = on
+              ? 'vq-filter-btn px-3 py-1.5 rounded-full bg-cobalt text-on-cobalt font-label text-label-sm'
+              : 'vq-filter-btn px-3 py-1.5 rounded-full bg-light-background border border-light-border text-ink font-label text-label-sm hover:border-cobalt';
+          });
+          renderQueue();
+        });
+      });
+      if (searchInp) searchInp.addEventListener('input', renderQueue);
+
+      function openReviewModal(id) {
+        var item = queue.find(function (q) { return q.id === id; });
+        if (!item) return;
+        activeId = id;
+        document.getElementById('vq-modal-status').textContent = item.status;
+        document.getElementById('vq-modal-status').className = 'px-2.5 py-0.5 rounded-full font-label text-label-sm ' + badgeClass(item.status);
+        document.getElementById('vq-modal-title').textContent = 'Review: ' + item.name;
+        document.getElementById('vq-m-name').textContent = item.name;
+        document.getElementById('vq-m-email').textContent = item.email;
+        document.getElementById('vq-m-enroll').textContent = item.enrollment;
+        document.getElementById('vq-m-area').textContent = item.area;
+        document.getElementById('vq-m-loc').textContent = item.location;
+
+        var docsEl = document.getElementById('vq-m-docs');
+        docsEl.innerHTML = '';
+        item.docs.forEach(function (doc) {
+          var d = document.createElement('div');
+          d.className = 'p-3 rounded bg-light-background border border-light-border flex items-center justify-between gap-3';
+          d.innerHTML =
+            '<div class="min-w-0">' +
+              '<p class="font-label text-label-sm text-ink">' + doc.label + '</p>' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant truncate">' + doc.file + ' (' + doc.size + ')</p>' +
+            '</div>' +
+            '<button type="button" class="vq-doc-prev px-3 py-1.5 rounded border border-light-border bg-light-surface hover:border-cobalt font-label text-label-sm text-ink shrink-0">Preview</button>';
+          d.querySelector('.vq-doc-prev').addEventListener('click', function () {
+            document.getElementById('vq-m-preview-name').textContent = doc.label + ' — ' + doc.file;
+            document.getElementById('vq-m-preview-info').textContent = 'Verified document viewer: ' + doc.file + ' (' + doc.size + ') attached by ' + item.name + ' (' + item.enrollment + ').';
+            document.getElementById('vq-m-doc-preview').hidden = false;
+          });
+          docsEl.appendChild(d);
+        });
+
+        document.getElementById('vq-m-doc-preview').hidden = true;
+        document.getElementById('vq-rejection-reason').value = '';
+        document.getElementById('vq-modal-err').hidden = true;
+        modal.hidden = false;
+      }
+
+      function logDecision(item, decision, reason) {
+        var log = document.getElementById('vq-decision-log');
+        var entry = document.createElement('div');
+        entry.className = 'p-3 rounded bg-light-background border border-light-border flex flex-col sm:flex-row sm:items-center justify-between gap-1';
+        entry.innerHTML =
+          '<span class="font-label text-label-sm text-ink">' + item.name + ' (' + item.enrollment + ') — <strong>' + decision + '</strong>' + (reason ? ' • Reason: ' + reason : '') + '</span>' +
+          '<span class="font-body text-body-sm text-light-on-surface-variant">Recorded just now</span>';
+        log.prepend(entry);
+      }
+
+      document.getElementById('vq-close-modal').addEventListener('click', function () { modal.hidden = true; });
+      document.getElementById('vq-m-preview-close').addEventListener('click', function () { document.getElementById('vq-m-doc-preview').hidden = true; });
+
+      document.getElementById('vq-btn-approve').addEventListener('click', function () {
+        var item = queue.find(function (q) { return q.id === activeId; });
+        if (!item) return;
+        item.status = 'Approved';
+        if (item.isLocal) {
+          localStorage.setItem('nyayaSaarathiAdvocateVerificationStatus', 'Approved');
+          localStorage.removeItem('nyayaSaarathiAdvocateRejectionReason');
+        }
+        var appCount = document.getElementById('vq-count-approved');
+        appCount.textContent = String(parseInt(appCount.textContent, 10) + 1);
+        logDecision(item, 'Approved', '');
+        renderQueue();
+        modal.hidden = true;
+      });
+
+      document.getElementById('vq-btn-reject').addEventListener('click', function () {
+        var reason = document.getElementById('vq-rejection-reason').value.trim();
+        if (!reason) {
+          document.getElementById('vq-modal-err').hidden = false;
+          return;
+        }
+        var item = queue.find(function (q) { return q.id === activeId; });
+        if (!item) return;
+        item.status = 'Rejected';
+        if (item.isLocal) {
+          localStorage.setItem('nyayaSaarathiAdvocateVerificationStatus', 'Rejected');
+          localStorage.setItem('nyayaSaarathiAdvocateRejectionReason', reason);
+        }
+        var rejCount = document.getElementById('vq-count-rejected');
+        rejCount.textContent = String(parseInt(rejCount.textContent, 10) + 1);
+        logDecision(item, 'Rejected', reason);
+        renderQueue();
+        modal.hidden = true;
+      });
+
+      renderQueue();
+    })();
+  </script>
+
+
+</body></html>
