@@ -4,8 +4,9 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
-import { LogOut } from "lucide-react";
+import { LogOut, Scale, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/common/Logo";
+import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { cn } from "@/lib/utils/cn";
 
 export interface PortalNavItem {
@@ -13,6 +14,7 @@ export interface PortalNavItem {
   href: string;
   icon: LucideIcon;
   badge?: number;
+  badgeTone?: "cobalt" | "lime";
 }
 
 interface PortalSidebarContentProps {
@@ -20,6 +22,7 @@ interface PortalSidebarContentProps {
   primaryItems: PortalNavItem[];
   secondaryItems?: PortalNavItem[];
   onNavigate?: () => void;
+  variant?: "default" | "ink";
 }
 
 export function PortalSidebarContent({
@@ -27,8 +30,12 @@ export function PortalSidebarContent({
   primaryItems,
   secondaryItems = [],
   onNavigate,
+  variant = "default",
 }: PortalSidebarContentProps) {
   const pathname = usePathname();
+  const [logoutOpen, setLogoutOpen] = React.useState(false);
+
+  const isInk = variant === "ink";
 
   const renderItem = (item: PortalNavItem) => {
     const Icon = item.icon;
@@ -39,11 +46,46 @@ export function PortalSidebarContent({
         item.href !== "/admin/dashboard" &&
         pathname.startsWith(`${item.href}/`));
 
+    if (isInk) {
+      return (
+        <Link
+          key={item.href}
+          href={item.href}
+          onClick={onNavigate}
+          aria-current={isActive ? "page" : undefined}
+          className={cn(
+            "flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-sm font-medium transition-colors",
+            isActive
+              ? "bg-cobalt text-white"
+              : "text-ivory/75 hover:bg-white/10 hover:text-ivory"
+          )}
+        >
+          <span className="flex items-center gap-3 min-w-0">
+            <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+            <span className="truncate">{item.label}</span>
+          </span>
+          {typeof item.badge === "number" && item.badge > 0 ? (
+            <span
+              className={cn(
+                "inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-semibold rounded-sm tabular-nums shrink-0",
+                item.badgeTone === "lime"
+                  ? "bg-lime text-ink"
+                  : "bg-cobalt text-white"
+              )}
+            >
+              {item.badge}
+            </span>
+          ) : null}
+        </Link>
+      );
+    }
+
     return (
       <Link
         key={item.href}
         href={item.href}
         onClick={onNavigate}
+        aria-current={isActive ? "page" : undefined}
         className={cn(
           "flex items-center justify-between gap-2 px-3 py-2.5 rounded font-label text-label-sm transition-colors duration-state-change",
           isActive
@@ -70,6 +112,85 @@ export function PortalSidebarContent({
       </Link>
     );
   };
+
+  if (isInk) {
+    return (
+      <>
+        <div className="flex h-full flex-col justify-between bg-ink text-ivory border-r border-white/10">
+          {/* Brand Header */}
+          <div className="h-16 px-5 flex items-center gap-3 border-b border-white/10 shrink-0">
+            <Link
+              href="/individual/dashboard"
+              onClick={onNavigate}
+              className="w-8 h-8 rounded-sm bg-cobalt flex items-center justify-center shrink-0"
+              aria-label="Nyaya Saarathi Individual Portal"
+            >
+              <Scale className="w-4 h-4 text-white" aria-hidden="true" />
+            </Link>
+            <div className="min-w-0">
+              <p className="font-display font-bold text-sm tracking-tight text-ivory leading-none">
+                Nyaya Saarathi
+              </p>
+              <p className="text-[11px] font-medium text-ivory/60 mt-1 leading-none">
+                {portalTitle ?? "Individual Portal"}
+              </p>
+            </div>
+          </div>
+
+          {/* Navigation Sections */}
+          <nav
+            aria-label={`${portalTitle ?? "Individual Portal"} navigation`}
+            className="flex-1 overflow-y-auto px-3 py-5 space-y-6"
+          >
+            <div>
+              <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-ivory/45">
+                Workspace
+              </p>
+              <div className="space-y-1">{primaryItems.map(renderItem)}</div>
+            </div>
+
+            <div className="pt-4 border-t border-white/10">
+              <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-ivory/45">
+                Account
+              </p>
+              <div className="space-y-1">
+                {secondaryItems.map(renderItem)}
+                <button
+                  type="button"
+                  onClick={() => setLogoutOpen(true)}
+                  className="w-full flex items-center gap-3 px-3 py-2 rounded-sm text-ivory/75 hover:bg-white/10 hover:text-ivory text-sm font-medium transition-colors text-left cursor-pointer"
+                >
+                  <LogOut className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          </nav>
+
+          {/* Privacy Footer */}
+          <div className="p-4 border-t border-white/10 bg-black/15 shrink-0">
+            <div className="flex items-center gap-2 text-xs text-ivory/70">
+              <ShieldCheck className="h-4 w-4 text-lime shrink-0" aria-hidden="true" />
+              <span>Private &amp; Encrypted</span>
+            </div>
+          </div>
+        </div>
+
+        <ConfirmDialog
+          open={logoutOpen}
+          onClose={() => setLogoutOpen(false)}
+          onConfirm={() => {
+            onNavigate?.();
+          }}
+          title="Confirm Logout"
+          description="Are you sure you want to log out of your Individual Portal? Any unsaved AI intake drafts in this demo session should be saved first."
+          confirmLabel="Logout"
+          cancelLabel="Stay Signed In"
+          danger
+        />
+      </>
+    );
+  }
 
   return (
     <div className="flex h-full flex-col justify-between bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border">

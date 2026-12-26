@@ -378,11 +378,15 @@ nyaya-saarathi/
 │   │   │   │   ├── ai/
 │   │   │   │   │   ├── assistant/
 │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── case-document-review/
+│   │   │   │   │   ├── consultation/
 │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── document-analysis/
+│   │   │   │   │   ├── proof-upload/
 │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   └── document-viewer/
+│   │   │   │   │   ├── proof-analysis/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   ├── document-draft/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── final-approval/
 │   │   │   │   │       └── page.tsx
 │   │   │   │   ├── dashboard/
 │   │   │   │   │   └── page.tsx
@@ -397,10 +401,6 @@ nyaya-saarathi/
 │   │   │   │   ├── profile/
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── requests/
-│   │   │   │   │   ├── [id]/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── new/
-│   │   │   │   │   │   └── page.tsx
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── settings/
 │   │   │   │   │   └── page.tsx

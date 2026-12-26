@@ -11,6 +11,11 @@ export function IndividualLayout({ children }: { children: React.ReactNode }) {
       accountName="Aarav Sharma"
       accountRole="Individual Account (Demo)"
       initials="AS"
+      enableHeaderMenus
+      baseHref="/individual/dashboard"
+      profileHref="/individual/profile"
+      settingsHref="/individual/settings"
+      notificationsHref="/individual/notifications"
       renderSidebar={(onNavigate) => <IndividualSidebar onNavigate={onNavigate} />}
     >
       {children}

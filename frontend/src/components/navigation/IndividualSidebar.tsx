@@ -22,14 +22,26 @@ const INDIVIDUAL_PRIMARY: PortalNavItem[] = [
   { label: "AI Legal Assistant", href: "/individual/ai/assistant", icon: Bot },
   {
     label: "Case Document Review",
-    href: "/individual/ai/case-document-review",
+    href: "/individual/ai/final-approval",
     icon: FileCheck,
   },
   { label: "Find an Advocate", href: "/individual/find-advocate", icon: UserSearch },
   { label: "My Legal Requests", href: "/individual/requests", icon: FileText },
   { label: "My Documents", href: "/individual/documents", icon: FolderOpen },
-  { label: "Messages", href: "/individual/messages", icon: Mail, badge: 2 },
-  { label: "Notifications", href: "/individual/notifications", icon: Bell, badge: 3 },
+  {
+    label: "Messages",
+    href: "/individual/messages",
+    icon: Mail,
+    badge: 2,
+    badgeTone: "cobalt",
+  },
+  {
+    label: "Notifications",
+    href: "/individual/notifications",
+    icon: Bell,
+    badge: 3,
+    badgeTone: "lime",
+  },
 ];
 
 const INDIVIDUAL_SECONDARY: PortalNavItem[] = [
@@ -44,6 +56,7 @@ export function IndividualSidebar({ onNavigate }: { onNavigate?: () => void }) {
       primaryItems={INDIVIDUAL_PRIMARY}
       secondaryItems={INDIVIDUAL_SECONDARY}
       onNavigate={onNavigate}
+      variant="ink"
     />
   );
 }

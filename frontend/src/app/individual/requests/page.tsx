@@ -2,127 +2,211 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Plus } from "lucide-react";
-import { PageHeader } from "@/components/common/PageHeader";
-import { StatusBadge } from "@/components/common/StatusBadge";
-import { Select } from "@/components/ui/select";
-import { INDIVIDUAL_MATTERS } from "@/features/individual/mock-data";
+import { Plus, Search } from "lucide-react";
+import {
+  DEFAULT_LEGAL_REQUESTS,
+  type PortalLegalRequest,
+  loadLegalRequests,
+} from "@/features/individual/portal-store";
+
+const FILTER_TABS = [
+  { label: "All Requests", value: "all" },
+  { label: "Draft", value: "Draft" },
+  { label: "Submitted", value: "Submitted" },
+  { label: "Awaiting Advocate Review", value: "Awaiting Advocate Review" },
+  { label: "Advocate Response Received", value: "Advocate Response Received" },
+  { label: "Consultation", value: "Consultation" },
+  { label: "Engagement", value: "Engagement" },
+  { label: "Active Case", value: "Active Case" },
+] as const;
+
+function getStatusBadgeClass(status: PortalLegalRequest["status"]): string {
+  switch (status) {
+    case "Active Case":
+      return "bg-ink text-ivory";
+    case "Advocate Response Received":
+      return "bg-cobalt/10 text-cobalt";
+    case "Awaiting Advocate Review":
+      return "bg-lime text-ink";
+    default:
+      return "bg-ivory border border-ink/15 text-ink";
+  }
+}
 
 export default function IndividualRequestsPage() {
-  const [stageFilter, setStageFilter] = React.useState("all");
+  const [requests, setRequests] = React.useState<PortalLegalRequest[]>(
+    DEFAULT_LEGAL_REQUESTS
+  );
+  const [query, setQuery] = React.useState("");
+  const [activeFilter, setActiveFilter] = React.useState("all");
+
+  React.useEffect(() => {
+    setRequests(loadLegalRequests());
+  }, []);
 
   const filtered = React.useMemo(() => {
-    if (stageFilter === "all") return INDIVIDUAL_MATTERS;
-    if (stageFilter === "intake") {
-      return INDIVIDUAL_MATTERS.filter(
-        (m) =>
-          m.status.includes("Intake") || m.status.includes("Pending User Review")
-      );
-    }
-    if (stageFilter === "stage1") {
-      return INDIVIDUAL_MATTERS.filter((m) => m.status.includes("Stage 1"));
-    }
-    return INDIVIDUAL_MATTERS.filter((m) => m.status.includes("Stage 2"));
-  }, [stageFilter]);
+    const q = query.trim().toLowerCase();
+    return requests.filter((req) => {
+      const matchesStatus =
+        activeFilter === "all" || req.status === activeFilter;
+      const matchesQuery =
+        !q ||
+        req.id.toLowerCase().includes(q) ||
+        req.caseName.toLowerCase().includes(q) ||
+        req.advocateName.toLowerCase().includes(q);
+      return matchesStatus && matchesQuery;
+    });
+  }, [requests, query, activeFilter]);
 
   return (
-    <div className="space-y-gutter-lg">
-      <PageHeader
-        breadcrumbs={[
-          { label: "Dashboard", href: "/individual/dashboard" },
-          { label: "My Legal Requests" },
-        ]}
-        title="My Legal Requests & Active Cases"
-        description="Track AI intake drafts, user approvals, Stage 1 conversation decisions, and Stage 2 active case workspaces."
-        actions={
+    <div className="space-y-6 text-ink">
+      {/* Filter Tabs & Search */}
+      <div className="bg-white border border-ink/15 rounded-sm p-4 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="relative flex-1 max-w-md">
+            <Search
+              className="h-4 w-4 text-ink/45 absolute left-3 top-1/2 -translate-y-1/2"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search by Request ID, case name, or advocate..."
+              aria-label="Search legal requests"
+              className="w-full pl-9 pr-3 py-2 rounded-sm bg-ivory/40 border border-ink/15 text-sm text-ink focus:outline-none focus:border-cobalt focus:bg-white"
+            />
+          </div>
           <Link
             href="/individual/ai/assistant"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary dark:bg-cta text-light-on-primary font-label text-label-sm hover:bg-light-secondary transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm bg-cobalt text-white text-xs font-semibold hover:bg-cobalt/90 shrink-0"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Start AI Legal Intake</span>
+            <span>New Legal Request</span>
           </Link>
-        }
-      />
-
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
-        <div className="w-full sm:w-96">
-          <Select
-            aria-label="Filter by lifecycle stage"
-            value={stageFilter}
-            onChange={(e) => setStageFilter(e.target.value)}
-          >
-            <option value="all">All Lifecycle Stages (14 Statuses)</option>
-            <option value="intake">AI Intake / Pending User Review</option>
-            <option value="stage1">Stage 1 Conversation Request / Accepted / Rejected</option>
-            <option value="stage2">Stage 2 Case Accepted (Active Workspace)</option>
-          </Select>
         </div>
-        <Link
-          href="/individual/requests/new"
-          className="font-label text-label-sm text-light-primary hover:underline"
-        >
-          Confirm New Advocate Request →
-        </Link>
+
+        <div className="flex flex-wrap gap-1.5">
+          {FILTER_TABS.map((tab) => {
+            const isSelected = activeFilter === tab.value;
+            return (
+              <button
+                key={tab.value}
+                type="button"
+                onClick={() => setActiveFilter(tab.value)}
+                className={
+                  isSelected
+                    ? "px-3 py-1.5 rounded-sm bg-ink text-ivory text-xs font-semibold cursor-pointer"
+                    : "px-3 py-1.5 rounded-sm bg-ivory text-ink/75 text-xs font-medium hover:text-ink cursor-pointer"
+                }
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="overflow-x-auto rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="border-b border-light-border dark:border-dark-border bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface-variant">
-              <th className="p-3">Matter ID</th>
-              <th className="p-3">Matter &amp; Category</th>
-              <th className="p-3">Advocate</th>
-              <th className="p-3">Lifecycle Status</th>
-              <th className="p-3">Next Action</th>
-              <th className="p-3">Open</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-light-border dark:divide-dark-border font-body text-body-sm">
-            {filtered.map((item) => (
-              <tr key={item.id}>
-                <td className="p-3 font-label text-label-sm whitespace-nowrap">
-                  <Link
-                    href={`/individual/requests/${item.id}`}
-                    className="text-light-primary hover:underline"
-                  >
-                    {item.id}
-                  </Link>
-                </td>
-                <td className="p-3">
-                  <p className="font-medium">{item.title}</p>
-                  <p className="font-label text-label-sm text-light-on-surface-variant">
-                    {item.category} • {item.docVersion}
+      {/* Requests Table */}
+      <div className="bg-white border border-ink/15 rounded-sm overflow-hidden">
+        {filtered.length === 0 ? (
+          <div className="p-8 text-center space-y-2">
+            <p className="font-display font-semibold text-sm text-ink">
+              No matching legal requests found
+            </p>
+            <p className="text-xs text-ink/60">
+              Adjust your search or status filter, or start a new legal request.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-ink/10 bg-ivory/60 text-[11px] font-semibold uppercase tracking-wider text-ink/55">
+                    <th className="py-3 pl-6 pr-3">Request ID</th>
+                    <th className="py-3 px-3">Case Name</th>
+                    <th className="py-3 px-3">Submission Date</th>
+                    <th className="py-3 px-3">Current Status</th>
+                    <th className="py-3 px-3">Selected Advocate</th>
+                    <th className="py-3 px-3">Last Updated</th>
+                    <th className="py-3 pl-3 pr-6 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ink/10 text-sm">
+                  {filtered.map((req) => (
+                    <tr key={req.id} className="hover:bg-ivory/40">
+                      <td className="py-3.5 pl-6 pr-3 font-medium tabular-nums">
+                        {req.id}
+                      </td>
+                      <td className="py-3.5 px-3 font-medium">
+                        {req.caseName}
+                      </td>
+                      <td className="py-3.5 px-3 text-ink/65">
+                        {req.submissionDate}
+                      </td>
+                      <td className="py-3.5 px-3">
+                        <span
+                          className={`px-2 py-0.5 rounded-sm text-xs font-medium ${getStatusBadgeClass(
+                            req.status
+                          )}`}
+                        >
+                          {req.status}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-3 text-ink/80">
+                        {req.advocateName}
+                      </td>
+                      <td className="py-3.5 px-3 text-ink/65">
+                        {req.lastUpdated}
+                      </td>
+                      <td className="py-3.5 pl-3 pr-6 text-right">
+                        <Link
+                          href={`/individual/requests/${encodeURIComponent(
+                            req.id
+                          )}`}
+                          className="text-xs font-semibold text-cobalt hover:underline"
+                        >
+                          View Details
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile Stacked Cards */}
+            <div className="md:hidden divide-y divide-ink/10">
+              {filtered.map((req) => (
+                <div key={req.id} className="p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="tabular-nums text-ink/60">{req.id}</span>
+                    <span
+                      className={`px-2 py-0.5 rounded-sm font-medium ${getStatusBadgeClass(
+                        req.status
+                      )}`}
+                    >
+                      {req.status}
+                    </span>
+                  </div>
+                  <p className="font-display font-semibold text-sm text-ink">
+                    {req.caseName}
                   </p>
-                </td>
-                <td className="p-3 text-light-on-surface-variant">{item.advocate}</td>
-                <td className="p-3">
-                  <StatusBadge
-                    label={item.status}
-                    tone={
-                      item.status.includes("Active")
-                        ? "success"
-                        : item.status.includes("Rejected")
-                        ? "danger"
-                        : item.status.includes("Pending")
-                        ? "warning"
-                        : "primary"
-                    }
-                  />
-                </td>
-                <td className="p-3 text-light-on-surface-variant">{item.nextAction}</td>
-                <td className="p-3 whitespace-nowrap">
+                  <p className="text-xs text-ink/65">
+                    {req.advocateName} • Updated {req.lastUpdated}
+                  </p>
                   <Link
-                    href={item.actionHref}
-                    className="px-3 py-1.5 rounded border border-light-border dark:border-dark-border font-label text-label-sm hover:border-light-primary"
+                    href={`/individual/requests/${encodeURIComponent(req.id)}`}
+                    className="inline-block text-xs font-semibold text-cobalt hover:underline"
                   >
-                    {item.actionLabel}
+                    View Details
                   </Link>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

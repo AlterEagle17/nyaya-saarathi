@@ -219,13 +219,54 @@ frontend/
 │   │   │           ├── page.tsx
 │   │   │           └── page.md
 │   │   │
-│   │   ├── (dashboard)/
-│   │   │   ├── individual/
-│   │   │   │   ├── page.tsx
-│   │   │   │   └── page.md
-│   │   │   └── advocate/
-│   │   │       ├── page.tsx
-│   │   │       └── page.md
+│   │   ├── individual/
+│   │   │   ├── ai/
+│   │   │   │   ├── assistant/
+│   │   │   │   │   ├── page.md
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── consultation/
+│   │   │   │   │   ├── page.md
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── proof-upload/
+│   │   │   │   │   ├── page.md
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── proof-analysis/
+│   │   │   │   │   ├── page.md
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── document-draft/
+│   │   │   │   │   ├── page.md
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── final-approval/
+│   │   │   │       ├── page.md
+│   │   │   │       └── page.tsx
+│   │   │   ├── dashboard/
+│   │   │   │   ├── page.md
+│   │   │   │   └── page.tsx
+│   │   │   ├── documents/
+│   │   │   │   ├── page.md
+│   │   │   │   └── page.tsx
+│   │   │   ├── find-advocate/
+│   │   │   │   ├── page.md
+│   │   │   │   └── page.tsx
+│   │   │   ├── messages/
+│   │   │   │   ├── page.md
+│   │   │   │   └── page.tsx
+│   │   │   ├── notifications/
+│   │   │   │   ├── page.md
+│   │   │   │   └── page.tsx
+│   │   │   ├── profile/
+│   │   │   │   ├── page.md
+│   │   │   │   └── page.tsx
+│   │   │   ├── requests/
+│   │   │   │   ├── page.md
+│   │   │   │   └── page.tsx
+│   │   │   ├── settings/
+│   │   │   │   ├── page.md
+│   │   │   │   └── page.tsx
+│   │   │   └── layout.tsx
+│   │   │
+│   │   ├── advocate/
+│   │   │   └── ...
 │   │   │
 │   │   ├── api/
 │   │   │

@@ -2,214 +2,130 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Lock, Send } from "lucide-react";
-import { PageHeader } from "@/components/common/PageHeader";
-import { StatusBadge } from "@/components/common/StatusBadge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils/cn";
+import { MessageSquare, Search } from "lucide-react";
+import {
+  DEFAULT_MESSAGE_THREADS,
+  type PortalMessageThread,
+  loadMessageThreads,
+} from "@/features/individual/portal-store";
 
-interface Thread {
-  id: string;
-  advocate: string;
-  matter: string;
-  stageLabel: string;
-  unlocked: boolean;
-  messages: Array<{ id: string; sender: "advocate" | "you"; time: string; text: string }>;
-}
+export default function MessagesInboxPage() {
+  const [threads, setThreads] = React.useState<PortalMessageThread[]>(
+    DEFAULT_MESSAGE_THREADS
+  );
+  const [query, setQuery] = React.useState("");
+  const [previewEmpty, setPreviewEmpty] = React.useState(false);
 
-const INITIAL_THREADS: Thread[] = [
-  {
-    id: "t-1",
-    advocate: "Adv. Meera Deshmukh",
-    matter: "NS-2026-0145 • Security Deposit Refund",
-    stageLabel: "Stage 1 Open",
-    unlocked: true,
-    messages: [
-      {
-        id: "m1",
-        sender: "advocate",
-        time: "10:15 AM",
-        text: "Hello Aarav, I have reviewed your approved Case Document for the tenancy security deposit dispute. Could you confirm if you have the bank transfer receipt for the ₹1,20,000 deposit before I decide on taking up the formal case?",
-      },
-      {
-        id: "m2",
-        sender: "you",
-        time: "10:22 AM",
-        text: "Yes, I have the NEFT transaction receipt from March 2024 and can share it here.",
-      },
-    ],
-  },
-  {
-    id: "t-2",
-    advocate: "Adv. Rajesh Kulkarni",
-    matter: "NS-2026-0142 • Builder Delay RERA",
-    stageLabel: "Active Case",
-    unlocked: true,
-    messages: [
-      {
-        id: "m3",
-        sender: "advocate",
-        time: "Yesterday",
-        text: "Please review the draft Section 18 RERA complaint uploaded to your case documents before tomorrow's hearing prep.",
-      },
-    ],
-  },
-  {
-    id: "t-3",
-    advocate: "Pending Request",
-    matter: "NS-2026-0148 • Awaiting Stage 1 Acceptance",
-    stageLabel: "Locked",
-    unlocked: false,
-    messages: [],
-  },
-];
+  React.useEffect(() => {
+    setThreads(loadMessageThreads());
+  }, []);
 
-export default function IndividualMessagesPage() {
-  const [threads, setThreads] = React.useState(INITIAL_THREADS);
-  const [activeId, setActiveId] = React.useState("t-1");
-  const [draft, setDraft] = React.useState("");
-
-  const activeThread = threads.find((t) => t.id === activeId) ?? threads[0]!;
-
-  const handleSend = (e: React.FormEvent) => {
-    e.preventDefault();
-    const text = draft.trim();
-    if (!text || !activeThread.unlocked) return;
-    setThreads((prev) =>
-      prev.map((t) =>
-        t.id === activeThread.id
-          ? {
-              ...t,
-              messages: [
-                ...t.messages,
-                { id: `u-${Date.now()}`, sender: "you", time: "Just now (Demo)", text },
-              ],
-            }
-          : t
-      )
+  const filtered = React.useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return threads.filter(
+      (t) =>
+        !q ||
+        t.advocateName.toLowerCase().includes(q) ||
+        t.requestId.toLowerCase().includes(q) ||
+        t.requestTitle.toLowerCase().includes(q)
     );
-    setDraft("");
-  };
+  }, [threads, query]);
 
   return (
-    <div className="space-y-gutter-lg">
-      <PageHeader
-        breadcrumbs={[
-          { label: "Dashboard", href: "/individual/dashboard" },
-          { label: "Messages" },
-        ]}
-        title="Advocate Conversations"
-        description="Messaging unlocks after Stage 1 conversation acceptance by the advocate."
-      />
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
-        <aside className="lg:col-span-4 space-y-gutter-sm">
-          <h2 className="font-title text-title-md">Matters</h2>
-          <div className="space-y-2">
-            {threads.map((thread) => (
-              <button
-                key={thread.id}
-                type="button"
-                onClick={() => setActiveId(thread.id)}
-                className={cn(
-                  "w-full text-left p-gutter-md rounded-md border transition-colors cursor-pointer space-y-1",
-                  thread.id === activeThread.id
-                    ? "bg-light-surface dark:bg-dark-surface border-light-primary dark:border-dark-primary"
-                    : "bg-light-surface dark:bg-dark-surface border-light-border dark:border-dark-border hover:border-light-primary"
-                )}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-title text-label-lg">{thread.advocate}</span>
-                  <StatusBadge
-                    label={thread.stageLabel}
-                    tone={thread.unlocked ? "success" : "warning"}
-                  />
-                </div>
-                <p className="font-body text-label-sm text-light-on-surface-variant">
-                  {thread.matter}
-                </p>
-              </button>
-            ))}
-          </div>
-        </aside>
-
-        <section className="lg:col-span-8 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex flex-col min-h-[420px]">
-          <div className="p-gutter-md border-b border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="font-title text-title-md">{activeThread.advocate}</h2>
-              <p className="font-body text-label-sm text-light-on-surface-variant">
-                {activeThread.matter}
-              </p>
-            </div>
-            <Link
-              href="/individual/requests"
-              className="font-label text-label-sm text-light-primary hover:underline"
-            >
-              View Matter
-            </Link>
-          </div>
-
-          {activeThread.unlocked ? (
-            <>
-              <div className="flex-1 p-gutter-md space-y-gutter-md overflow-y-auto bg-light-background dark:bg-dark-background">
-                {activeThread.messages.map((msg) => (
-                  <div
-                    key={msg.id}
-                    className={cn(
-                      "flex flex-col gap-1 max-w-[85%]",
-                      msg.sender === "you" ? "ml-auto items-end" : "items-start"
-                    )}
-                  >
-                    <span className="font-label text-[11px] text-light-on-surface-variant">
-                      {msg.sender === "you" ? "You" : activeThread.advocate} • {msg.time}
-                    </span>
-                    <div
-                      className={cn(
-                        "p-3 rounded-md font-body text-body-sm",
-                        msg.sender === "you"
-                          ? "bg-light-primary dark:bg-cta text-light-on-primary"
-                          : "bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border"
-                      )}
-                    >
-                      {msg.text}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <form
-                onSubmit={handleSend}
-                className="p-3 border-t border-light-border dark:border-dark-border flex items-center gap-2"
-              >
-                <Input
-                  value={draft}
-                  onChange={(e) => setDraft(e.target.value)}
-                  placeholder="Write a message (Demo UI — Supabase Realtime pending)..."
-                  aria-label="Message input"
-                />
-                <Button type="submit" size="sm">
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>Send</span>
-                </Button>
-              </form>
-            </>
-          ) : (
-            <div className="flex-1 p-gutter-xl flex flex-col items-center justify-center text-center space-y-2">
-              <div className="w-11 h-11 rounded-full bg-light-surface-container flex items-center justify-center text-light-primary">
-                <Lock className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 className="font-title text-title-md">
-                Conversation Locked Until Stage 1 Acceptance
-              </h3>
-              <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
-                Messaging is disabled until the advocate reviews your approved Case
-                Document and accepts an initial conversation.
-              </p>
-            </div>
-          )}
-        </section>
+    <div className="space-y-5 text-ink">
+      <div className="bg-white border border-ink/15 rounded-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="relative flex-1 max-w-md">
+          <Search
+            className="h-4 w-4 text-ink/45 absolute left-3 top-1/2 -translate-y-1/2"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search conversations by advocate or request..."
+            aria-label="Search conversations"
+            className="w-full pl-9 pr-3 py-2 rounded-sm bg-ivory/40 border border-ink/15 text-sm text-ink focus:outline-none focus:border-cobalt"
+          />
+        </div>
+        <button
+          type="button"
+          onClick={() => setPreviewEmpty((prev) => !prev)}
+          className="px-3 py-1.5 rounded-sm border border-ink/15 bg-ivory text-xs font-medium text-ink hover:border-cobalt cursor-pointer shrink-0"
+        >
+          {previewEmpty ? "Show Conversations" : "Preview Empty State"}
+        </button>
       </div>
+
+      {previewEmpty || filtered.length === 0 ? (
+        <div className="bg-white border border-ink/15 rounded-sm p-12 text-center space-y-3">
+          <MessageSquare
+            className="h-8 w-8 text-ink/40 mx-auto"
+            aria-hidden="true"
+          />
+          <h1 className="font-display font-bold text-lg text-ink">
+            No conversations yet
+          </h1>
+          <p className="text-xs text-ink/65 max-w-md mx-auto">
+            Messages appear here once you send a legal request to an advocate
+            and Stage 1 communication begins.
+          </p>
+        </div>
+      ) : (
+        <div className="bg-white border border-ink/15 rounded-sm divide-y divide-ink/10">
+          {filtered.map((thread) => {
+            const lastMsg =
+              thread.messages[thread.messages.length - 1]?.text ?? "";
+            return (
+              <Link
+                key={thread.id}
+                href={`/individual/messages/${encodeURIComponent(thread.id)}`}
+                className="p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-ivory/40 transition-colors"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div
+                    className={`w-11 h-11 rounded-sm font-display font-bold text-sm flex items-center justify-center shrink-0 ${
+                      thread.unreadCount > 0
+                        ? "bg-ink text-ivory"
+                        : "bg-ivory border border-ink/15 text-ink"
+                    }`}
+                  >
+                    {thread.advocateInitials}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <p className="font-display font-bold text-sm text-ink truncate">
+                        {thread.advocateName}
+                      </p>
+                      <span className="text-[11px] text-ink/55 tabular-nums shrink-0">
+                        {thread.requestId}
+                      </span>
+                    </div>
+                    <p
+                      className={`text-xs truncate mt-0.5 ${
+                        thread.unreadCount > 0
+                          ? "text-ink/80 font-medium"
+                          : "text-ink/60"
+                      }`}
+                    >
+                      {lastMsg}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="text-right shrink-0 space-y-1">
+                  <p className="text-[11px] text-ink/55">{thread.lastDate}</p>
+                  {thread.unreadCount > 0 ? (
+                    <span className="inline-flex px-1.5 py-0.5 rounded-sm bg-cobalt text-white text-[10px] font-bold tabular-nums">
+                      {thread.unreadCount}
+                    </span>
+                  ) : null}
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

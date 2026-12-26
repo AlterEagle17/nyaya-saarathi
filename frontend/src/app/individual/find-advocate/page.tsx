@@ -2,221 +2,397 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { BadgeCheck } from "lucide-react";
-import { PageHeader } from "@/components/common/PageHeader";
-import { StatusBadge } from "@/components/common/StatusBadge";
-import { Button } from "@/components/ui/button";
-import { Dialog } from "@/components/ui/dialog";
-import { Select } from "@/components/ui/select";
+import { useRouter } from "next/navigation";
+import { Bot, Info, Search, X } from "lucide-react";
 import {
-  VERIFIED_ADVOCATES,
-  type VerifiedAdvocateItem,
-} from "@/features/individual/mock-data";
+  DEFAULT_CASE_FOLDERS,
+  DEMO_ADVOCATES,
+  type PortalAdvocate,
+  type PortalCaseFolder,
+  getMergedCaseFolders,
+  loadLegalRequests,
+  saveLegalRequests,
+} from "@/features/individual/portal-store";
 
 export default function FindAdvocatePage() {
-  const [specialization, setSpecialization] = React.useState("All Specializations");
-  const [language, setLanguage] = React.useState("All Languages");
-  const [selectedCompare, setSelectedCompare] = React.useState<string[]>([]);
-  const [activeProfile, setActiveProfile] =
-    React.useState<VerifiedAdvocateItem | null>(null);
+  const router = useRouter();
+  const [folders, setFolders] = React.useState<PortalCaseFolder[]>(
+    DEFAULT_CASE_FOLDERS
+  );
+  const [selectedCaseId, setSelectedCaseId] = React.useState("CASE-001");
+  const [previewNoDoc, setPreviewNoDoc] = React.useState(false);
 
-  const filtered = VERIFIED_ADVOCATES.filter((adv) => {
-    const matchesSpec =
-      specialization === "All Specializations" || adv.category === specialization;
-    const matchesLang =
-      language === "All Languages" || adv.languages.includes(language);
-    return matchesSpec && matchesLang;
-  });
+  const [search, setSearch] = React.useState("");
+  const [locationFilter, setLocationFilter] = React.useState("");
+  const [specFilter, setSpecFilter] = React.useState("");
+  const [minExp, setMinExp] = React.useState(0);
 
-  const toggleCompare = (id: string) => {
-    setSelectedCompare((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+  const [modalAdvocate, setModalAdvocate] =
+    React.useState<PortalAdvocate | null>(null);
+  const [consentChecked, setConsentChecked] = React.useState(false);
+  const [consentError, setConsentError] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    const merged = getMergedCaseFolders();
+    setFolders(merged);
+    if (merged[0]) setSelectedCaseId(merged[0].id);
+  }, []);
+
+  const selectedFolder = React.useMemo(
+    () => folders.find((f) => f.id === selectedCaseId) ?? folders[0],
+    [folders, selectedCaseId]
+  );
+
+  const filteredAdvocates = React.useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return DEMO_ADVOCATES.filter((adv) => {
+      const matchesName =
+        !q ||
+        adv.name.toLowerCase().includes(q) ||
+        adv.practiceAreas.some((p) => p.toLowerCase().includes(q));
+      const matchesLoc = !locationFilter || adv.cityFilter === locationFilter;
+      const matchesSpec =
+        !specFilter ||
+        adv.practiceAreas.some((p) =>
+          p.toLowerCase().includes(specFilter.toLowerCase())
+        );
+      const matchesExp = adv.experienceYears >= minExp;
+      return matchesName && matchesLoc && matchesSpec && matchesExp;
+    });
+  }, [search, locationFilter, specFilter, minExp]);
+
+  const handleSubmitRequest = () => {
+    if (!consentChecked) {
+      setConsentError(
+        "Please confirm your explicit consent before submitting your request."
+      );
+      return;
+    }
+    if (!modalAdvocate || !selectedFolder) return;
+
+    const existing = loadLegalRequests();
+    const newId = `REQ-2026-${String(Math.floor(160 + Math.random() * 800))}`;
+    const newReq = {
+      id: newId,
+      caseName: selectedFolder.title,
+      category: selectedFolder.category,
+      folderId: selectedFolder.id,
+      docName:
+        selectedFolder.documents[0]?.fileName ?? `${selectedFolder.code}.pdf`,
+      submissionDate: "Today",
+      status: "Awaiting Advocate Review" as const,
+      advocateId: modalAdvocate.id,
+      advocateName: modalAdvocate.name,
+      advocateCity: modalAdvocate.location,
+      advocateExp: `${modalAdvocate.experienceYears} yrs exp.`,
+      lastUpdated: "Just now",
+      pendingAction: `Demo request recorded for ${modalAdvocate.name}.`,
+      timeline: [
+        {
+          date: "Today",
+          title: "Request Sent (Demo Preview)",
+          detail: `Submitted with explicit document-sharing consent to ${modalAdvocate.name}.`,
+        },
+      ],
+    };
+    saveLegalRequests([newReq, ...existing]);
+    setModalAdvocate(null);
+    router.push(`/individual/requests/${encodeURIComponent(newId)}`);
   };
 
   return (
-    <div className="space-y-gutter-lg">
-      <PageHeader
-        breadcrumbs={[
-          { label: "Dashboard", href: "/individual/dashboard" },
-          { label: "Recommended Advocates" },
-        ]}
-        title="Recommended Advocates"
-      />
-
-      <section className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <BadgeCheck className="h-4 w-4 text-light-primary" aria-hidden="true" />
-            <span className="font-label text-label-sm text-light-primary">
-              Sample Recommendation — Demo Data
-            </span>
-          </div>
-          <h2 className="font-title text-title-md">
-            Defective Home Appliance &amp; Warranty Refusal (DOC-NS-2026-0148 • v1.2)
-          </h2>
-          <p className="font-body text-body-sm text-light-on-surface-variant">
-            These example profiles and recommendations are not connected to a live
-            directory. No advocate verification or request delivery is performed.
-          </p>
-        </div>
-        <Link
-          href="/individual/ai/case-document-review"
-          className="px-4 py-2 rounded border border-light-border font-label text-label-sm hover:border-light-primary shrink-0"
-        >
-          View Sample Document
-        </Link>
-      </section>
-
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
-        <Select
-          aria-label="Filter by specialization"
-          value={specialization}
-          onChange={(e) => setSpecialization(e.target.value)}
-        >
-          <option>All Specializations</option>
-          <option>Consumer Protection</option>
-          <option>Property &amp; RERA</option>
-        </Select>
-        <Select
-          aria-label="Filter by language"
-          value={language}
-          onChange={(e) => setLanguage(e.target.value)}
-        >
-          <option>All Languages</option>
-          <option>English</option>
-          <option>Hindi</option>
-          <option>Kannada</option>
-          <option>Marathi</option>
-          <option>Malayalam</option>
-        </Select>
-        <div className="flex items-center justify-between px-3 py-2 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-label text-label-sm">
-          <span>{selectedCompare.length} selected for comparison</span>
-          {selectedCompare.length > 0 ? (
-            <button
-              type="button"
-              onClick={() => setSelectedCompare([])}
-              className="text-light-primary underline cursor-pointer"
-            >
-              Clear
-            </button>
-          ) : null}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-        {filtered.map((adv) => {
-          const isCompared = selectedCompare.includes(adv.id);
-          return (
-            <article
-              key={adv.id}
-              className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex flex-col justify-between gap-gutter-md"
-            >
-              <div className="space-y-gutter-sm">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm font-semibold">
-                      {adv.initials}
-                    </span>
-                    <div>
-                      <h3 className="font-title text-title-md">{adv.name}</h3>
-                      <StatusBadge label="Sample Profile" tone="neutral" />
-                    </div>
-                  </div>
-                  {adv.topMatch ? <StatusBadge label="Top Match" tone="gold" /> : null}
-                </div>
-
-                <dl className="space-y-1 font-body text-body-sm text-light-on-surface-variant">
-                  <div>
-                    <strong className="text-light-on-surface dark:text-dark-on-surface">
-                      Specialization:
-                    </strong>{" "}
-                    {adv.specialization}
-                  </div>
-                  <div>
-                    <strong className="text-light-on-surface dark:text-dark-on-surface">
-                      Experience:
-                    </strong>{" "}
-                    {adv.experience} • {adv.courts}
-                  </div>
-                  <div>
-                    <strong className="text-light-on-surface dark:text-dark-on-surface">
-                      Location:
-                    </strong>{" "}
-                    {adv.location}
-                  </div>
-                  <div>
-                    <strong className="text-light-on-surface dark:text-dark-on-surface">
-                      Languages:
-                    </strong>{" "}
-                    {adv.languages.join(", ")}
-                  </div>
-                  <div>
-                    <strong className="text-light-on-surface dark:text-dark-on-surface">
-                      Availability:
-                    </strong>{" "}
-                    {adv.availability}
-                  </div>
-                </dl>
-              </div>
-
-              <div className="space-y-2 pt-gutter-sm border-t border-light-border dark:border-dark-border">
-                <Link
-                  href="/individual/requests/new"
-                  className="w-full inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary dark:bg-cta text-light-on-primary font-label text-label-sm hover:bg-light-secondary transition-colors"
-                >
-                  Request Conversation
-                </Link>
-                <div className="grid grid-cols-2 gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setActiveProfile(adv)}
-                  >
-                    View Profile
-                  </Button>
-                  <Button
-                    variant={isCompared ? "secondary" : "outline"}
-                    size="sm"
-                    onClick={() => toggleCompare(adv.id)}
-                  >
-                    {isCompared ? "Compared" : "Select to Compare"}
-                  </Button>
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-
-      <Dialog
-        open={Boolean(activeProfile)}
-        onClose={() => setActiveProfile(null)}
-        title={activeProfile?.name ?? "Advocate Profile"}
-        description="Sample profile • credentials have not been verified"
-      >
-        {activeProfile ? (
-          <div className="space-y-gutter-md font-body text-body-sm">
-            <p className="text-light-on-surface-variant">
-              <strong>Practice Courts:</strong> {activeProfile.courts} ({activeProfile.location}).
-            </p>
-            <p className="text-light-on-surface-variant">
-              Initial consultation is available after Stage 1 conversation acceptance.
-            </p>
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setActiveProfile(null)}>
-                Close
-              </Button>
-              <Link
-                href="/individual/requests/new"
-                className="inline-flex items-center px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm"
+    <div className="space-y-6 text-ink">
+      {/* Approved Case Document Selector */}
+      {!previewNoDoc && folders.length > 0 ? (
+        <section className="bg-ink text-ivory rounded-sm p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-lime">
+                Approved Case Document
+              </p>
+              <button
+                type="button"
+                onClick={() => setPreviewNoDoc(true)}
+                className="text-[11px] text-ivory/65 hover:text-ivory underline ml-2 cursor-pointer"
               >
-                Request Conversation
-              </Link>
+                Preview: No Approved Document
+              </button>
+            </div>
+            <h1 className="font-display font-bold text-lg text-ivory">
+              Select an Approved Case Document to Share
+            </h1>
+            <p className="text-xs text-ivory/75">
+              Choose which prepared Case Document you want to send when
+              requesting an advocate.
+            </p>
+          </div>
+          <div className="shrink-0">
+            <select
+              aria-label="Select approved case document"
+              value={selectedCaseId}
+              onChange={(e) => setSelectedCaseId(e.target.value)}
+              className="px-3.5 py-2.5 rounded-sm bg-white/10 border border-white/20 text-xs font-medium text-ivory focus:outline-none focus:border-lime"
+            >
+              {folders.map((f) => (
+                <option key={f.id} value={f.id} className="text-ink">
+                  {f.title} (Approved)
+                </option>
+              ))}
+            </select>
+          </div>
+        </section>
+      ) : (
+        <section className="bg-white border border-ink/20 rounded-sm p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <span className="w-9 h-9 rounded-sm bg-lime text-ink flex items-center justify-center shrink-0">
+              <Info className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-display font-bold text-base text-ink">
+                  No Approved Case Document Found
+                </h1>
+                {folders.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewNoDoc(false)}
+                    className="text-xs text-cobalt hover:underline ml-1 cursor-pointer"
+                  >
+                    Back to Approved View
+                  </button>
+                ) : null}
+              </div>
+              <p className="text-xs text-ink/75 mt-1 max-w-2xl leading-relaxed">
+                Before sending a request to an advocate, please complete your
+                case preparation in the <strong>AI Legal Assistant</strong> and
+                approve your final Case Document. You can still browse advocate
+                profiles below.
+              </p>
             </div>
           </div>
-        ) : null}
-      </Dialog>
+          <Link
+            href="/individual/ai/assistant"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-cobalt text-white text-xs font-semibold hover:bg-cobalt/90 shrink-0"
+          >
+            <Bot className="h-4 w-4" aria-hidden="true" />
+            <span>Complete AI Case Preparation</span>
+          </Link>
+        </section>
+      )}
+
+      {/* Search & Filters */}
+      <div className="bg-white border border-ink/15 rounded-sm p-4 grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <div className="relative">
+          <Search
+            className="h-4 w-4 text-ink/45 absolute left-3 top-1/2 -translate-y-1/2"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search advocate by name..."
+            aria-label="Search advocate by name"
+            className="w-full pl-9 pr-3 py-2 rounded-sm bg-ivory/40 border border-ink/15 text-sm text-ink focus:outline-none focus:border-cobalt"
+          />
+        </div>
+        <select
+          aria-label="Filter by location"
+          value={locationFilter}
+          onChange={(e) => setLocationFilter(e.target.value)}
+          className="px-3 py-2 rounded-sm bg-white border border-ink/15 text-xs font-medium text-ink"
+        >
+          <option value="">Location: All</option>
+          <option value="Pune">Pune, Maharashtra</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bengaluru">Bengaluru</option>
+        </select>
+        <select
+          aria-label="Filter by specialization"
+          value={specFilter}
+          onChange={(e) => setSpecFilter(e.target.value)}
+          className="px-3 py-2 rounded-sm bg-white border border-ink/15 text-xs font-medium text-ink"
+        >
+          <option value="">Specialization: All</option>
+          <option value="Consumer">Consumer Protection</option>
+          <option value="Tenancy">Tenancy &amp; Lease Disputes</option>
+          <option value="Commercial">Commercial Contracts</option>
+          <option value="Property">Property Law</option>
+          <option value="Employment">Employment &amp; Labour</option>
+        </select>
+        <select
+          aria-label="Filter by experience"
+          value={String(minExp)}
+          onChange={(e) => setMinExp(Number(e.target.value))}
+          className="px-3 py-2 rounded-sm bg-white border border-ink/15 text-xs font-medium text-ink"
+        >
+          <option value="0">Experience: Any</option>
+          <option value="5">5+ Years</option>
+          <option value="10">10+ Years</option>
+        </select>
+      </div>
+
+      {/* Advocate Cards */}
+      {filteredAdvocates.length === 0 ? (
+        <div className="bg-white border border-ink/15 rounded-sm p-8 text-center text-xs text-ink/65">
+          No sample advocates match your current filters.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {filteredAdvocates.map((adv) => (
+            <article
+              key={adv.id}
+              className="bg-white border border-ink/15 rounded-sm p-5 sm:p-6 space-y-4 flex flex-col justify-between"
+            >
+              <div className="space-y-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-12 h-12 rounded-sm bg-ink text-ivory font-display font-bold text-sm flex items-center justify-center shrink-0">
+                      {adv.initials}
+                    </div>
+                    <div>
+                      <h2 className="font-display font-bold text-base text-ink">
+                        {adv.name}
+                      </h2>
+                      <p className="text-xs text-ink/60">
+                        {adv.location} • {adv.experienceYears} Years Experience
+                      </p>
+                    </div>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-sm bg-ivory border border-ink/15 text-[11px] font-medium text-ink/75 shrink-0">
+                    Sample Profile (Demo)
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {adv.practiceAreas.map((area) => (
+                    <span
+                      key={area}
+                      className="px-2 py-0.5 rounded-sm bg-ivory border border-ink/10 text-[11px] text-ink/80"
+                    >
+                      {area}
+                    </span>
+                  ))}
+                </div>
+
+                <p className="text-xs text-ink/75 leading-relaxed">
+                  {adv.bio}
+                </p>
+              </div>
+
+              <div className="pt-3 border-t border-ink/10 flex flex-wrap items-center justify-between gap-2">
+                <Link
+                  href={`/individual/find-advocate/${encodeURIComponent(
+                    adv.id
+                  )}`}
+                  className="px-3.5 py-2 rounded-sm border border-ink/15 bg-white text-xs font-medium text-ink hover:border-cobalt"
+                >
+                  View Profile
+                </Link>
+                <button
+                  type="button"
+                  disabled={previewNoDoc || folders.length === 0}
+                  onClick={() => {
+                    setModalAdvocate(adv);
+                    setConsentChecked(false);
+                    setConsentError(null);
+                  }}
+                  className="px-4 py-2 rounded-sm bg-cobalt text-white text-xs font-semibold hover:bg-cobalt/90 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  Select &amp; Share Case
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {/* Share Consent Modal */}
+      {modalAdvocate && selectedFolder ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="share-consent-title"
+        >
+          <div className="w-full max-w-md bg-white border border-ink/15 rounded-sm shadow-sm overflow-hidden">
+            <div className="px-5 py-4 border-b border-ink/10 flex items-center justify-between">
+              <h2
+                id="share-consent-title"
+                className="font-display font-bold text-base text-ink"
+              >
+                Share Case Document with {modalAdvocate.name}
+              </h2>
+              <button
+                type="button"
+                aria-label="Close modal"
+                onClick={() => setModalAdvocate(null)}
+                className="text-ink/50 hover:text-ink cursor-pointer"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="p-5 space-y-4 text-xs">
+              <p className="text-ink/75">
+                Selected case: <strong>{selectedFolder.title}</strong>
+              </p>
+              <div className="p-3 rounded-sm bg-ivory/60 border border-ink/15 space-y-2">
+                <p className="font-semibold text-ink">
+                  Documents included (Demo):
+                </p>
+                <p className="text-ink/80">
+                  • Approved Case Document:{" "}
+                  {selectedFolder.documents[0]?.fileName ?? selectedFolder.title}
+                </p>
+                {selectedFolder.proofs.map((p) => (
+                  <p key={p.id} className="text-ink/75">
+                    • Proof: {p.fileName}
+                  </p>
+                ))}
+              </div>
+
+              <label className="flex items-start gap-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={consentChecked}
+                  onChange={(e) => {
+                    setConsentChecked(e.target.checked);
+                    if (e.target.checked) setConsentError(null);
+                  }}
+                  className="mt-0.5 w-4 h-4 accent-cobalt"
+                />
+                <span className="text-ink leading-relaxed">
+                  I consent to share this approved Case Document with{" "}
+                  <strong>{modalAdvocate.name}</strong> for Stage 1 review
+                  (frontend demo preview).
+                </span>
+              </label>
+
+              {consentError ? (
+                <p role="alert" className="text-red-700 font-medium">
+                  {consentError}
+                </p>
+              ) : null}
+            </div>
+            <div className="px-5 py-3.5 bg-ivory/60 border-t border-ink/10 flex justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setModalAdvocate(null)}
+                className="px-4 py-2 rounded-sm border border-ink/15 bg-white text-xs font-medium text-ink"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleSubmitRequest}
+                className="px-4 py-2 rounded-sm bg-cobalt text-white text-xs font-semibold hover:bg-cobalt/90 cursor-pointer"
+              >
+                Send Request (Demo)
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

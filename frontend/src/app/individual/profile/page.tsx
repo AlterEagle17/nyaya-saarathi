@@ -1,179 +1,383 @@
 "use client";
 
 import * as React from "react";
-import { CheckCircle2 } from "lucide-react";
-import { PageHeader } from "@/components/common/PageHeader";
-import { StatusBadge } from "@/components/common/StatusBadge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
+import Link from "next/link";
+import {
+  DEFAULT_INDIVIDUAL_PROFILE,
+  type IndividualProfileData,
+} from "@/features/individual/portal-store";
+
+const PROFILE_STORAGE_KEY = "ns_portal_profile_v1";
 
 export default function IndividualProfilePage() {
+  const [profile, setProfile] = React.useState<IndividualProfileData>(
+    DEFAULT_INDIVIDUAL_PROFILE
+  );
+  const [draft, setDraft] = React.useState<IndividualProfileData>(
+    DEFAULT_INDIVIDUAL_PROFILE
+  );
   const [editing, setEditing] = React.useState(false);
-  const [saved, setSaved] = React.useState(false);
-  const [fullName, setFullName] = React.useState("Aarav Sharma");
-  const [mobile, setMobile] = React.useState("+91 98200 12345");
-  const [language, setLanguage] = React.useState("English");
-  const [stateName, setStateName] = React.useState("Karnataka");
-  const [district, setDistrict] = React.useState("Bengaluru Urban");
-  const [city, setCity] = React.useState("Bengaluru");
-  const [pin, setPin] = React.useState("560038");
+  const [statusMessage, setStatusMessage] = React.useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(PROFILE_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as IndividualProfileData;
+        setProfile(parsed);
+        setDraft(parsed);
+      }
+    } catch {
+      // Fallback to default demo profile
+    }
+  }, []);
+
+  const initials = React.useMemo(
+    () =>
+      profile.fullName
+        .split(" ")
+        .map((w) => w[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase() || "AS",
+    [profile.fullName]
+  );
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!draft.fullName.trim() || !draft.email.trim()) {
+      setErrorMessage("Full Name and Email Address are required.");
+      return;
+    }
+    setErrorMessage(null);
+    setProfile(draft);
     setEditing(false);
-    setSaved(true);
+    try {
+      window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(draft));
+    } catch {
+      // Ignore storage errors
+    }
+    setStatusMessage(
+      "Demo preview: Profile changes saved locally in this browser session."
+    );
+  };
+
+  const handleCancel = () => {
+    setDraft(profile);
+    setEditing(false);
+    setErrorMessage(null);
   };
 
   return (
-    <div className="space-y-gutter-lg max-w-4xl">
-      <PageHeader
-        breadcrumbs={[
-          { label: "Dashboard", href: "/individual/dashboard" },
-          { label: "My Profile" },
-        ]}
-        title="My Profile"
-        badge={<StatusBadge label="90% Complete" tone="gold" />}
-        actions={
-          !editing ? (
-            <Button variant="outline" onClick={() => setEditing(true)}>
-              Edit Profile
-            </Button>
-          ) : null
-        }
-      />
-
-      {saved ? (
-        <div
+    <div className="max-w-4xl mx-auto space-y-6 text-ink">
+      {statusMessage ? (
+        <p
           role="status"
-          className="p-3 rounded bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center gap-2 font-body text-body-sm"
+          className="px-4 py-2.5 rounded-sm bg-lime/40 border border-ink/15 text-xs font-medium text-ink"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Profile changes saved in this prototype session (demo only).</span>
-        </div>
+          {statusMessage}
+        </p>
       ) : null}
 
-      <div className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex items-center gap-gutter-md">
-        <span className="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md">
-          AS
-        </span>
-        <div>
-          <h2 className="font-headline text-title-lg">{fullName}</h2>
-          <p className="font-body text-body-sm text-light-on-surface-variant">
-            Individual Account • Email Verified (Sample)
-          </p>
-        </div>
-      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Profile Photo & Account Info */}
+        <section className="bg-white border border-ink/15 rounded-sm p-6 space-y-4 h-fit">
+          <h1 className="font-display font-bold text-base text-ink">
+            Profile Photo
+          </h1>
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 rounded-sm bg-ink text-ivory font-display font-bold text-xl flex items-center justify-center shrink-0">
+              {initials}
+            </div>
+            <div className="space-y-2 text-xs">
+              <label className="inline-block px-3 py-1.5 rounded-sm bg-cobalt text-white font-semibold cursor-pointer hover:bg-cobalt/90">
+                <span>Change Photo</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      setStatusMessage(
+                        `Demo preview: Selected "${file.name}". Photo upload requires Supabase Storage.`
+                      );
+                    }
+                    e.target.value = "";
+                  }}
+                  className="hidden"
+                />
+              </label>
+              <button
+                type="button"
+                onClick={() =>
+                  setStatusMessage(
+                    "Demo preview: Avatar reset to initials placeholder."
+                  )
+                }
+                className="block text-ink/65 hover:text-ink cursor-pointer"
+              >
+                Remove photo
+              </button>
+            </div>
+          </div>
 
-      <form onSubmit={handleSave} className="space-y-gutter-lg">
-        <section className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-gutter-md">
-          <h3 className="font-title text-title-md">Personal Information</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-            <div className="space-y-1.5">
-              <label htmlFor="prof-name" className="block font-label text-label-sm">
+          <div className="pt-4 border-t border-ink/10 space-y-2 text-xs">
+            <h2 className="font-display font-bold text-sm text-ink">
+              Account Information
+            </h2>
+            <p className="flex justify-between">
+              <span className="text-ink/60">Account ID</span>
+              <span className="font-medium tabular-nums">NS-IND-88421</span>
+            </p>
+            <p className="flex justify-between">
+              <span className="text-ink/60">Account Type</span>
+              <span className="font-medium">Individual (Demo)</span>
+            </p>
+            <p className="flex justify-between">
+              <span className="text-ink/60">Registered</span>
+              <span className="font-medium">14 Nov 2026</span>
+            </p>
+            <p className="flex justify-between">
+              <span className="text-ink/60">Email Status</span>
+              <span className="px-1.5 py-0.5 rounded-sm bg-ivory border border-ink/15 text-ink font-semibold">
+                Demo
+              </span>
+            </p>
+            <p className="flex justify-between">
+              <span className="text-ink/60">Mobile Status</span>
+              <span className="px-1.5 py-0.5 rounded-sm bg-ivory border border-ink/15 text-ink font-semibold">
+                Demo
+              </span>
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/individual/settings"
+                className="text-xs font-semibold text-cobalt hover:underline"
+              >
+                Manage Account Settings →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Personal Information Form */}
+        <section className="lg:col-span-2 bg-white border border-ink/15 rounded-sm p-6 space-y-5">
+          <div className="flex items-center justify-between border-b border-ink/10 pb-4">
+            <h2 className="font-display font-bold text-base text-ink">
+              Personal Information
+            </h2>
+            {!editing ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setEditing(true);
+                  setStatusMessage(null);
+                }}
+                className="text-xs font-semibold text-cobalt hover:underline cursor-pointer"
+              >
+                Edit Profile
+              </button>
+            ) : null}
+          </div>
+
+          <div className="p-3 rounded-sm bg-ivory border border-ink/15 text-xs text-ink/75">
+            Changing a verified email address or mobile number will require
+            re-verification via OTP once Supabase Auth is connected.
+          </div>
+
+          {errorMessage ? (
+            <p role="alert" className="text-xs font-medium text-red-700">
+              {errorMessage}
+            </p>
+          ) : null}
+
+          <form
+            onSubmit={handleSave}
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm"
+          >
+            <div>
+              <label
+                htmlFor="prof-name"
+                className="block text-xs font-semibold text-ink mb-1"
+              >
                 Full Name
               </label>
-              <Input
+              <input
                 id="prof-name"
+                type="text"
                 disabled={!editing}
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
+                value={draft.fullName}
+                onChange={(e) =>
+                  setDraft({ ...draft, fullName: e.target.value })
+                }
+                className="w-full px-3 py-2 rounded-sm bg-ivory/40 border border-ink/15 text-ink disabled:opacity-75"
               />
             </div>
-            <div className="space-y-1.5">
-              <label htmlFor="prof-email" className="block font-label text-label-sm">
+
+            <div>
+              <label
+                htmlFor="prof-email"
+                className="block text-xs font-semibold text-ink mb-1"
+              >
                 Email Address
               </label>
-              <Input id="prof-email" disabled value="aarav.sharma@example.in" />
+              <input
+                id="prof-email"
+                type="email"
+                disabled={!editing}
+                value={draft.email}
+                onChange={(e) => setDraft({ ...draft, email: e.target.value })}
+                className="w-full px-3 py-2 rounded-sm bg-ivory/40 border border-ink/15 text-ink disabled:opacity-75"
+              />
             </div>
-            <div className="space-y-1.5">
-              <label htmlFor="prof-mobile" className="block font-label text-label-sm">
+
+            <div>
+              <label
+                htmlFor="prof-mobile"
+                className="block text-xs font-semibold text-ink mb-1"
+              >
                 Mobile Number
               </label>
-              <Input
+              <input
                 id="prof-mobile"
+                type="tel"
                 disabled={!editing}
-                value={mobile}
-                onChange={(e) => setMobile(e.target.value)}
+                value={draft.mobile}
+                onChange={(e) => setDraft({ ...draft, mobile: e.target.value })}
+                className="w-full px-3 py-2 rounded-sm bg-ivory/40 border border-ink/15 text-ink disabled:opacity-75"
               />
             </div>
-            <div className="space-y-1.5">
-              <label htmlFor="prof-lang" className="block font-label text-label-sm">
-                Preferred Language
-              </label>
-              <Select
-                id="prof-lang"
-                disabled={!editing}
-                value={language}
-                onChange={(e) => setLanguage(e.target.value)}
-              >
-                <option>English</option>
-                <option>Hindi</option>
-                <option>Marathi</option>
-              </Select>
-            </div>
-          </div>
-        </section>
 
-        <section className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-gutter-md">
-          <h3 className="font-title text-title-md">Address Information</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-            <div className="space-y-1.5">
-              <label htmlFor="prof-state" className="block font-label text-label-sm">
-                State
+            <div>
+              <label
+                htmlFor="prof-dob"
+                className="block text-xs font-semibold text-ink mb-1"
+              >
+                Date of Birth
               </label>
-              <Input
-                id="prof-state"
+              <input
+                id="prof-dob"
+                type="date"
                 disabled={!editing}
-                value={stateName}
-                onChange={(e) => setStateName(e.target.value)}
+                value={draft.dob}
+                onChange={(e) => setDraft({ ...draft, dob: e.target.value })}
+                className="w-full px-3 py-2 rounded-sm bg-ivory/40 border border-ink/15 text-ink disabled:opacity-75"
               />
             </div>
-            <div className="space-y-1.5">
-              <label htmlFor="prof-district" className="block font-label text-label-sm">
-                District
+
+            <div>
+              <label
+                htmlFor="prof-gender"
+                className="block text-xs font-semibold text-ink mb-1"
+              >
+                Gender (Optional)
               </label>
-              <Input
-                id="prof-district"
+              <select
+                id="prof-gender"
                 disabled={!editing}
-                value={district}
-                onChange={(e) => setDistrict(e.target.value)}
-              />
+                value={draft.gender}
+                onChange={(e) => setDraft({ ...draft, gender: e.target.value })}
+                className="w-full px-3 py-2 rounded-sm bg-ivory/40 border border-ink/15 text-ink disabled:opacity-75"
+              >
+                <option>Male</option>
+                <option>Female</option>
+                <option>Prefer not to say</option>
+              </select>
             </div>
-            <div className="space-y-1.5">
-              <label htmlFor="prof-city" className="block font-label text-label-sm">
-                City
-              </label>
-              <Input
-                id="prof-city"
-                disabled={!editing}
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label htmlFor="prof-pin" className="block font-label text-label-sm">
+
+            <div>
+              <label
+                htmlFor="prof-pin"
+                className="block text-xs font-semibold text-ink mb-1"
+              >
                 PIN Code
               </label>
-              <Input
+              <input
                 id="prof-pin"
+                type="text"
                 disabled={!editing}
-                value={pin}
-                onChange={(e) => setPin(e.target.value)}
+                value={draft.pinCode}
+                onChange={(e) =>
+                  setDraft({ ...draft, pinCode: e.target.value })
+                }
+                className="w-full px-3 py-2 rounded-sm bg-ivory/40 border border-ink/15 text-ink tabular-nums disabled:opacity-75"
               />
             </div>
-          </div>
-        </section>
 
-        {editing ? (
-          <div className="flex items-center justify-end gap-gutter-sm">
-            <Button variant="outline" onClick={() => setEditing(false)}>
-              Cancel
-            </Button>
-            <Button type="submit">Save Changes</Button>
-          </div>
-        ) : null}
-      </form>
+            <div className="sm:col-span-2">
+              <label
+                htmlFor="prof-address"
+                className="block text-xs font-semibold text-ink mb-1"
+              >
+                Address
+              </label>
+              <input
+                id="prof-address"
+                type="text"
+                disabled={!editing}
+                value={draft.address}
+                onChange={(e) =>
+                  setDraft({ ...draft, address: e.target.value })
+                }
+                className="w-full px-3 py-2 rounded-sm bg-ivory/40 border border-ink/15 text-ink disabled:opacity-75"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="prof-city"
+                className="block text-xs font-semibold text-ink mb-1"
+              >
+                City
+              </label>
+              <input
+                id="prof-city"
+                type="text"
+                disabled={!editing}
+                value={draft.city}
+                onChange={(e) => setDraft({ ...draft, city: e.target.value })}
+                className="w-full px-3 py-2 rounded-sm bg-ivory/40 border border-ink/15 text-ink disabled:opacity-75"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="prof-state"
+                className="block text-xs font-semibold text-ink mb-1"
+              >
+                State
+              </label>
+              <input
+                id="prof-state"
+                type="text"
+                disabled={!editing}
+                value={draft.state}
+                onChange={(e) => setDraft({ ...draft, state: e.target.value })}
+                className="w-full px-3 py-2 rounded-sm bg-ivory/40 border border-ink/15 text-ink disabled:opacity-75"
+              />
+            </div>
+
+            {editing ? (
+              <div className="sm:col-span-2 pt-3 border-t border-ink/10 flex justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleCancel}
+                  className="px-4 py-2 rounded-sm border border-ink/15 bg-white text-xs font-medium text-ink cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 rounded-sm bg-cobalt text-white text-xs font-semibold hover:bg-cobalt/90 cursor-pointer"
+                >
+                  Save Changes
+                </button>
+              </div>
+            ) : null}
+          </form>
+        </section>
+      </div>
     </div>
   );
 }

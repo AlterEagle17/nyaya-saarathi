@@ -2,134 +2,265 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
-import { PageHeader } from "@/components/common/PageHeader";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
-import { Button } from "@/components/ui/button";
-import { Select } from "@/components/ui/select";
+import {
+  DEFAULT_INDIVIDUAL_SETTINGS,
+  type IndividualSettingsData,
+} from "@/features/individual/portal-store";
+
+const SETTINGS_STORAGE_KEY = "ns_portal_settings_v1";
 
 export default function IndividualSettingsPage() {
-  const [emailAlerts, setEmailAlerts] = React.useState(true);
-  const [smsAlerts, setSmsAlerts] = React.useState(true);
-  const [language, setLanguage] = React.useState("English");
-  const [saved, setSaved] = React.useState(false);
-  const [confirmOpen, setConfirmOpen] = React.useState(false);
-  const [deleteAck, setDeleteAck] = React.useState(false);
+  const [settings, setSettings] = React.useState<IndividualSettingsData>(
+    DEFAULT_INDIVIDUAL_SETTINGS
+  );
+  const [statusMessage, setStatusMessage] = React.useState<string | null>(null);
+  const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(SETTINGS_STORAGE_KEY);
+      if (raw) {
+        setSettings(JSON.parse(raw) as IndividualSettingsData);
+      }
+    } catch {
+      // Fallback
+    }
+  }, []);
+
+  const updateSettings = (patch: Partial<IndividualSettingsData>) => {
+    const next = { ...settings, ...patch };
+    setSettings(next);
+    try {
+      window.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore
+    }
+    setStatusMessage(
+      "Demo preview: Preference updated locally in this browser session."
+    );
+  };
 
   return (
-    <div className="space-y-gutter-lg max-w-4xl">
-      <PageHeader
-        breadcrumbs={[
-          { label: "Dashboard", href: "/individual/dashboard" },
-          { label: "Settings" },
-        ]}
-        title="Account Settings"
-      />
-
-      {saved ? (
-        <div role="status" className="p-3 rounded bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center gap-2 font-body text-body-sm">
-          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Preferences updated locally (demo UI).</span>
-        </div>
+    <div className="max-w-4xl mx-auto space-y-6 text-ink">
+      {statusMessage ? (
+        <p
+          role="status"
+          className="px-4 py-2.5 rounded-sm bg-lime/40 border border-ink/15 text-xs font-medium text-ink"
+        >
+          {statusMessage}
+        </p>
       ) : null}
 
-      <section className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-gutter-md">
-        <h2 className="font-title text-title-md">Account &amp; Password</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md font-body text-body-sm">
+      {/* A. Security & Password */}
+      <section className="bg-white border border-ink/15 rounded-sm p-6 space-y-4">
+        <h1 className="font-display font-bold text-base text-ink border-b border-ink/10 pb-3">
+          A. Security &amp; Password
+        </h1>
+        <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
           <div>
-            <p className="font-label text-label-sm text-light-on-surface-variant">Email</p>
-            <p className="font-medium">aarav.sharma@example.in</p>
+            <p className="font-medium text-ink">Password</p>
+            <p className="text-xs text-ink/60">
+              Managed through Supabase Auth (Demo Preview)
+            </p>
           </div>
-          <div>
-            <p className="font-label text-label-sm text-light-on-surface-variant">Mobile</p>
-            <p className="font-medium">+91 98200 12345</p>
+          <div className="flex gap-2">
+            <Link
+              href="/forgot-password"
+              className="px-3 py-1.5 rounded-sm border border-ink/15 text-xs font-medium text-ink hover:border-cobalt"
+            >
+              Forgot Password
+            </Link>
+            <Link
+              href="/reset-password"
+              className="px-3 py-1.5 rounded-sm bg-cobalt text-white text-xs font-semibold hover:bg-cobalt/90"
+            >
+              Change Password
+            </Link>
           </div>
         </div>
-        <Link
-          href="/reset-password"
-          className="inline-flex items-center px-4 py-2 rounded border border-light-border font-label text-label-sm hover:border-light-primary"
-        >
-          Change Password
-        </Link>
-      </section>
 
-      <section className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-gutter-md">
-        <h2 className="font-title text-title-md">Notifications &amp; Language</h2>
-        <label className="flex items-center gap-2 font-body text-body-sm cursor-pointer">
-          <input
-            type="checkbox"
-            checked={emailAlerts}
-            onChange={(e) => setEmailAlerts(e.target.checked)}
-            className="rounded border-light-border text-light-primary focus:ring-accent"
-          />
-          <span>Email notifications for legal request updates</span>
-        </label>
-        <label className="flex items-center gap-2 font-body text-body-sm cursor-pointer">
-          <input
-            type="checkbox"
-            checked={smsAlerts}
-            onChange={(e) => setSmsAlerts(e.target.checked)}
-            className="rounded border-light-border text-light-primary focus:ring-accent"
-          />
-          <span>SMS notifications for consultation reminders</span>
-        </label>
-        <div className="max-w-xs space-y-1.5">
-          <label htmlFor="settings-lang" className="block font-label text-label-sm">
-            Interface Language
-          </label>
-          <Select
-            id="settings-lang"
-            value={language}
-            onChange={(e) => setLanguage(e.target.value)}
+        <div className="pt-3 border-t border-ink/10 flex flex-wrap items-center justify-between gap-3 text-sm">
+          <div>
+            <p className="font-medium text-ink">Active Sessions</p>
+            <p className="text-xs text-ink/60">
+              Current browser session (Demo Preview)
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              setStatusMessage(
+                "Demo preview: Session revocation requires Supabase Auth backend integration."
+              )
+            }
+            className="px-3 py-1.5 rounded-sm border border-ink/15 text-xs font-medium text-ink hover:border-cobalt cursor-pointer"
           >
-            <option>English</option>
-            <option>Hindi</option>
-            <option>Marathi</option>
-          </Select>
+            Sign out from other devices
+          </button>
         </div>
-        <Button onClick={() => setSaved(true)}>Save Preferences</Button>
       </section>
 
-      <section className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 className="font-title text-title-md">Active Sessions (Demo UI)</h2>
-          <p className="font-body text-body-sm text-light-on-surface-variant">
-            Chrome on Desktop • Mumbai, IN (Current session)
-          </p>
-        </div>
-        <Link
-          href="/login"
-          className="px-4 py-2 rounded border border-light-border font-label text-label-sm hover:border-light-primary"
-        >
-          Sign Out
-        </Link>
-      </section>
-
-      <section className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-red-200 dark:border-red-900 space-y-gutter-sm">
-        <h2 className="font-title text-title-md text-red-800 dark:text-red-300">
-          Delete Account
+      {/* B. Notification Preferences */}
+      <section className="bg-white border border-ink/15 rounded-sm p-6 space-y-3">
+        <h2 className="font-display font-bold text-base text-ink border-b border-ink/10 pb-3">
+          B. Notification Preferences (Demo)
         </h2>
-        <p className="font-body text-body-sm text-light-on-surface-variant">
-          Permanently deactivate or delete your account (prototype confirmation only; no
-          real deletion occurs).
-        </p>
-        {deleteAck ? (
-          <p className="font-label text-label-sm text-red-700">
-            Prototype notice: Account deletion confirmation acknowledged locally.
-          </p>
-        ) : null}
-        <Button variant="danger" onClick={() => setConfirmOpen(true)}>
-          Delete Account
-        </Button>
+        {(
+          [
+            ["inAppNotifications", "In-app notifications"],
+            ["emailNotifications", "Email notifications"],
+            ["requestStatusAlerts", "Request status alerts"],
+            ["advocateResponses", "Advocate responses"],
+            ["messageAlerts", "Message alerts"],
+          ] as const
+        ).map(([key, label]) => (
+          <label
+            key={key}
+            className="flex items-center justify-between py-1.5 text-sm cursor-pointer"
+          >
+            <span>{label}</span>
+            <input
+              type="checkbox"
+              checked={settings[key]}
+              onChange={(e) => updateSettings({ [key]: e.target.checked })}
+              className="w-4 h-4 accent-cobalt"
+            />
+          </label>
+        ))}
+      </section>
+
+      {/* C. Privacy & Data */}
+      <section className="bg-white border border-ink/15 rounded-sm p-6 space-y-3 text-sm">
+        <h2 className="font-display font-bold text-base text-ink border-b border-ink/10 pb-3">
+          C. Privacy &amp; Data
+        </h2>
+        <div className="flex items-center justify-between py-1">
+          <span>Profile visibility</span>
+          <span className="text-xs font-medium text-ink/70">
+            Shared only on explicit request
+          </span>
+        </div>
+        <div className="flex items-center justify-between py-1">
+          <span>Document-sharing permissions</span>
+          <span className="text-xs font-medium text-ink/70">
+            Explicit consent required
+          </span>
+        </div>
+        <div className="pt-2 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() =>
+              setStatusMessage(
+                "Demo preview: Data export requests will be processed by Database Service once connected."
+              )
+            }
+            className="px-3.5 py-2 rounded-sm border border-ink/15 text-xs font-medium text-ink hover:border-cobalt cursor-pointer"
+          >
+            Request Data Export
+          </button>
+          <button
+            type="button"
+            onClick={() => setDeleteDialogOpen(true)}
+            className="px-3.5 py-2 rounded-sm border border-ink/15 text-xs font-medium text-ink/75 hover:text-ink cursor-pointer"
+          >
+            Request Account Deletion
+          </button>
+        </div>
+      </section>
+
+      {/* D. Preferences */}
+      <section className="bg-white border border-ink/15 rounded-sm p-6 space-y-4">
+        <h2 className="font-display font-bold text-base text-ink border-b border-ink/10 pb-3">
+          D. Preferences (Demo)
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div>
+            <label
+              htmlFor="pref-lang"
+              className="block font-semibold text-ink mb-1"
+            >
+              Language
+            </label>
+            <select
+              id="pref-lang"
+              value={settings.language}
+              onChange={(e) => updateSettings({ language: e.target.value })}
+              className="w-full px-3 py-2 rounded-sm bg-ivory/40 border border-ink/15"
+            >
+              <option>English (India)</option>
+              <option>Hindi</option>
+              <option>Marathi</option>
+            </select>
+          </div>
+          <div>
+            <label
+              htmlFor="pref-date"
+              className="block font-semibold text-ink mb-1"
+            >
+              Date Format
+            </label>
+            <select
+              id="pref-date"
+              value={settings.dateFormat}
+              onChange={(e) => updateSettings({ dateFormat: e.target.value })}
+              className="w-full px-3 py-2 rounded-sm bg-ivory/40 border border-ink/15"
+            >
+              <option>DD MMM YYYY</option>
+              <option>DD/MM/YYYY</option>
+            </select>
+          </div>
+          <div>
+            <label
+              htmlFor="pref-theme"
+              className="block font-semibold text-ink mb-1"
+            >
+              Theme
+            </label>
+            <select
+              id="pref-theme"
+              value={settings.theme}
+              onChange={(e) => updateSettings({ theme: e.target.value })}
+              className="w-full px-3 py-2 rounded-sm bg-ivory/40 border border-ink/15"
+            >
+              <option>Light Theme</option>
+              <option>Dark Theme</option>
+              <option>System Theme</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      {/* E. About & Support */}
+      <section className="bg-white border border-ink/15 rounded-sm p-6 space-y-3 text-xs">
+        <h2 className="font-display font-bold text-base text-ink border-b border-ink/10 pb-3">
+          E. About &amp; Support
+        </h2>
+        <div className="flex flex-wrap gap-4 text-cobalt font-semibold">
+          <Link href="/about" className="hover:underline">
+            About Nyaya Saarathi
+          </Link>
+          <Link href="/resources" className="hover:underline">
+            Help Centre
+          </Link>
+          <Link href="/contact" className="hover:underline">
+            Contact Support
+          </Link>
+        </div>
       </section>
 
       <ConfirmDialog
-        open={confirmOpen}
-        onClose={() => setConfirmOpen(false)}
-        onConfirm={() => setDeleteAck(true)}
-        title="Confirm Account Deletion?"
-        description="This is a prototype confirmation dialog. No real account data will be deleted."
-        confirmLabel="Confirm"
+        open={deleteDialogOpen}
+        onClose={() => setDeleteDialogOpen(false)}
+        onConfirm={() =>
+          setStatusMessage(
+            "Demo preview: Account deletion was not executed. Server-side authorization is required."
+          )
+        }
+        title="Request Account Deletion"
+        description="Account deletion is irreversible once connected to Supabase Auth. In this frontend demo, no account data is deleted."
+        confirmLabel="Acknowledge (Demo)"
+        cancelLabel="Cancel"
         danger
       />
     </div>
