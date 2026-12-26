@@ -20,16 +20,22 @@ export interface PortalNavItem {
 interface PortalSidebarContentProps {
   portalTitle?: string;
   primaryItems: PortalNavItem[];
+  professionalItems?: PortalNavItem[];
   secondaryItems?: PortalNavItem[];
   onNavigate?: () => void;
+  onLogout?: () => void;
+  logoutDescription?: string;
   variant?: "default" | "ink";
 }
 
 export function PortalSidebarContent({
   portalTitle,
   primaryItems,
+  professionalItems = [],
   secondaryItems = [],
   onNavigate,
+  onLogout,
+  logoutDescription,
   variant = "default",
 }: PortalSidebarContentProps) {
   const pathname = usePathname();
@@ -142,12 +148,23 @@ export function PortalSidebarContent({
             aria-label={`${portalTitle ?? "Individual Portal"} navigation`}
             className="flex-1 overflow-y-auto px-3 py-5 space-y-6"
           >
-            <div>
+            <div className="pt-4 border-t border-white/10">
               <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-ivory/45">
                 Workspace
               </p>
               <div className="space-y-1">{primaryItems.map(renderItem)}</div>
             </div>
+
+            {professionalItems.length > 0 ? (
+              <div className="pt-4 border-t border-white/10">
+                <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-ivory/45">
+                  Professional
+                </p>
+                <div className="space-y-1">
+                  {professionalItems.map(renderItem)}
+                </div>
+              </div>
+            ) : null}
 
             <div className="pt-4 border-t border-white/10">
               <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-ivory/45">
@@ -180,10 +197,15 @@ export function PortalSidebarContent({
           open={logoutOpen}
           onClose={() => setLogoutOpen(false)}
           onConfirm={() => {
+            setLogoutOpen(false);
             onNavigate?.();
+            onLogout?.();
           }}
           title="Confirm Logout"
-          description="Are you sure you want to log out of your Individual Portal? Any unsaved AI intake drafts in this demo session should be saved first."
+          description={
+            logoutDescription ??
+            "Are you sure you want to log out of your Individual Portal? Any unsaved AI intake drafts in this demo session should be saved first."
+          }
           confirmLabel="Logout"
           cancelLabel="Stay Signed In"
           danger

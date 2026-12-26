@@ -1,84 +1,134 @@
 "use client";
 
-import * as React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { BellOff } from "lucide-react";
-import { PageHeader } from "@/components/common/PageHeader";
-import { EmptyState } from "@/components/common/EmptyState";
-import { StatusBadge } from "@/components/common/StatusBadge";
-import { Button } from "@/components/ui/button";
-import { Tabs } from "@/components/ui/tabs";
-import { ADVOCATE_NOTIFICATIONS } from "@/features/advocate/mock-data";
+import { ArrowRight, Bell, CheckCheck } from "lucide-react";
+import {
+  DEFAULT_ADVOCATE_NOTIFICATIONS,
+  type AdvocateNotificationRecord,
+} from "@/features/advocate/portal-store";
+
+const ADV_NOTIF_KEY = "ns_adv_notifications_v1";
+type CategoryFilter = "All" | AdvocateNotificationRecord["category"];
 
 export default function AdvocateNotificationsPage() {
-  const [items, setItems] = React.useState(ADVOCATE_NOTIFICATIONS);
-  const [tab, setTab] = React.useState("all");
+  const [items, setItems] = useState<AdvocateNotificationRecord[]>(
+    DEFAULT_ADVOCATE_NOTIFICATIONS
+  );
+  const [filter, setFilter] = useState<CategoryFilter>("All");
 
-  const filtered = items.filter((n) => {
-    if (tab === "unread") return n.unread;
-    if (tab === "read") return !n.unread;
-    return true;
-  });
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(ADV_NOTIF_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as unknown;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setItems(parsed as AdvocateNotificationRecord[]);
+        }
+      }
+    } catch {
+      // Fallback
+    }
+  }, []);
 
-  const unreadCount = items.filter((n) => n.unread).length;
+  const persist = (next: AdvocateNotificationRecord[]) => {
+    setItems(next);
+    try {
+      window.localStorage.setItem(ADV_NOTIF_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore
+    }
+  };
+
+  const markAllRead = () => {
+    persist(items.map((n) => ({ ...n, unread: false })));
+  };
+
+  const markOneRead = (id: string) => {
+    persist(items.map((n) => (n.id === id ? { ...n, unread: false } : n)));
+  };
+
+  const filtered =
+    filter === "All" ? items : items.filter((n) => n.category === filter);
 
   return (
-    <div className="space-y-gutter-lg">
-      <PageHeader
-        title="Notifications"
-        actions={
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() =>
-              setItems((prev) => prev.map((n) => ({ ...n, unread: false })))
-            }
-          >
-            Mark all as read
-          </Button>
-        }
-      />
-
-      <Tabs
-        activeId={tab}
-        onChange={setTab}
-        items={[
-          { id: "all", label: "All", count: items.length },
-          { id: "unread", label: "Unread", count: unreadCount },
-          { id: "read", label: "Read", count: items.length - unreadCount },
-        ]}
-      />
-
-      {filtered.length === 0 ? (
-        <EmptyState
-          icon={BellOff}
-          title="No notifications in this view"
-          description="You are all caught up for this filter."
-        />
-      ) : (
-        <div className="space-y-gutter-sm">
-          {filtered.map((n) => (
-            <Link
-              key={n.id}
-              href={n.href}
-              className="block p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary transition-colors"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-title text-title-md">{n.title}</h2>
-                <div className="flex items-center gap-2">
-                  {n.unread ? <StatusBadge label="Unread" tone="primary" /> : null}
-                  <span className="font-label text-label-sm text-light-on-surface-variant">
-                    {n.time}
-                  </span>
-                </div>
-              </div>
-              <p className="mt-1 font-body text-body-sm text-light-on-surface-variant">
-                {n.body}
-              </p>
-            </Link>
-          ))}
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 className="font-display text-2xl font-bold text-[#17212B]">Notifications</h1>
+          <p className="text-sm text-slate-600 mt-1">
+            Alerts for Stage 1 requests, client messages, hearings, and verification updates.
+          </p>
         </div>
-      )}
+        <button
+          type="button"
+          onClick={markAllRead}
+          className="px-3.5 py-2 rounded border border-slate-200 bg-white hover:border-[#315CFF] text-xs font-semibold text-[#17212B] inline-flex items-center gap-1.5 shrink-0"
+        >
+          <CheckCheck className="w-4 h-4 text-[#315CFF]" /> Mark all as read
+        </button>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {(["All", "Requests", "Messages", "Cases", "Verification"] as const).map((cat) => {
+          const active = filter === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setFilter(cat)}
+              className={`px-3 py-1.5 rounded text-xs font-semibold transition-colors ${
+                active
+                  ? "bg-[#315CFF] text-white"
+                  : "border border-slate-200 bg-white text-[#17212B] hover:border-[#315CFF]"
+              }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
+      </div>
+
+      <section className="bg-white border border-slate-200 rounded-md divide-y divide-slate-200">
+        {filtered.length === 0 ? (
+          <div className="p-10 text-center space-y-2">
+            <Bell className="w-8 h-8 text-slate-400 mx-auto" />
+            <p className="font-display text-base font-semibold text-[#17212B]">
+              No notifications in this category
+            </p>
+          </div>
+        ) : (
+          filtered.map((n) => (
+            <div
+              key={n.id}
+              className={`p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                n.unread ? "bg-[#315CFF]/[0.03]" : ""
+              }`}
+            >
+              <div className="space-y-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2 py-0.5 rounded-full bg-[#F6F5F0] border border-slate-200 text-xs font-semibold text-[#17212B]">
+                    {n.category}
+                  </span>
+                  {n.unread && (
+                    <span className="w-2 h-2 rounded-full bg-[#315CFF]" aria-label="Unread" />
+                  )}
+                  <span className="text-xs text-slate-400">{n.timestamp}</span>
+                </div>
+                <h2 className="font-display text-base font-semibold text-[#17212B]">{n.title}</h2>
+                <p className="text-sm text-slate-600">{n.detail}</p>
+              </div>
+              <Link
+                href={n.href}
+                onClick={() => markOneRead(n.id)}
+                className="px-3.5 py-2 rounded border border-slate-200 bg-[#F6F5F0] hover:border-[#315CFF] text-xs font-semibold text-[#17212B] shrink-0 inline-flex items-center gap-1"
+              >
+                Open <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          ))
+        )}
+      </section>
     </div>
   );
 }

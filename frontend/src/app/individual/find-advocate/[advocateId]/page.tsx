@@ -13,10 +13,41 @@ export default function AdvocateProfilePage() {
   );
 
   const adv = React.useMemo(
-    () =>
-      DEMO_ADVOCATES.find((a) => a.id === advocateId) ?? DEMO_ADVOCATES[0],
+    () => DEMO_ADVOCATES.find((a) => a.id === advocateId),
     [advocateId]
   );
+
+  if (!adv) {
+    return (
+      <div className="max-w-4xl mx-auto space-y-6 text-ink">
+        <div>
+          <Link
+            href="/individual/find-advocate"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-cobalt hover:underline"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Back to Find an Advocate</span>
+          </Link>
+        </div>
+
+        <section className="bg-white border border-ink/15 rounded-sm p-6 sm:p-8 space-y-3">
+          <h1 className="font-display font-bold text-xl text-ink">
+            Advocate Profile Not Found
+          </h1>
+          <p className="text-sm text-ink/70">
+            The requested advocate profile could not be found in the sample
+            directory.
+          </p>
+          <Link
+            href="/individual/find-advocate"
+            className="inline-flex items-center px-4 py-2 rounded-sm bg-cobalt text-white text-xs font-semibold hover:bg-cobalt/90"
+          >
+            Browse Sample Advocates
+          </Link>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 text-ink">

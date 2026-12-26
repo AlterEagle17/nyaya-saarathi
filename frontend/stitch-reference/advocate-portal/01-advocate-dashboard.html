@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 Advocate Dashboard — Nyaya Saarathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1e285c5eb94a415d===../../design-systems/advocate-portal/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17212B',
+        'on-ink': '#F6F5F0',
+        'ink-surface': '#222E3B',
+        'ink-border': '#2E3C4B',
+        'ivory': '#F6F5F0',
+        'cobalt': '#315CFF',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#F0EFFF',
+        'on-cobalt-soft': '#002389',
+        'lime': '#C8E6A0',
+        'on-lime': '#17212B',
+        'lime-soft': '#E9F7D6',
+        'on-lime-soft': '#203603',
+        'danger': '#BF0715',
+        'on-danger': '#FFFFFF',
+        'danger-soft': '#FFEDEA',
+        'on-danger-soft': '#690005',
+        'warning-soft': '#FFEDE3',
+        'on-warning-soft': '#4D2600',
+        'light-primary': '#315CFF',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#17212B',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F6F5F0',
+        'light-on-background': '#17212B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#17212B',
+        'light-surface-container': '#ECEAE2',
+        'light-on-surface-variant': '#555F6B',
+        'light-border': '#DFDDD4',
+        'dark-primary': '#94A6FF',
+        'dark-on-primary': '#001356',
+        'dark-secondary': '#C8E6A0',
+        'dark-on-secondary': '#102000',
+        'dark-background': '#121C26',
+        'dark-on-background': '#F6F5F0',
+        'dark-surface': '#17212B',
+        'dark-on-surface': '#F6F5F0',
+        'dark-surface-container': '#222E3B',
+        'dark-on-surface-variant': '#BDC7D5',
+        'dark-border': '#2E3C4B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex bg-light-background">
+
+    <!-- Desktop Fixed Dark Navy Sidebar -->
+    <aside aria-label="Advocate Sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 bg-ink text-on-ink border-r border-ink-border z-30">
+      <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-ink-border shrink-0">
+        <a href="01-advocate-dashboard.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded">
+          <span class="w-9 h-9 rounded bg-cobalt flex items-center justify-center text-on-cobalt shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">balance</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-ink leading-tight">Nyaya Saarathi</span>
+            <span class="font-label text-label-sm text-lime leading-none">Advocate Portal</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex-1 flex flex-col justify-between overflow-y-auto py-gutter-md px-3">
+        <nav aria-label="Portal Navigation" class="flex flex-col gap-gutter-md">
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Workspace</p>
+            <div class="flex flex-col gap-1">
+              <a href="01-advocate-dashboard.html" aria-current="page" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded bg-cobalt text-on-cobalt font-label text-label-lg transition-colors duration-state-change">
+                <span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">dashboard</span><span class="truncate">Dashboard</span></span>
+              </a>
+              <a href="03-incoming-requests.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg transition-colors duration-state-change">
+                <span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">inbox</span><span class="truncate">Incoming Requests</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-cobalt text-on-cobalt font-label text-label-sm tabular-nums">4</span>
+              </a>
+              <a href="07-my-cases.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg transition-colors duration-state-change">
+                <span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">work_outline</span><span class="truncate">My Cases</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-ink-surface text-on-ink/90 font-label text-label-sm tabular-nums">7</span>
+              </a>
+              <a href="17-ai-legal-workspace.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg transition-colors duration-state-change">
+                <span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">smart_toy</span><span class="truncate">AI Legal Workspace</span></span>
+              </a>
+              <a href="05-messages-inbox.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg transition-colors duration-state-change">
+                <span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">mail</span><span class="truncate">Messages</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-ink-surface text-lime font-label text-label-sm tabular-nums">3</span>
+              </a>
+              <a href="12-my-documents.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg transition-colors duration-state-change">
+                <span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">folder_open</span><span class="truncate">My Documents</span></span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Professional</p>
+            <div class="flex flex-col gap-1">
+              <a href="13-my-public-profile.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg transition-colors duration-state-change">
+                <span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">badge</span><span class="truncate">My Public Profile</span></span>
+              </a>
+              <a href="02-professional-verification.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg transition-colors duration-state-change">
+                <span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">verified_user</span><span class="truncate">Professional Verification</span></span>
+              </a>
+              <a href="14-availability-schedule.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg transition-colors duration-state-change">
+                <span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">calendar_month</span><span class="truncate">Availability &amp; Schedule</span></span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Account</p>
+            <div class="flex flex-col gap-1">
+              <a href="15-notifications.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg transition-colors duration-state-change">
+                <span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">notifications</span><span class="truncate">Notifications</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-ink-surface text-on-ink/90 font-label text-label-sm tabular-nums">5</span>
+              </a>
+              <a href="16-settings.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg transition-colors duration-state-change">
+                <span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">settings</span><span class="truncate">Settings</span></span>
+              </a>
+              <a href="../login/login.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/70 hover:bg-ink-surface hover:text-on-ink font-label text-label-lg transition-colors duration-state-change">
+                <span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">logout</span><span class="truncate">Logout</span></span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Drawer -->
+    <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-ink/50"></div>
+      <aside class="relative w-72 max-w-[85vw] min-h-screen bg-ink text-on-ink border-r border-ink-border flex flex-col z-10">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-ink-border shrink-0">
+          <a href="01-advocate-dashboard.html" class="inline-flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded bg-cobalt flex items-center justify-center text-on-cobalt shrink-0"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">balance</span></span>
+            <div class="flex flex-col"><span class="font-headline text-title-md text-on-ink leading-tight">Nyaya Saarathi</span><span class="font-label text-label-sm text-lime leading-none">Advocate Portal</span></div>
+          </a>
+          <button id="close-mobile-drawer" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded flex items-center justify-center text-on-ink hover:bg-ink-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span></button>
+        </div>
+        <nav aria-label="Mobile Portal Navigation" class="flex-1 overflow-y-auto py-gutter-md px-3 flex flex-col gap-1">
+          <a href="01-advocate-dashboard.html" aria-current="page" class="px-3 py-2 rounded bg-cobalt text-on-cobalt font-label text-label-lg">Dashboard</a>
+          <a href="03-incoming-requests.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Incoming Requests (4)</a>
+          <a href="07-my-cases.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">My Cases (7)</a>
+          <a href="17-ai-legal-workspace.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">AI Legal Workspace</a>
+          <a href="05-messages-inbox.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Messages (3)</a>
+          <a href="12-my-documents.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">My Documents</a>
+          <a href="13-my-public-profile.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">My Public Profile</a>
+          <a href="02-professional-verification.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Professional Verification</a>
+          <a href="14-availability-schedule.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Availability &amp; Schedule</a>
+          <a href="15-notifications.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Notifications (5)</a>
+          <a href="16-settings.html" class="px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg">Settings</a>
+          <a href="../login/login.html" class="px-3 py-2 rounded text-on-ink/70 hover:bg-ink-surface font-label text-label-lg">Logout</a>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- Main Shell -->
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-border px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="open-mobile-drawer" type="button" aria-label="Open navigation menu" class="lg:hidden w-9 h-9 rounded border border-light-border flex items-center justify-center text-light-on-surface hover:bg-light-surface-container shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+              <span>Advocate Portal</span>
+              <span aria-hidden="true">/</span>
+              <span class="text-ink">Dashboard</span>
+            </nav>
+            <h1 class="font-headline text-title-lg text-ink truncate">Advocate Practice Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="02-professional-verification.html" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-lime text-on-lime font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+            <span>Verification Approved</span>
+          </a>
+          <a href="15-notifications.html" aria-label="Notifications (5 unread)" class="relative w-9 h-9 rounded border border-light-border bg-light-background hover:border-cobalt flex items-center justify-center text-ink">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-cobalt text-on-cobalt font-label text-label-sm flex items-center justify-center tabular-nums">5</span>
+          </a>
+          <div class="relative">
+            <button id="profile-menu-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-2 pl-2 pr-2.5 py-1 rounded border border-light-border bg-light-background hover:border-cobalt">
+              <span class="w-7 h-7 rounded-full bg-ink text-on-ink font-label text-label-sm flex items-center justify-center shrink-0">AS</span>
+              <span class="hidden sm:flex flex-col text-left leading-tight">
+                <span class="font-label text-label-sm text-ink">Aarav Sharma</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Consumer Law • Chennai</span>
+              </span>
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-56 bg-light-surface border border-light-border rounded-md shadow-sm py-1.5 z-30">
+              <a href="13-my-public-profile.html" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-ink hover:bg-light-background">My Public Profile</a>
+              <a href="02-professional-verification.html" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-ink hover:bg-light-background">Professional Verification</a>
+              <a href="16-settings.html" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-ink hover:bg-light-background">Settings</a>
+              <div class="my-1 border-t border-light-border"></div>
+              <a href="../login/login.html" class="flex items-center gap-2 px-3 py-2 font-body text-body-sm text-danger hover:bg-danger-soft">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-[1320px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Advocate Practice Summary Banner -->
+        <section class="bg-light-surface border border-light-border rounded-md p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-lime text-on-lime font-label text-label-sm">Verification Approved</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Bar Council Enrolment: TN/1842/2018 • Chennai, Tamil Nadu</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-ink">Welcome back, Adv. Aarav Sharma</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Stage 1 conversation requests are triaged separately from your formally accepted Stage 2 active cases.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <a href="03-incoming-requests.html" class="px-4 py-2.5 rounded bg-cobalt text-on-cobalt hover:bg-ink font-label text-label-lg transition-colors duration-state-change">Review 4 Requests</a>
+            <a href="17-ai-legal-workspace.html" class="px-4 py-2.5 rounded border border-light-border bg-light-background hover:border-cobalt font-label text-label-lg text-ink transition-colors duration-state-change">Open AI Workspace</a>
+          </div>
+        </section>
+
+        <!-- KPI Metrics Row -->
+        <section aria-label="Practice Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <a href="03-incoming-requests.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-border hover:border-cobalt rounded-md p-gutter-lg flex flex-col gap-1 transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Stage 1: New Requests</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-cobalt tabular-nums">4</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Awaiting conversation decision</span>
+          </a>
+
+          <a href="05-messages-inbox.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-border hover:border-cobalt rounded-md p-gutter-lg flex flex-col gap-1 transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Stage 1: Active Chats</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink tabular-nums">3</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pending Stage 2 case decision</span>
+          </a>
+
+          <a href="07-my-cases.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-border hover:border-cobalt rounded-md p-gutter-lg flex flex-col gap-1 transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Stage 2: Active Cases</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink tabular-nums">7</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Formal legal engagements</span>
+          </a>
+
+          <a href="14-availability-schedule.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-border hover:border-cobalt rounded-md p-gutter-lg flex flex-col gap-1 transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Upcoming Hearings</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ink tabular-nums">2</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Next: 28 Dec 2026 (TNRERA)</span>
+          </a>
+        </section>
+
+        <!-- Two-Column Split: Stage 1 Requests vs Stage 2 Active Cases -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+
+          <!-- Stage 1: Incoming Conversation Requests -->
+          <section class="bg-light-surface border border-light-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between pb-gutter-sm border-b border-light-border">
+              <div>
+                <h2 class="font-headline text-title-lg text-ink">Stage 1: Incoming Requests</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Review client-approved Case Documents before accepting a conversation.</p>
+              </div>
+              <a href="03-incoming-requests.html" class="font-label text-label-lg text-cobalt hover:underline shrink-0">View All</a>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-md rounded bg-light-background border border-light-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="px-2 py-0.5 rounded-full bg-warning-soft font-label text-label-sm text-on-warning-soft">New Conversation Request</span>
+                  <h3 class="font-headline text-title-md text-ink mt-1">Defective Home Appliance &amp; Warranty Refusal</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">NS-2026-0148 • Priya Nair • Approved Doc v1.2 • 3 Evidence Files</p>
+                </div>
+                <a href="04-incoming-request-details.html" class="px-3.5 py-2 rounded bg-cobalt text-on-cobalt font-label text-label-sm shrink-0 text-center">Review Request</a>
+              </div>
+
+              <div class="p-gutter-md rounded bg-light-background border border-light-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="px-2 py-0.5 rounded-full bg-cobalt-soft font-label text-label-sm text-on-cobalt-soft">Conversation Accepted (Stage 1)</span>
+                  <h3 class="font-headline text-title-md text-ink mt-1">Security Deposit Refund &amp; Notice</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">NS-2026-0145 • Vikram Mehta • Awaiting Stage 2 Decision</p>
+                </div>
+                <a href="06-message-conversation.html" class="px-3.5 py-2 rounded border border-cobalt text-cobalt bg-light-surface font-label text-label-sm shrink-0 text-center">Open Chat</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Stage 2: Active Case Workspaces -->
+          <section class="bg-light-surface border border-light-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between pb-gutter-sm border-b border-light-border">
+              <div>
+                <h2 class="font-headline text-title-lg text-ink">Stage 2: Active Case Workspaces</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Matters formally accepted after initial client conversation.</p>
+              </div>
+              <a href="07-my-cases.html" class="font-label text-label-lg text-cobalt hover:underline shrink-0">My Cases</a>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-md rounded bg-light-background border border-light-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full bg-lime text-on-lime font-label text-label-sm">Active</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">CASE-2026-0089</span>
+                  </div>
+                  <h3 class="font-headline text-title-md text-ink mt-1">RERA Possession Delay Claim</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Rohan Kulkarni • Tamil Nadu RERA • Hearing: 28 Dec 2026</p>
+                </div>
+                <a href="08-case-workspace.html" class="px-3.5 py-2 rounded bg-ink text-on-ink font-label text-label-sm shrink-0 text-center">Open Workspace</a>
+              </div>
+
+              <div class="p-gutter-md rounded bg-light-background border border-light-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full bg-lime text-on-lime font-label text-label-sm">Active</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">CASE-2026-0084</span>
+                  </div>
+                  <h3 class="font-headline text-title-md text-ink mt-1">Wrongful Termination &amp; Gratuity</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Kavita Rao • Labour Court, Chennai • Draft Notice Ready</p>
+                </div>
+                <a href="08-case-workspace.html" class="px-3.5 py-2 rounded border border-light-border bg-light-surface font-label text-label-sm text-ink shrink-0 text-center">Open Workspace</a>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Schedule & AI Workspace Quick Launch -->
+        <section class="bg-light-surface border border-light-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-light-border">
+            <div>
+              <h2 class="font-headline text-title-lg text-ink">Upcoming Hearings &amp; AI Research</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Today&#39;s schedule and general statutory research tools.</p>
+            </div>
+            <a href="14-availability-schedule.html" class="font-label text-label-lg text-cobalt hover:underline">Manage Schedule</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="p-gutter-md rounded bg-light-background border border-light-border flex flex-col justify-between gap-2">
+              <div>
+                <span class="font-label text-label-sm text-cobalt tabular-nums">28 Dec 2026 • 11:30 AM</span>
+                <h3 class="font-headline text-title-md text-ink mt-0.5">TNRERA Admission Hearing</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">CASE-2026-0089 • RERA Possession Delay Claim</p>
+              </div>
+              <a href="08-case-workspace.html" class="font-label text-label-sm text-cobalt hover:underline">Open Case Workspace →</a>
+            </div>
+
+            <div class="p-gutter-md rounded bg-light-background border border-light-border flex flex-col justify-between gap-2">
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">29 Dec 2026 • 04:00 PM</span>
+                <h3 class="font-headline text-title-md text-ink mt-0.5">Client Video Consultation</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">NS-2026-0145 • Vikram Mehta (Stage 1)</p>
+              </div>
+              <a href="06-message-conversation.html" class="font-label text-label-sm text-cobalt hover:underline">Open Conversation →</a>
+            </div>
+
+            <div class="p-gutter-md rounded bg-cobalt-soft border border-cobalt/20 flex flex-col justify-between gap-2">
+              <div>
+                <span class="font-label text-label-sm text-on-cobalt-soft">General AI Legal Workspace</span>
+                <h3 class="font-headline text-title-md text-ink mt-0.5">Drafting &amp; Statutory Research</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Cross-check RERA Section 18, Consumer Act 2019, or draft notices.</p>
+              </div>
+              <a href="17-ai-legal-workspace.html" class="font-label text-label-sm text-cobalt hover:underline">Launch AI Workspace →</a>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('mobile-drawer');
+      var openBtn = document.getElementById('open-mobile-drawer');
+      var closeBtn = document.getElementById('close-mobile-drawer');
+      var backdrop = document.getElementById('mobile-drawer-backdrop');
+      if (openBtn && drawer) openBtn.addEventListener('click', function () { drawer.hidden = false; });
+      if (closeBtn && drawer) closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+      if (backdrop && drawer) backdrop.addEventListener('click', function () { drawer.hidden = true; });
+
+      var pBtn = document.getElementById('profile-menu-btn');
+      var pMenu = document.getElementById('profile-dropdown');
+      if (pBtn && pMenu) {
+        pBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = !pMenu.hidden;
+          pMenu.hidden = open;
+          pBtn.setAttribute('aria-expanded', String(!open));
+        });
+        document.addEventListener('click', function () {
+          pMenu.hidden = true;
+          pBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,135 +1,119 @@
 "use client";
 
-import * as React from "react";
-import Link from "next/link";
-import { Bot, FileSearch, Send } from "lucide-react";
-import { PageHeader } from "@/components/common/PageHeader";
-import { StatusBadge } from "@/components/common/StatusBadge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select } from "@/components/ui/select";
+import React, { useState } from "react";
+import { RotateCcw, Scale, Send, Sparkles } from "lucide-react";
 
-interface ResearchMessage {
+interface WorkspaceMsg {
   id: string;
-  sender: "ai" | "advocate";
+  role: "assistant" | "user";
   text: string;
 }
 
-const SUGGESTIONS = [
-  "Find Karnataka RERA Section 18 interest precedents",
-  "Draft legal notice for delayed possession",
-  "Summarize gaps in client's approved case doc",
+const INITIAL_MESSAGES: WorkspaceMsg[] = [
+  {
+    id: "g-1",
+    role: "assistant",
+    text: "Welcome to the AI Legal Workspace (General Practice Mode — independent of any client case). Ask an Indian statutory research question or request a legal notice template. (Frontend Demo AI — verify all citations independently.)",
+  },
 ];
 
-export default function AdvocateAiWorkspacePage() {
-  const [context, setContext] = React.useState("CASE-2026-0089");
-  const [query, setQuery] = React.useState("");
-  const [history, setHistory] = React.useState<ResearchMessage[]>([
-    {
-      id: "init",
-      sender: "ai",
-      text: "Select an active case context or enter a statutory query. All citations and drafts are generated for advocate verification before filing.",
-    },
-  ]);
+const QUICK_PROMPTS = [
+  "Draft Section 138 NI Act Legal Notice",
+  "Compare Consumer Protection Act 2019 Sec 35",
+  "Summarize RERA Sec 18 Interest Rules",
+];
 
-  const runResearch = (text: string) => {
-    const trimmed = text.trim();
+export default function AdvocateAiLegalWorkspacePage() {
+  const [messages, setMessages] = useState<WorkspaceMsg[]>(INITIAL_MESSAGES);
+  const [input, setInput] = useState("");
+
+  const sendPrompt = (promptText: string) => {
+    const trimmed = promptText.trim();
     if (!trimmed) return;
-    setHistory((prev) => [
-      ...prev,
-      { id: `q-${Date.now()}`, sender: "advocate", text: `[${context}] ${trimmed}` },
-      {
-        id: `a-${Date.now() + 1}`,
-        sender: "ai",
-        text: "Demo research preview: Statutory lookup and precedent RAG will connect to backend/ai_service (/api/v1/chat & /api/v1/timeline). Verify all citations independently before filing.",
-      },
-    ]);
-    setQuery("");
+    const userMsg: WorkspaceMsg = {
+      id: `gu-${Date.now()}`,
+      role: "user",
+      text: trimmed,
+    };
+    const replyMsg: WorkspaceMsg = {
+      id: `ga-${Date.now() + 1}`,
+      role: "assistant",
+      text: `[Demo General Legal AI] Regarding "${trimmed}":\n1. Statutory Framework: Identify the governing Indian enactment, limitation period, and pecuniary/territorial jurisdiction.\n2. Procedural Checklist: Verify statutory pre-suit notice requirements (e.g., 15-day demand under Sec 138(b) NI Act or RERA Sec 18 interest computation).\n3. Next Step: Review and adapt before issuing on chambers letterhead (illustrative demo response only).`,
+    };
+    setMessages((prev) => [...prev, userMsg, replyMsg]);
+    setInput("");
   };
 
   return (
-    <div className="space-y-gutter-lg">
-      <PageHeader
-        title="Advocate AI Legal Research Workspace"
-        description="Dedicated statutory research, precedent lookup, and pleading drafting for advocates."
-        badge={<StatusBadge label="Advocate Research Mode" tone="gold" />}
-        actions={
-          <Link
-            href="/advocate/ai/document-analysis"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-light-border font-label text-label-sm hover:border-light-primary"
-          >
-            <FileSearch className="h-4 w-4" aria-hidden="true" />
-            <span>Analyse an Existing Document</span>
-          </Link>
-        }
-      />
+    <div className="space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 className="font-display text-2xl font-bold text-[#17212B] flex items-center gap-2">
+            <Scale className="w-6 h-6 text-[#315CFF]" /> AI Legal Workspace
+          </h1>
+          <p className="text-sm text-slate-600 mt-1">
+            Independent general Indian legal research and drafting assistant (separate from Case
+            Workspaces).
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setMessages(INITIAL_MESSAGES)}
+          className="px-3.5 py-2 rounded border border-slate-200 bg-white hover:border-[#315CFF] text-xs font-semibold text-[#17212B] inline-flex items-center gap-1.5 shrink-0"
+        >
+          <RotateCcw className="w-3.5 h-3.5" /> Reset Session
+        </button>
+      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
-        <aside className="lg:col-span-4 space-y-gutter-md">
-          <section className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-gutter-sm">
-            <h2 className="font-title text-title-md">Active Case Context</h2>
-            <Select
-              aria-label="Select active case context"
-              value={context}
-              onChange={(e) => setContext(e.target.value)}
-            >
-              <option value="CASE-2026-0089">
-                CASE-2026-0089 • RERA Possession Delay
-              </option>
-              <option value="CASE-2026-0084">
-                CASE-2026-0084 • Wrongful Termination
-              </option>
-              <option value="GENERAL">General Statutory Research</option>
-            </Select>
-
-            <div className="pt-2 space-y-2">
-              <p className="font-label text-label-sm text-light-on-surface-variant">
-                Suggested Research Prompts
-              </p>
-              {SUGGESTIONS.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  onClick={() => runResearch(item)}
-                  className="w-full text-left p-2.5 rounded border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-surface-container hover:border-light-primary font-label text-label-sm transition-colors cursor-pointer"
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-          </section>
-
-          <section className="p-gutter-lg rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-2">
-            <h2 className="font-title text-title-md">Document Tools</h2>
-            <p className="font-body text-body-sm text-light-on-surface-variant">
-              Analyse an existing client document independently of an active case.
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <aside className="lg:col-span-4 bg-white border border-slate-200 rounded-md p-5 space-y-4">
+          <div>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#315CFF]/15 text-[#315CFF] text-xs font-semibold">
+              General Practice Mode
+            </span>
+            <h2 className="font-display text-lg font-semibold text-[#17212B] mt-2">
+              Research &amp; Drafting Tools
+            </h2>
+            <p className="text-xs text-slate-600 mt-1">
+              Not tied to any specific client case. For case-scoped evidence analysis, open a Case
+              Workspace under My Cases.
             </p>
-            <Link
-              href="/advocate/ai/document-analysis"
-              className="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary hover:underline"
-            >
-              <span>Open Advocate Document Analysis →</span>
-            </Link>
-          </section>
-        </aside>
-
-        <section className="lg:col-span-8 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex flex-col min-h-[420px]">
-          <div className="p-gutter-md border-b border-light-border dark:border-dark-border flex items-center gap-2">
-            <Bot className="h-5 w-5 text-light-primary" aria-hidden="true" />
-            <h2 className="font-title text-title-md">Advocate Research Assistant</h2>
           </div>
 
-          <div className="flex-1 p-gutter-md space-y-gutter-md bg-light-background dark:bg-dark-background overflow-y-auto">
-            {history.map((item) => (
-              <div
-                key={item.id}
-                className={
-                  item.sender === "advocate"
-                    ? "ml-auto max-w-[85%] p-3 rounded-md bg-light-primary dark:bg-cta text-light-on-primary font-body text-body-sm"
-                    : "max-w-[90%] p-3 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-sm"
-                }
+          <div className="border-t border-slate-200 pt-3 space-y-2">
+            {QUICK_PROMPTS.map((chip) => (
+              <button
+                key={chip}
+                type="button"
+                onClick={() => sendPrompt(chip)}
+                className="w-full text-left p-3 rounded bg-[#F6F5F0] border border-slate-200 hover:border-[#315CFF] text-xs font-semibold text-[#17212B] transition-colors flex items-center gap-2"
               >
-                {item.text}
+                <Sparkles className="w-3.5 h-3.5 text-[#315CFF] shrink-0" />
+                <span>{chip}</span>
+              </button>
+            ))}
+          </div>
+        </aside>
+
+        <section className="lg:col-span-8 bg-white border border-slate-200 rounded-md flex flex-col overflow-hidden">
+          <div className="p-5 flex flex-col gap-3 min-h-[400px] max-h-[520px] overflow-y-auto bg-[#F6F5F0]/40">
+            {messages.map((m) => (
+              <div
+                key={m.id}
+                className={`max-w-[85%] p-3.5 rounded-md text-sm whitespace-pre-line ${
+                  m.role === "user"
+                    ? "self-end bg-[#17212B] text-white"
+                    : "self-start bg-white border border-slate-200 text-[#17212B]"
+                }`}
+              >
+                <p
+                  className={`text-xs font-semibold mb-1 ${
+                    m.role === "user" ? "text-[#C8E6A0]" : "text-[#315CFF]"
+                  }`}
+                >
+                  {m.role === "user" ? "You" : "Nyaya Saarathi General AI"}
+                </p>
+                <p className="leading-relaxed">{m.text}</p>
               </div>
             ))}
           </div>
@@ -137,20 +121,23 @@ export default function AdvocateAiWorkspacePage() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              runResearch(query);
+              sendPrompt(input);
             }}
-            className="p-gutter-md border-t border-light-border dark:border-dark-border flex gap-2"
+            className="p-4 border-t border-slate-200 flex items-center gap-2 bg-white"
           >
-            <Input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Enter statutory query, section, or drafting instruction..."
-              aria-label="Statutory research query"
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Ask a statutory question or request a legal draft..."
+              className="flex-1 px-3.5 py-2.5 rounded bg-[#F6F5F0] border border-slate-200 text-sm"
             />
-            <Button type="submit">
-              <Send className="h-4 w-4" aria-hidden="true" />
-              <span>Run Research</span>
-            </Button>
+            <button
+              type="submit"
+              className="px-4 py-2.5 rounded bg-[#315CFF] text-white hover:bg-[#17212B] text-sm font-semibold inline-flex items-center gap-1.5"
+            >
+              <Send className="w-4 h-4" /> Send
+            </button>
           </form>
         </section>
       </div>

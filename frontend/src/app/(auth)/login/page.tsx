@@ -11,6 +11,7 @@ import {
   Mail,
   ShieldCheck,
 } from "lucide-react";
+import { startAdvocateDemoSession } from "@/features/advocate/portal-store";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -82,7 +83,11 @@ export default function LoginPage() {
                   <Link href="/individual/dashboard" className="hover:underline">
                     Individual Portal →
                   </Link>
-                  <Link href="/advocate/dashboard" className="hover:underline">
+                  <Link
+                    href="/advocate/dashboard"
+                    onClick={() => startAdvocateDemoSession()}
+                    className="hover:underline"
+                  >
                     Advocate Portal →
                   </Link>
                   <Link href="/admin/dashboard" className="hover:underline">

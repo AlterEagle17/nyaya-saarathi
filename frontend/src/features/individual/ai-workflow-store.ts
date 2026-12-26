@@ -196,8 +196,11 @@ export function resolveActiveConversation(
     }
   }
   const found =
-    conversations.find((c) => c.id === activeId) ?? conversations[0];
-  if (found && typeof window !== "undefined") {
+    conversations.find((c) => c.id === activeId) ??
+    conversations[0] ??
+    DEFAULT_AI_CONVERSATIONS[0] ??
+    createNewAiConversation();
+  if (typeof window !== "undefined") {
     try {
       window.localStorage.setItem(AI_ACTIVE_KEY, found.id);
     } catch {

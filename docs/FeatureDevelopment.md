@@ -595,6 +595,26 @@ A feature can be marked complete when:
 
 ---
 
+## 14A. Advocate Portal Implementation Plan
+
+The Advocate Portal follows the same documentation-first, shared-layout architecture as the Individual Portal, using Stitch references stored in `frontend/stitch-reference/advocate-portal/`.
+
+| Step | Feature / Screen(s) | Route(s) | Responsibilities & Dependencies | Status |
+|---|---|---|---|---|
+| 1 | Shared Advocate Layout & Dashboard (01) | `/advocate/dashboard` | `AdvocateLayout`, `AdvocateSidebar`, `PortalShell`, summary metrics, quick actions. | Implemented Demo UI |
+| 2 | Professional Verification (02) & Incoming Requests (03) | `/advocate/verification`, `/advocate/requests` | Bar Council verification submission; Stage 1 incoming request listing and filtering. | Implemented Demo UI |
+| 3 | Incoming Request Details (04) | `/advocate/requests/[requestId]` | Stage 1 conversation accept/reject and Stage 2 formal case acceptance; depends on Requests & Documents. | Implemented Demo UI |
+| 4 | Messages Inbox (05) & Message Conversation (06) | `/advocate/messages`, `/advocate/messages/[conversationId]` | Authorized Stage 1/2 client threads; depends on Requests. | Implemented Demo UI |
+| 5 | My Cases (07) & Case Workspace (08) | `/advocate/cases`, `/advocate/cases/[caseId]` | Active case listing and central workspace created after Stage 2 acceptance. | Implemented Demo UI |
+| 6 | Case Document Viewer (09) & Evidence Viewer (10) | `/advocate/cases/[caseId]/documents/[documentId]`, `/advocate/cases/[caseId]/evidence/[evidenceId]` | Read-only inspection of approved Case Documents and original evidence; depends on Case Workspace. | Implemented Demo UI |
+| 7 | AI Case Assistant (11) | Integrated in `/advocate/cases/[caseId]` | Case-scoped AI using authorized case documents and evidence for summaries, inconsistencies, and drafting. | Implemented Demo UI |
+| 8 | My Documents (12) | `/advocate/documents` | Advocate document repository across cases and templates. | Implemented Demo UI |
+| 9 | My Public Profile (13) & Availability (14) | `/advocate/profile`, `/advocate/availability` | Public advocate directory listing and consultation slot management. | Implemented Demo UI |
+| 10 | Notifications (15) & Settings (16) | `/advocate/notifications`, `/advocate/settings` | Notification center synced with header badge, security, and preferences. | Implemented Demo UI |
+| 11 | AI Legal Workspace (17) | `/advocate/ai/workspace` | Independent general Indian legal research and drafting assistant (separate from client cases). | Implemented Demo UI |
+
+---
+
 ## 15. Conclusion
 
 Nyaya Saarathi follows a documentation-first and modular development workflow.

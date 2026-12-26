@@ -266,7 +266,36 @@ frontend/
 │   │   │   └── layout.tsx
 │   │   │
 │   │   ├── advocate/
-│   │   │   └── ...
+│   │   │   ├── ai/
+│   │   │   │   └── workspace/
+│   │   │   ├── availability/
+│   │   │   ├── cases/
+│   │   │   │   └── [caseId]/
+│   │   │   │       ├── documents/
+│   │   │   │       │   └── [documentId]/
+│   │   │   │       └── evidence/
+│   │   │   │           └── [evidenceId]/
+│   │   │   ├── dashboard/
+│   │   │   ├── documents/
+│   │   │   ├── messages/
+│   │   │   │   └── [conversationId]/
+│   │   │   ├── notifications/
+│   │   │   ├── profile/
+│   │   │   ├── requests/
+│   │   │   │   └── [requestId]/
+│   │   │   ├── settings/
+│   │   │   ├── verification/
+│   │   │   └── layout.tsx
+│   │   │
+│   │   └── ...
+
+### 5.2 Advocate Portal Architecture & Workflow Boundaries
+
+- **Shared Layout & Navigation:** `src/app/advocate/layout.tsx` wraps all Advocate routes in `AdvocateLayout` → `PortalShell` + `AdvocateSidebar` (`PortalNavList` `ink` variant) with `WORKSPACE`, `PROFESSIONAL`, and `ACCOUNT` sections.
+- **Feature Organization:** `src/features/advocate/` is organized by domain (`dashboard`, `verification`, `requests`, `messages`, `cases`, `documents`, `evidence`, `ai-case-assistant`, `ai-legal-workspace`, `profile`, `availability`, `notifications`, `settings`).
+- **Stage 1 vs. Stage 2 Separation:** Accepting a conversation in `/advocate/requests/[requestId]` enables Stage 1 messaging without creating an active case; Stage 2 formal acceptance creates an Active Case Workspace under `/advocate/cases/[caseId]`.
+- **Two AI Experiences:** `ai-case-assistant` (case-scoped inside Case Workspace using authorized case documents and evidence) is strictly separated from `ai-legal-workspace` (`/advocate/ai/workspace`, independent general Indian legal research and drafting).
+- **Future Backend Boundaries:** `backend/database_service` will own verification records, two-stage request/case state transitions, and RLS-enforced document permissions; `backend/ai_service` will handle OCR, evidence analysis, and RAG queries.
 │   │   │
 │   │   ├── api/
 │   │   │

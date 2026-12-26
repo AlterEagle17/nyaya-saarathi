@@ -23,7 +23,7 @@ export const ADVOCATE_INCOMING_REQUESTS: IncomingRequestItem[] = [
     summary: "Approved Case Doc v1.2 • 3 Evidence Files",
     statusGroup: "New Conversation Request",
     actionLabel: "Review & Decide Stage 1",
-    href: "/advocate/incoming-requests/NS-2026-0148",
+    href: "/advocate/requests/NS-2026-0148",
   },
   {
     id: "NS-2026-0145",
@@ -102,7 +102,7 @@ export const ADVOCATE_DOCUMENTS = [
     category: "Bar Council Credentials",
     meta: "Submitted for Nyaya Saarathi Admin Verification",
     actionLabel: "View Status",
-    href: "/advocate/professional-verification",
+    href: "/advocate/verification",
   },
 ];
 
@@ -113,7 +113,7 @@ export const ADVOCATE_NOTIFICATIONS = [
     body: "Aarav Sharma shared Approved Case Document v1.2 for Consumer Protection.",
     time: "45 mins ago",
     unread: true,
-    href: "/advocate/incoming-requests/NS-2026-0148",
+    href: "/advocate/requests/NS-2026-0148",
   },
   {
     id: "adv-n-2",

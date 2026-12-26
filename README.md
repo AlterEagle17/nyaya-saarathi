@@ -2,7 +2,9 @@
 
 Nyaya Saarathi is an Indian legal assistance platform connecting individuals with verified advocates, supported by structured case workflows, AI-assisted legal guidance, and document analysis.
 
-> **Status:** Repository initialization foundation complete. Product features, Stitch UI migrations, database schema migrations, production authentication, and live AI/RAG integrations have not been implemented yet.
+- **Individual Portal (`/individual/*`)**: 20 implemented Stitch-aligned pages covering Dashboard, 6-step AI Legal Case Preparation (`assistant`, `consultation`, `proof-upload`, `proof-analysis`, `document-draft`, `final-approval`), Documents & Case Folders, Find an Advocate, Legal Requests, Messages, Notifications, Profile, and Settings.
+- **Advocate Portal (`/advocate/*`)**: 17 Stitch-aligned screens implemented as demo UI (`Implemented Demo UI` backed by `localStorage` in `src/features/advocate/portal-store.ts`), sharing `AdvocateLayout` / `AdvocateSidebar` and `PortalShell`, covering Dashboard, Professional Verification, Two-Stage Requests (`requests` & `requests/[requestId]`), Messages (`messages` & `messages/[conversationId]`), Active Cases & Case Workspace (including scoped AI Case Assistant, Document Viewer, and Evidence Viewer), My Documents, Public Profile, Availability, Notifications, Settings, and independent AI Legal Workspace (`ai/workspace`).
+- Product backend integrations (database schema migrations, production Supabase Auth/Storage/Realtime, and live AI/RAG services) remain pending.
 
 ## Main Planned Features
 
@@ -342,35 +344,39 @@ nyaya-saarathi/
 │   │   │   │
 │   │   │   ├── advocate/
 │   │   │   │   ├── ai/
-│   │   │   │   │   ├── document-analysis/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── document-viewer/
-│   │   │   │   │   │   └── page.tsx
 │   │   │   │   │   └── workspace/
 │   │   │   │   │       └── page.tsx
 │   │   │   │   ├── availability/
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── cases/
-│   │   │   │   │   ├── [id]/
+│   │   │   │   │   ├── [caseId]/
+│   │   │   │   │   │   ├── documents/
+│   │   │   │   │   │   │   └── [documentId]/
+│   │   │   │   │   │   │       └── page.tsx
+│   │   │   │   │   │   ├── evidence/
+│   │   │   │   │   │   │   └── [evidenceId]/
+│   │   │   │   │   │   │       └── page.tsx
 │   │   │   │   │   │   └── page.tsx
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── dashboard/
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── documents/
 │   │   │   │   │   └── page.tsx
-│   │   │   │   ├── incoming-requests/
-│   │   │   │   │   ├── [id]/
-│   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   └── page.tsx
 │   │   │   │   ├── messages/
+│   │   │   │   │   ├── [conversationId]/
+│   │   │   │   │   │   └── page.tsx
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── notifications/
 │   │   │   │   │   └── page.tsx
-│   │   │   │   ├── professional-verification/
-│   │   │   │   │   └── page.tsx
 │   │   │   │   ├── profile/
 │   │   │   │   │   └── page.tsx
+│   │   │   │   ├── requests/
+│   │   │   │   │   ├── [requestId]/
+│   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   └── page.tsx
 │   │   │   │   ├── settings/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── verification/
 │   │   │   │   │   └── page.tsx
 │   │   │   │   └── layout.tsx
 │   │   │   │
@@ -459,6 +465,19 @@ nyaya-saarathi/
 │   │   │   │   ├── mock-data.ts
 │   │   │   │   └── README.md
 │   │   │   ├── advocate/
+│   │   │   │   ├── ai-case-assistant/
+│   │   │   │   ├── ai-legal-workspace/
+│   │   │   │   ├── availability/
+│   │   │   │   ├── cases/
+│   │   │   │   ├── dashboard/
+│   │   │   │   ├── documents/
+│   │   │   │   ├── evidence/
+│   │   │   │   ├── messages/
+│   │   │   │   ├── notifications/
+│   │   │   │   ├── profile/
+│   │   │   │   ├── requests/
+│   │   │   │   ├── settings/
+│   │   │   │   ├── verification/
 │   │   │   │   ├── mock-data.ts
 │   │   │   │   └── README.md
 │   │   │   ├── ai/

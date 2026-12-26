@@ -57,6 +57,8 @@ interface PortalShellProps {
   profileHref?: string;
   settingsHref?: string;
   notificationsHref?: string;
+  onLogout?: () => void;
+  logoutDescription?: string;
   children: React.ReactNode;
 }
 
@@ -71,6 +73,8 @@ export function PortalShell({
   profileHref = "/individual/profile",
   settingsHref = "/individual/settings",
   notificationsHref = "/individual/notifications",
+  onLogout,
+  logoutDescription,
   children,
 }: PortalShellProps) {
   const pathname = usePathname();
@@ -367,9 +371,15 @@ export function PortalShell({
       <ConfirmDialog
         open={logoutOpen}
         onClose={() => setLogoutOpen(false)}
-        onConfirm={() => setLogoutOpen(false)}
+        onConfirm={() => {
+          setLogoutOpen(false);
+          onLogout?.();
+        }}
         title="Confirm Logout"
-        description="Are you sure you want to log out of your Individual Portal? Any unsaved AI intake drafts in this demo session should be saved first."
+        description={
+          logoutDescription ??
+          "Are you sure you want to log out of your Individual Portal? Any unsaved AI intake drafts in this demo session should be saved first."
+        }
         confirmLabel="Logout"
         cancelLabel="Stay Signed In"
         danger

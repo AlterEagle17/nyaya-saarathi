@@ -31,14 +31,15 @@ export default function ProofsViewerPage() {
     [folders, folderId]
   );
 
-  if (!folder) return null;
-
   const orderedProofs = React.useMemo(() => {
-    if (!proofId) return folder.proofs;
-    const selected = folder.proofs.find((p) => p.id === proofId);
-    if (!selected) return folder.proofs;
-    return [selected, ...folder.proofs.filter((p) => p.id !== proofId)];
-  }, [folder.proofs, proofId]);
+    const proofs = folder?.proofs ?? [];
+    if (!proofId) return proofs;
+    const selected = proofs.find((p) => p.id === proofId);
+    if (!selected) return proofs;
+    return [selected, ...proofs.filter((p) => p.id !== proofId)];
+  }, [folder, proofId]);
+
+  if (!folder) return null;
 
   return (
     <div className="space-y-6 text-ink">

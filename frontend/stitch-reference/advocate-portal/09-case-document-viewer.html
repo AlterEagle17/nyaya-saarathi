@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09 Case Document Viewer — Nyaya Saarathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1e285c5eb94a415d===../../design-systems/advocate-portal/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17212B',
+        'on-ink': '#F6F5F0',
+        'ink-surface': '#222E3B',
+        'ink-border': '#2E3C4B',
+        'ivory': '#F6F5F0',
+        'cobalt': '#315CFF',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#F0EFFF',
+        'on-cobalt-soft': '#002389',
+        'lime': '#C8E6A0',
+        'on-lime': '#17212B',
+        'lime-soft': '#E9F7D6',
+        'on-lime-soft': '#203603',
+        'danger': '#BF0715',
+        'on-danger': '#FFFFFF',
+        'danger-soft': '#FFEDEA',
+        'on-danger-soft': '#690005',
+        'warning-soft': '#FFEDE3',
+        'on-warning-soft': '#4D2600',
+        'light-primary': '#315CFF',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#17212B',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F6F5F0',
+        'light-on-background': '#17212B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#17212B',
+        'light-surface-container': '#ECEAE2',
+        'light-on-surface-variant': '#555F6B',
+        'light-border': '#DFDDD4',
+        'dark-primary': '#94A6FF',
+        'dark-on-primary': '#001356',
+        'dark-secondary': '#C8E6A0',
+        'dark-on-secondary': '#102000',
+        'dark-background': '#121C26',
+        'dark-on-background': '#F6F5F0',
+        'dark-surface': '#17212B',
+        'dark-on-surface': '#F6F5F0',
+        'dark-surface-container': '#222E3B',
+        'dark-on-surface-variant': '#BDC7D5',
+        'dark-border': '#2E3C4B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex bg-light-background">
+
+    <aside aria-label="Advocate Sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 bg-ink text-on-ink border-r border-ink-border z-30">
+      <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-ink-border shrink-0">
+        <a href="01-advocate-dashboard.html" class="inline-flex items-center gap-gutter-sm rounded">
+          <span class="w-9 h-9 rounded bg-cobalt flex items-center justify-center text-on-cobalt shrink-0"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">balance</span></span>
+          <div class="flex flex-col"><span class="font-headline text-title-md text-on-ink leading-tight">Nyaya Saarathi</span><span class="font-label text-label-sm text-lime leading-none">Advocate Portal</span></div>
+        </a>
+      </div>
+      <div class="flex-1 flex flex-col justify-between overflow-y-auto py-gutter-md px-3">
+        <nav aria-label="Portal Navigation" class="flex flex-col gap-gutter-md">
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Workspace</p>
+            <div class="flex flex-col gap-1">
+              <a href="01-advocate-dashboard.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">dashboard</span><span class="truncate">Dashboard</span></a>
+              <a href="03-incoming-requests.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg"><span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">inbox</span><span class="truncate">Incoming Requests</span></span><span class="px-2 py-0.5 rounded-full bg-cobalt text-on-cobalt font-label text-label-sm tabular-nums">4</span></a>
+              <a href="07-my-cases.html" aria-current="page" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded bg-cobalt text-on-cobalt font-label text-label-lg"><span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">work_outline</span><span class="truncate">My Cases</span></span><span class="px-2 py-0.5 rounded-full bg-ink/20 text-on-cobalt font-label text-label-sm tabular-nums">7</span></a>
+              <a href="17-ai-legal-workspace.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">smart_toy</span><span class="truncate">AI Legal Workspace</span></a>
+              <a href="05-messages-inbox.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg"><span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">mail</span><span class="truncate">Messages</span></span><span class="px-2 py-0.5 rounded-full bg-ink-surface text-lime font-label text-label-sm tabular-nums">3</span></a>
+              <a href="12-my-documents.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">folder_open</span><span class="truncate">My Documents</span></a>
+            </div>
+          </div>
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Professional</p>
+            <div class="flex flex-col gap-1">
+              <a href="13-my-public-profile.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">badge</span><span class="truncate">My Public Profile</span></a>
+              <a href="02-professional-verification.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">verified_user</span><span class="truncate">Professional Verification</span></a>
+              <a href="14-availability-schedule.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">calendar_month</span><span class="truncate">Availability &amp; Schedule</span></a>
+            </div>
+          </div>
+          <div>
+            <p class="px-3 mb-1.5 font-label text-label-sm uppercase tracking-wider text-on-ink/50">Account</p>
+            <div class="flex flex-col gap-1">
+              <a href="15-notifications.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg"><span class="inline-flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">notifications</span><span class="truncate">Notifications</span></span><span class="px-2 py-0.5 rounded-full bg-ink-surface text-on-ink/90 font-label text-label-sm tabular-nums">5</span></a>
+              <a href="16-settings.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/80 hover:bg-ink-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">settings</span><span class="truncate">Settings</span></a>
+              <a href="../login/login.html" class="w-full flex items-center gap-3 px-3 py-2 rounded text-on-ink/70 hover:bg-ink-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">logout</span><span class="truncate">Logout</span></a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-ink/50"></div>
+      <aside class="relative w-72 max-w-[85vw] min-h-screen bg-ink text-on-ink border-r border-ink-border flex flex-col z-10">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-ink-border shrink-0">
+          <span class="font-headline text-title-md text-on-ink">Nyaya Saarathi</span>
+          <button id="close-mobile-drawer" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded flex items-center justify-center text-on-ink hover:bg-ink-surface"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span></button>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-gutter-md px-3 flex flex-col gap-1">
+          <a href="01-advocate-dashboard.html" class="px-3 py-2 rounded text-on-ink/80 font-label text-label-lg">Dashboard</a>
+          <a href="08-case-workspace.html" class="px-3 py-2 rounded bg-cobalt text-on-cobalt font-label text-label-lg">Case Workspace</a>
+        </nav>
+      </aside>
+    </div>
+
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-border px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="open-mobile-drawer" type="button" aria-label="Open navigation menu" class="lg:hidden w-9 h-9 rounded border border-light-border flex items-center justify-center text-ink shrink-0"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span></button>
+          <div class="flex flex-col min-w-0">
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+              <a href="08-case-workspace.html" class="hover:text-cobalt tabular-nums">CASE-2026-0089</a><span aria-hidden="true">/</span><span class="text-ink">Case Document Viewer</span>
+            </nav>
+            <h1 class="font-headline text-title-lg text-ink truncate">Case Document Viewer</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="11-ai-case-assistant.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-cobalt text-on-cobalt hover:bg-ink font-label text-label-sm">Ask AI About Document</a>
+          <a href="08-case-workspace.html" class="px-3 py-1.5 rounded border border-light-border bg-light-background hover:border-cobalt font-label text-label-sm text-ink">Back to Case</a>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-[1320px] mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left 4 Cols: Document Outline & Metadata -->
+        <aside class="lg:col-span-4 bg-light-surface border border-light-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-lime text-on-lime font-label text-label-sm">Client-Approved v2.1</span>
+            <h2 class="font-headline text-title-lg text-ink mt-1.5">RERA_Delay_Approved_Case_v2.1.pdf</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">CASE-2026-0089 • Rohan Kulkarni • Locked 19 Dec 2026</p>
+          </div>
+
+          <div class="border-t border-light-border pt-gutter-sm flex flex-col gap-1.5">
+            <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Document Sections</p>
+            <button type="button" data-page="1" class="sec-jump text-left px-3 py-2 rounded bg-cobalt-soft text-on-cobalt-soft font-label text-label-sm">1. Parties &amp; Jurisdiction</button>
+            <button type="button" data-page="2" class="sec-jump text-left px-3 py-2 rounded hover:bg-light-background text-ink font-label text-label-sm">2. Chronology of Payments &amp; Delay</button>
+            <button type="button" data-page="3" class="sec-jump text-left px-3 py-2 rounded hover:bg-light-background text-ink font-label text-label-sm">3. Statutory Grounds (RERA Sec 18)</button>
+            <button type="button" data-page="4" class="sec-jump text-left px-3 py-2 rounded hover:bg-light-background text-ink font-label text-label-sm">4. Prayer &amp; Relief Sought</button>
+          </div>
+        </aside>
+
+        <!-- Right 8 Cols: Document Canvas -->
+        <section class="lg:col-span-8 bg-light-surface border border-light-border rounded-md flex flex-col overflow-hidden">
+          <div class="px-gutter-md py-2.5 border-b border-light-border bg-light-background flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button id="prev-page" type="button" aria-label="Previous page" class="w-8 h-8 rounded border border-light-border bg-light-surface flex items-center justify-center hover:border-cobalt"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span></button>
+              <span id="page-indicator" class="font-label text-label-sm text-ink tabular-nums">Page 1 of 4</span>
+              <button id="next-page" type="button" aria-label="Next page" class="w-8 h-8 rounded border border-light-border bg-light-surface flex items-center justify-center hover:border-cobalt"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span></button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="zoom-out" type="button" aria-label="Zoom out" class="w-8 h-8 rounded border border-light-border bg-light-surface flex items-center justify-center hover:border-cobalt"><span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span></button>
+              <span id="zoom-level" class="font-label text-label-sm text-ink tabular-nums">100%</span>
+              <button id="zoom-in" type="button" aria-label="Zoom in" class="w-8 h-8 rounded border border-light-border bg-light-surface flex items-center justify-center hover:border-cobalt"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span></button>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg bg-light-surface-container flex justify-center">
+            <article class="w-full max-w-2xl bg-light-surface border border-light-border rounded p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-border pb-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant">NYAYA SAARATHI — APPROVED CASE DOCUMENT</span>
+                <span class="font-label text-label-sm text-ink tabular-nums">CASE-2026-0089</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-ink">1. Parties &amp; Jurisdiction [Confirmed]</h3>
+              <p class="font-body text-body-md text-ink"><strong>Allottee / Complainant:</strong> Rohan Kulkarni, residing at Velachery, Chennai – 600042.</p>
+              <p class="font-body text-body-md text-ink"><strong>Promoter / Respondent:</strong> Meridian Urban Developers Pvt. Ltd., registered under TNRERA Project ID TN/29/Building/0182/2022.</p>
+              <div class="p-3 rounded bg-cobalt-soft border border-cobalt/20">
+                <p class="font-label text-label-sm text-on-cobalt-soft">Key Contractual Clause Flagged</p>
+                <p class="font-body text-body-sm text-ink mt-1">Promised handover date under Clause 11.1 was <strong>31 December 2025</strong>. Clause 11.2 caps delay compensation at ₹5/sq.ft., which conflicts with statutory interest under Section 18(1) of RERA, 2016.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var d = document.getElementById('mobile-drawer'), o = document.getElementById('open-mobile-drawer'), c = document.getElementById('close-mobile-drawer'), b = document.getElementById('mobile-drawer-backdrop');
+      if (o && d) o.addEventListener('click', function () { d.hidden = false; });
+      if (c && d) c.addEventListener('click', function () { d.hidden = true; });
+      if (b && d) b.addEventListener('click', function () { d.hidden = true; });
+
+      var page = 1, zoom = 100;
+      var pEl = document.getElementById('page-indicator'), zEl = document.getElementById('zoom-level');
+      document.getElementById('prev-page').addEventListener('click', function () { if (page > 1) { page--; pEl.textContent = 'Page ' + page + ' of 4'; } });
+      document.getElementById('next-page').addEventListener('click', function () { if (page < 4) { page++; pEl.textContent = 'Page ' + page + ' of 4'; } });
+      document.getElementById('zoom-in').addEventListener('click', function () { if (zoom < 150) { zoom += 25; zEl.textContent = zoom + '%'; } });
+      document.getElementById('zoom-out').addEventListener('click', function () { if (zoom > 75) { zoom -= 25; zEl.textContent = zoom + '%'; } });
+      document.querySelectorAll('.sec-jump').forEach(function (btn) {
+        btn.addEventListener('click', function () { page = Number(btn.dataset.page); pEl.textContent = 'Page ' + page + ' of 4'; });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -36,7 +36,7 @@ export function AiWorkflowStepper({
     },
   ] as const;
 
-  const active = steps[currentStep - 1];
+  const active = steps[currentStep - 1] ?? steps[0];
 
   return (
     <nav
@@ -102,10 +102,10 @@ export function AiWorkflowStepper({
       <div className="sm:hidden space-y-1.5">
         <div className="flex items-center justify-between text-[11px]">
           <span className="font-semibold text-cobalt">
-            Step {currentStep} of 4 · {active.label}
+            Step {active.num} of 4 · {active.label}
           </span>
           <span className="text-ink/55 tabular-nums">
-            {currentStep * 25}%
+            {active.num * 25}%
           </span>
         </div>
         <div className="grid grid-cols-4 gap-1 h-1.5">

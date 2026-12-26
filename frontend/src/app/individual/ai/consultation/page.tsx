@@ -148,13 +148,15 @@ function AiConsultationContent() {
       if (targetId === activeConv?.id) {
         const nextActive =
           remaining.find((c) => c.pinned) ?? remaining[0];
-        setActiveId(nextActive.id);
-        setActiveConversationId(nextActive.id);
-        router.replace(
-          `/individual/ai/consultation?conv=${encodeURIComponent(
-            nextActive.id
-          )}`
-        );
+        if (nextActive) {
+          setActiveId(nextActive.id);
+          setActiveConversationId(nextActive.id);
+          router.replace(
+            `/individual/ai/consultation?conv=${encodeURIComponent(
+              nextActive.id
+            )}`
+          );
+        }
       }
     }
     setDeleteTarget(null);

@@ -109,27 +109,34 @@ The project is organized into the following major modules:
 
 ## 6. Advocate Module
 
-**Purpose:** Allow advocates to manage their professional profiles and legal assistance requests.
+**Purpose:** Allow advocates to manage professional verification, incoming requests, formal cases, documents, schedules, and AI-assisted legal work.
 
-### Features
-- Advocate dashboard.
-- Professional profile management.
-- Incoming requests.
-- Request acceptance and rejection.
-- Case-related information.
-- Messaging.
-- Document management.
-- Availability management.
-- Notifications.
-- Settings.
+### Screens (17 Stitch References)
 
-### Responsibilities
-- Display advocate dashboard information.
-- Manage professional details.
-- Review incoming requests.
-- Update request status through permitted actions.
-- Manage communication with individuals.
-- Maintain availability information.
+| No. | Screen | Route | Responsibility |
+|---|---|---|---|
+| 01 | Advocate Dashboard | `/advocate/dashboard` | Summary metrics, verification status, recent requests, active cases, and quick actions. |
+| 02 | Professional Verification | `/advocate/verification` | Bar Council enrollment details, document upload, and verification status. |
+| 03 | Incoming Requests | `/advocate/requests` | Search, filter, and track Stage 1 incoming legal assistance requests. |
+| 04 | Incoming Request Details | `/advocate/requests/[requestId]` | Review request context, shared Case Document, and accept/reject Stage 1 conversation or Stage 2 formal case. |
+| 05 | Messages Inbox | `/advocate/messages` | List of Stage 1 and Stage 2 client conversations with unread indicators. |
+| 06 | Message Conversation | `/advocate/messages/[conversationId]` | Direct communication thread with an individual client linked to a request or case. |
+| 07 | My Cases | `/advocate/cases` | Listing of formally accepted Stage 2 active and closed cases. |
+| 08 | Case Workspace | `/advocate/cases/[caseId]` | Central workspace for one active case, including case documents, evidence, notes, and AI Case Assistant access. |
+| 09 | Case Document Viewer | `/advocate/cases/[caseId]/documents/[documentId]` | Read-only viewer for the client-approved Case Document and case filings. |
+| 10 | Evidence Viewer | `/advocate/cases/[caseId]/evidence/[evidenceId]` | Viewer for original supporting evidence files and OCR/AI metadata. |
+| 11 | AI Case Assistant | `/advocate/cases/[caseId]` (integrated) | Case-scoped AI assistant using authorized case documents and evidence for summaries, inconsistencies, and drafting. |
+| 12 | My Documents | `/advocate/documents` | Advocate document repository across cases and personal templates. |
+| 13 | My Public Profile | `/advocate/profile` | Manage public advocate profile, practice areas, courts, languages, and bio. |
+| 14 | Availability & Schedule | `/advocate/availability` | Configure consultation availability slots, modes, and upcoming schedule. |
+| 15 | Notifications | `/advocate/notifications` | Alerts for new requests, client messages, case updates, and verification status. |
+| 16 | Settings | `/advocate/settings` | Account security, notification preferences, privacy controls, and display settings. |
+| 17 | AI Legal Workspace | `/advocate/ai/workspace` | Independent general Indian legal research and drafting assistant (separate from client cases). |
+
+### Two-Stage Workflow & AI Separation
+- **Stage 1 (Conversation Acceptance):** Accepting a conversation enables messaging and preliminary review without creating an active case.
+- **Stage 2 (Formal Case Acceptance):** Only after separate formal acceptance is an Active Case Workspace created.
+- **AI Case Assistant vs. AI Legal Workspace:** Case-scoped AI operates strictly on authorized case files; AI Legal Workspace is independent for general legal research.
 
 **Access:** Authenticated Advocate.
 

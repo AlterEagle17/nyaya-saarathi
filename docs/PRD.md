@@ -154,21 +154,20 @@ The individual dashboard should provide access to:
 - Notifications.
 - Settings.
 
-### 7.4 Advocate Dashboard
+### 7.4 Advocate Portal
 
-The advocate dashboard should provide access to:
+The Advocate Portal provides verified and onboarding legal professionals with:
 
-- Dashboard overview.
-- Incoming legal requests.
-- Request management.
-- Case-related information.
-- Messages.
-- Documents.
-- Professional profile.
-- Verification information.
-- Availability management.
-- Notifications.
-- Settings.
+- **Advocate Dashboard:** Overview of pending incoming requests, active cases, unread messages, upcoming consultations, and verification status.
+- **Professional Verification:** Bar Council enrollment submission, certificate upload, and verification status tracking.
+- **Two-Stage Request & Case Workflow:**
+  - *Stage 1 — Conversation Acceptance:* Review incoming individual requests, inspect shared Case Documents, and accept or reject initial conversation without creating an active case.
+  - *Stage 2 — Formal Case Acceptance:* After communicating with the individual and reviewing supporting documents, separately accept or reject the formal case to create an Active Case Workspace.
+- **Case Management & Viewers:** Active cases list, Case Workspace, Case Document Viewer, and Evidence Viewer.
+- **Two Separate AI Experiences:**
+  - *AI Case Assistant:* Case-scoped AI inside Case Workspace for authorized case documents, evidence inspection, OCR summaries, inconsistencies, missing evidence, and drafting.
+  - *AI Legal Workspace:* Independent general Indian legal research, legal explanations, and drafting workspace outside any specific client case.
+- **Documents, Profile & Availability:** My Documents, My Public Profile, Availability & Schedule, Messages Inbox & Conversation, Notifications, and Settings.
 
 ### 7.5 Legal Assistance Request Management
 
