@@ -1,7 +1,6 @@
 # Message Conversation
 
 - **Stitch Screen:** 06 — Message Conversation (`node_15860004532039437238`)
-- **Reference HTML:** `frontend/stitch-reference/advocate-portal/06-message-conversation.html`
 - **Route:** `/advocate/messages/[conversationId]`
 
 ## 1. Purpose

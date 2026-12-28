@@ -1,7 +1,6 @@
 # Admin Verification Queue
 
 - **Route:** `/admin/verification-queue`
-- **Stitch Reference:** `frontend/stitch-reference/admin/VerificationQueue.html` (`node_7284026554903128447`)
 
 ## 1. Purpose & Target User
 Enable **Platform Administrators** to inspect Bar Council enrolment certificates, COP/AIBE eligibility proof, and supporting documents, then approve, request correction, or reject advocate verification applications.

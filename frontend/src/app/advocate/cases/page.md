@@ -1,7 +1,6 @@
 # My Cases
 
 - **Stitch Screen:** 07 — My Cases (`node_11639206522153147684`)
-- **Reference HTML:** `frontend/stitch-reference/advocate-portal/07-my-cases.html`
 - **Route:** `/advocate/cases`
 
 ## 1. Purpose

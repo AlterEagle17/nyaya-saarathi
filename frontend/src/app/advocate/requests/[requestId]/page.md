@@ -1,7 +1,6 @@
 # Incoming Request Details
 
 - **Stitch Screen:** 04 — Incoming Request Details (`node_947627290117543700`)
-- **Reference HTML:** `frontend/stitch-reference/advocate-portal/04-incoming-request-details.html`
 - **Route:** `/advocate/requests/[requestId]`
 
 ## 1. Purpose

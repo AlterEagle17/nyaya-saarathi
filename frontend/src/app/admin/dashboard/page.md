@@ -1,7 +1,6 @@
 # Admin Dashboard
 
 - **Route:** `/admin/dashboard`
-- **Stitch Reference:** `frontend/stitch-reference/admin/AdminDashboard.html` (`node_3025882871923342934`)
 
 ## 1. Purpose & Target User
 Provide **Platform Administrators** with a central operations overview for Bar Council advocate verifications, AI intake compliance, and immutable workflow audit events across Nyaya Saarathi.

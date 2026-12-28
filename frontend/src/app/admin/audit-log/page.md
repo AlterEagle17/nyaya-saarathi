@@ -1,7 +1,6 @@
 # Admin Audit Log
 
 - **Route:** `/admin/audit-log`
-- **Stitch Reference:** `frontend/stitch-reference/admin/AuditLog.html` (`node_17336872945206124514`)
 
 ## 1. Purpose & Target User
 Provide **Platform Administrators** with a chronological, read-only governance trail of document approvals, Stage 1/Stage 2 workflow transitions, and advocate verification actions.

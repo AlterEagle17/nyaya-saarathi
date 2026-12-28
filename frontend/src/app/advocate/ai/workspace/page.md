@@ -1,7 +1,6 @@
 # AI Legal Workspace
 
 - **Stitch Screen:** 17 — AI Legal Workspace (`node_227252250651175504`)
-- **Reference HTML:** `frontend/stitch-reference/advocate-portal/17-ai-legal-workspace.html`
 - **Route:** `/advocate/ai/workspace`
 
 ## 1. Purpose

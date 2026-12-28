@@ -597,7 +597,7 @@ A feature can be marked complete when:
 
 ## 14A. Advocate Portal Implementation Plan
 
-The Advocate Portal follows the same documentation-first, shared-layout architecture as the Individual Portal, using Stitch references stored in `frontend/stitch-reference/advocate-portal/`.
+The Advocate Portal follows the same documentation-first, shared-layout architecture as the Individual Portal, with every route pairing `page.tsx` and `page.md`.
 
 | Step | Feature / Screen(s) | Route(s) | Responsibilities & Dependencies | Status |
 |---|---|---|---|---|
@@ -615,16 +615,16 @@ The Advocate Portal follows the same documentation-first, shared-layout architec
 
 ---
 
-## 14B. Admin Portal Structure & Stitch References
+## 14B. Admin Portal Structure
 
 The Admin Portal uses `src/app/admin/layout.tsx` (`AdminLayout` + `AdminSidebar`) and pairs `page.tsx` + `page.md` in every route folder:
 
-| Route | Stitch Reference | Scope & Status |
+| Route | Implementation | Scope & Status |
 |---|---|---|
-| `/admin/dashboard` | `frontend/stitch-reference/admin/AdminDashboard.html` | Operations KPIs & quick actions (`Implemented Demo UI` + `page.md`). |
-| `/admin/verification-queue` | `frontend/stitch-reference/admin/VerificationQueue.html` | Bar Council credential review queue (`Implemented Demo UI` + `page.md`). |
-| `/admin/audit-log` | `frontend/stitch-reference/admin/AuditLog.html` | Chronological audit event history (`Implemented Demo UI` + `page.md`). |
-| `/admin/ai-monitoring` | `frontend/stitch-reference/admin/AIMonitoring.html` | AI disclaimer & guardrail monitoring (`Implemented Demo UI` + `page.md`). |
+| `/admin/dashboard` | `src/app/admin/dashboard/page.tsx` | Operations KPIs & quick actions (`Implemented Demo UI` + `page.md`). |
+| `/admin/verification-queue` | `src/app/admin/verification-queue/page.tsx` | Bar Council credential review queue (`Implemented Demo UI` + `page.md`). |
+| `/admin/audit-log` | `src/app/admin/audit-log/page.tsx` | Chronological audit event history (`Implemented Demo UI` + `page.md`). |
+| `/admin/ai-monitoring` | `src/app/admin/ai-monitoring/page.tsx` | AI disclaimer & guardrail monitoring (`Implemented Demo UI` + `page.md`). |
 | `/admin/users` | *(Preserved existing module)* | Platform user & role governance table (`Implemented Demo UI` + `page.md`). |
 
 ---

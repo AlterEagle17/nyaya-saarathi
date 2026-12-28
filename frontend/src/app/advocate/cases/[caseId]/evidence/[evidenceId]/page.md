@@ -1,7 +1,6 @@
 # Evidence Viewer
 
 - **Stitch Screen:** 10 — Evidence Viewer (`node_7977357087536338602`)
-- **Reference HTML:** `frontend/stitch-reference/advocate-portal/10-evidence-viewer.html`
 - **Route:** `/advocate/cases/[caseId]/evidence/[evidenceId]`
 
 ## 1. Purpose

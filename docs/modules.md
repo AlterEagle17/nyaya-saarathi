@@ -293,12 +293,12 @@ All `(auth)` routes share `src/app/(auth)/layout.tsx` (light Ivory navbar, no fo
 
 ### Admin Routes (`src/app/admin/`)
 
-| Route | Stitch Reference | Responsibilities |
+| Route | Implementation | Responsibilities |
 |---|---|---|
-| `/admin/dashboard` | `frontend/stitch-reference/admin/AdminDashboard.html` | Operations KPIs, priority verification overview, and AI compliance summary. |
-| `/admin/verification-queue` | `frontend/stitch-reference/admin/VerificationQueue.html` | Review Bar Council credentials and approve/reject advocate applications. |
-| `/admin/audit-log` | `frontend/stitch-reference/admin/AuditLog.html` | Search and inspect chronological consent, stage transition, and verification events. |
-| `/admin/ai-monitoring` | `frontend/stitch-reference/admin/AIMonitoring.html` | Track disclaimer enforcement, fact attribution rates, and guardrail alerts. |
+| `/admin/dashboard` | `src/app/admin/dashboard/page.tsx` | Operations KPIs, priority verification overview, and AI compliance summary. |
+| `/admin/verification-queue` | `src/app/admin/verification-queue/page.tsx` | Review Bar Council credentials and approve/reject advocate applications. |
+| `/admin/audit-log` | `src/app/admin/audit-log/page.tsx` | Search and inspect chronological consent, stage transition, and verification events. |
+| `/admin/ai-monitoring` | `src/app/admin/ai-monitoring/page.tsx` | Track disclaimer enforcement, fact attribution rates, and guardrail alerts. |
 | `/admin/users` | *(Preserved existing module)* | Search and filter registered `individual`, `advocate`, and `admin` accounts. |
 
 Each route folder contains `page.tsx` (route implementation) and `page.md` (route specification), wrapped by `src/app/admin/layout.tsx` (`AdminLayout` + `AdminSidebar`).

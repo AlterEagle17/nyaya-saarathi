@@ -1,7 +1,6 @@
 # Advocate Practice Dashboard
 
 - **Route:** `/advocate/dashboard`
-- **Stitch Reference:** Screen 01 — Advocate Dashboard (`node_6893886907286789054`, `01-advocate-dashboard.html`)
 
 ## Purpose & Target User
 Provide authenticated advocates with a structured operational overview that strictly separates Stage 1 incoming conversation requests from formally accepted Stage 2 active case workspaces, while surfacing upcoming hearings and general AI legal research tools.

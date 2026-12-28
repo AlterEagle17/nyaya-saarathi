@@ -1,7 +1,6 @@
 # Admin AI Monitoring
 
 - **Route:** `/admin/ai-monitoring`
-- **Stitch Reference:** `frontend/stitch-reference/admin/AIMonitoring.html` (`node_4443388092323713997`)
 
 ## 1. Purpose & Target User
 Enable **Platform Administrators** to monitor automated AI intake, proof analysis, and advocate AI outputs for disclaimer enforcement, fact attribution accuracy (`Confirmed` / `Inferred` / `Unverified`), processing latency, and guardrail compliance.

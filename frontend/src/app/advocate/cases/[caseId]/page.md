@@ -1,9 +1,6 @@
 # Case Workspace (with Scoped AI Case Assistant)
 
 - **Stitch Screens:** 08 — Case Workspace (`node_10784066411132903980`) & 11 — AI Case Assistant (`node_12947993407045202585`)
-- **Reference HTMLs:**
-  - `frontend/stitch-reference/advocate-portal/08-case-workspace.html`
-  - `frontend/stitch-reference/advocate-portal/11-ai-case-assistant.html`
 - **Route:** `/advocate/cases/[caseId]`
 
 ## 1. Purpose

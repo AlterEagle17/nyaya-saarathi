@@ -6,7 +6,6 @@ Provide authenticated Individual Users with an overview of their legal assistanc
 ## 2. Route
 - **Route:** `/individual/dashboard`
 - **File:** `frontend/src/app/individual/dashboard/page.tsx`
-- **Stitch Reference:** `Nyaya Saarathi — 01 — Individual Dashboard` (`node_16348540111868012124`)
 
 ## 3. Layout Structure
 - Wrapped by `frontend/src/app/individual/layout.tsx` → `IndividualLayout` → `PortalShell` + `IndividualSidebar` (shared sidebar, mobile navigation drawer, and global portal header).

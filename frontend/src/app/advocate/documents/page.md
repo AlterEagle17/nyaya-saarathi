@@ -1,7 +1,6 @@
 # My Documents
 
 - **Stitch Screen:** 12 — My Documents (`node_13004403762973439669`)
-- **Reference HTML:** `frontend/stitch-reference/advocate-portal/12-my-documents.html`
 - **Route:** `/advocate/documents`
 
 ## 1. Purpose

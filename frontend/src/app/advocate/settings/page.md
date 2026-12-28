@@ -1,7 +1,6 @@
 # Settings
 
 - **Stitch Screen:** 16 — Settings (`node_4675305760568974912`)
-- **Reference HTML:** `frontend/stitch-reference/advocate-portal/16-settings.html`
 - **Route:** `/advocate/settings`
 
 ## 1. Purpose

@@ -1,7 +1,6 @@
 # Professional Verification
 
 - **Stitch Screen:** 02 — Professional Verification (`node_8941611202619057662`)
-- **Reference HTML:** `frontend/stitch-reference/advocate-portal/02-professional-verification.html`
 - **Route:** `/advocate/verification`
 
 ## 1. Purpose

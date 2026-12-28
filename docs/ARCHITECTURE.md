@@ -624,22 +624,16 @@ The platform supports these user roles:
 - Advocate
 - Admin
 
-### Admin Portal App Router & Stitch Structure
+### Admin Portal App Router Structure
 
 ```text
-frontend/
-├── stitch-reference/admin/
-│   ├── AdminDashboard.html
-│   ├── VerificationQueue.html
-│   ├── AuditLog.html
-│   └── AIMonitoring.html
-└── src/app/admin/
-    ├── layout.tsx
-    ├── dashboard/          (page.tsx, page.md)
-    ├── verification-queue/ (page.tsx, page.md)
-    ├── audit-log/          (page.tsx, page.md)
-    ├── ai-monitoring/      (page.tsx, page.md)
-    └── users/              (page.tsx, page.md — preserved existing module)
+frontend/src/app/admin/
+├── layout.tsx
+├── dashboard/          (page.tsx, page.md)
+├── verification-queue/ (page.tsx, page.md)
+├── audit-log/          (page.tsx, page.md)
+├── ai-monitoring/      (page.tsx, page.md)
+└── users/              (page.tsx, page.md)
 ```
 
 Each Admin route folder pairs `page.tsx` (implementation) with `page.md` (specification) under `AdminLayout` and `AdminSidebar`.

@@ -1,7 +1,6 @@
 # Messages Inbox
 
 - **Stitch Screen:** 05 — Messages Inbox (`node_1643884284603780554`)
-- **Reference HTML:** `frontend/stitch-reference/advocate-portal/05-messages-inbox.html`
 - **Route:** `/advocate/messages`
 
 ## 1. Purpose

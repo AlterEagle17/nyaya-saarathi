@@ -1,7 +1,6 @@
 # Notifications
 
 - **Stitch Screen:** 15 — Notifications (`node_10296248691013956631`)
-- **Reference HTML:** `frontend/stitch-reference/advocate-portal/15-notifications.html`
 - **Route:** `/advocate/notifications`
 
 ## 1. Purpose

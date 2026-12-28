@@ -1,7 +1,6 @@
 # Unified Animated Login Specification — Nyaya Saarathi
 
 - **Route:** `/get-started/login` (`frontend/src/app/(auth)/get-started/login/page.tsx`)
-- **Stitch Design Reference:** `frontend/stitch-reference/login/UnifiedLogin.html` (`node_9941304860723652699`)
 - **Design System Source of Truth:** Existing Registration module (`(auth)/register`, `(auth)/register/individual`, `(auth)/register/advocate`)
 
 ## 1. Purpose

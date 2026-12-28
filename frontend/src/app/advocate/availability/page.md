@@ -1,7 +1,6 @@
 # Availability & Schedule
 
 - **Stitch Screen:** 14 — Availability & Schedule (`node_11332162000036878721`)
-- **Reference HTML:** `frontend/stitch-reference/advocate-portal/14-availability-schedule.html`
 - **Route:** `/advocate/availability`
 
 ## 1. Purpose

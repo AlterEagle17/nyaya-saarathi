@@ -169,10 +169,10 @@ The Advocate Portal provides verified and onboarding legal professionals with:
 
 The Admin Portal provides authorized platform administrators with governance and compliance workflows across five routes (`src/app/admin/`):
 
-- **Admin Dashboard (`/admin/dashboard`, Stitch: `AdminDashboard.html`):** Operations overview for pending advocate KYC, verified advocates, AI intake compliance, and 24-hour audit events.
-- **Verification Queue (`/admin/verification-queue`, Stitch: `VerificationQueue.html`):** Inspect Bar Council credentials and approve, request correction, or reject advocate verification applications.
-- **Audit Log (`/admin/audit-log`, Stitch: `AuditLog.html`):** Chronological governance trail of document approvals, Stage 1/Stage 2 transitions, and verification actions.
-- **AI Monitoring (`/admin/ai-monitoring`, Stitch: `AIMonitoring.html`):** Monitor disclaimer enforcement, fact attribution rates (`Confirmed` / `Inferred` / `Unverified`), and guardrail alerts.
+- **Admin Dashboard (`/admin/dashboard`):** Operations overview for pending advocate KYC, verified advocates, AI intake compliance, and 24-hour audit events.
+- **Verification Queue (`/admin/verification-queue`):** Inspect Bar Council credentials and approve, request correction, or reject advocate verification applications.
+- **Audit Log (`/admin/audit-log`):** Chronological governance trail of document approvals, Stage 1/Stage 2 transitions, and verification actions.
+- **AI Monitoring (`/admin/ai-monitoring`):** Monitor disclaimer enforcement, fact attribution rates (`Confirmed` / `Inferred` / `Unverified`), and guardrail alerts.
 - **Users & Role Governance (`/admin/users`):** Preserved existing module for searching and filtering `individual`, `advocate`, and `admin` accounts.
 
 Every Admin route folder contains `page.tsx` (Next.js App Router implementation) and `page.md` (route specification).

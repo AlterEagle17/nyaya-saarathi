@@ -1,7 +1,6 @@
 # Admin Users & Role Governance
 
 - **Route:** `/admin/users`
-- **Stitch Reference:** Redesigned Platform User Management interface (preserving shared `AdminLayout` and `AdminSidebar`)
 
 ## 1. Purpose & Target User
 Enable **Platform Administrators** to view platform user statistics, search accounts, filter by role and status, inspect user profile & advocate verification details, export a CSV snapshot, and perform account-status governance actions (without granting Admin privileges via public management).

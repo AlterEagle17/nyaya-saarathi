@@ -1,7 +1,6 @@
 # Case Document Viewer
 
 - **Stitch Screen:** 09 — Case Document Viewer (`node_16915490663695825221`)
-- **Reference HTML:** `frontend/stitch-reference/advocate-portal/09-case-document-viewer.html`
 - **Route:** `/advocate/cases/[caseId]/documents/[documentId]`
 
 ## 1. Purpose

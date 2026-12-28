@@ -1,7 +1,6 @@
 # My Public Profile
 
 - **Stitch Screen:** 13 — My Public Profile (`node_7600439293907698336`)
-- **Reference HTML:** `frontend/stitch-reference/advocate-portal/13-my-public-profile.html`
 - **Route:** `/advocate/profile`
 
 ## 1. Purpose
