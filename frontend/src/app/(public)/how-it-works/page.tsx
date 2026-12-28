@@ -83,8 +83,8 @@ export default function HowItWorksPage() {
   return (
     <div>
       {/* Asymmetric Editorial Hero */}
-      <section className="pt-14 pb-16 lg:pt-20 lg:pb-24 border-b border-ink/15">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <section className="min-h-[calc(100dvh-5rem)] flex items-center py-12 lg:py-16 border-b border-ink/15">
+        <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Column */}
             <div className="lg:col-span-7 flex flex-col items-start gap-7">
@@ -161,7 +161,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Step-by-Step User Journey (Editorial Index) */}
-      <section id="process" className="py-16 lg:py-24 border-b border-ink/15">
+      <section id="process" className="scroll-mt-20 py-16 lg:py-24 border-b border-ink/15">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col gap-12">
           <div className="max-w-2xl flex flex-col gap-3">
             <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-cobalt">

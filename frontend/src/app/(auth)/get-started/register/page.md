@@ -13,5 +13,6 @@
     - **Card 1 (Individual — Warm Ivory):** Lime icon badge, `"Selected"` cobalt badge when active, `"For Citizens & Clients"`, H2 `"I need legal assistance"`, 2 checklist items, and `"Continue as Individual"` → `/get-started/register/individual`.
     - **Card 2 (Advocate — Midnight Ink):** Dark `bg-ink text-ivory` treatment, lime icon badge, `"Selected"` lime badge when active, `"For Verified Advocates"`, H2 `"I'm a legal professional"`, 2 checklist items, and `"Continue as Advocate"` → `/get-started/register/advocate`.
   - Bottom `"Already have an account? Sign in"` → `/get-started/login` link.
+- Shared `AuthNavbar` displays `Back to Get Started` → `/get-started`.
 - **Color Usage & Typography:** `#17212B` Ink, `#315CFF` Cobalt, `#F6F5F0` Ivory, `#C8E6A0` Lime; `Manrope` headings, `Inter` body.
 - **Interactions & Accessibility:** Clicking or pressing `Enter`/`Space` on either `role="radio"` card updates `aria-checked`, toggles the selected border/badge, and persists selection in `sessionStorage`; CTA links route directly to `/get-started/register/individual` and `/get-started/register/advocate`.

@@ -355,13 +355,13 @@ export default function HomePage() {
             {/* Service 3: Advocate Connection */}
             <article className="lg:col-span-6 border border-ink/20 rounded-sm bg-ivory flex flex-col justify-between overflow-hidden">
               <div className="grid grid-cols-1 sm:grid-cols-12 flex-1">
-                <div className="sm:col-span-5 border-b sm:border-b-0 sm:border-r border-ink/15 relative min-h-56">
+                <div className="sm:col-span-5 border-b sm:border-b-0 sm:border-r border-ink/15 bg-ivory relative min-h-56 overflow-hidden">
                   <Image
-                    src="/images/landing/hero-judicial-pillars.png"
-                    alt="Indian advocate in a black coat and white neckband guiding a client through legal documents in a sunlit law office"
-                    width={640}
-                    height={720}
-                    className="w-full h-56 sm:h-full object-cover object-top"
+                    src="/images/landing/w.jpg"
+                    alt="Editorial character illustration of an Indian advocate in a formal black coat and white neck bands holding a legal case file"
+                    width={600}
+                    height={800}
+                    className="w-full h-64 sm:h-full object-cover object-top"
                   />
                 </div>
                 <div className="sm:col-span-7 p-7 flex flex-col justify-between gap-6">

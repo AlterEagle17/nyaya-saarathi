@@ -29,5 +29,5 @@ Provide one unified `/get-started/login` route for **Individual** (default) and 
 - Preserves existing validation, Frontend Demo Notice banner (`/individual/dashboard`, `/advocate/dashboard` with `startAdvocateDemoSession()`, `/admin/dashboard`), and does not fabricate live Supabase Auth.
 
 ## 6. Navbar, Footer & Responsive Behavior
-- Shared `(auth)/layout.tsx` uses the light Ivory navbar (`bg-ivory border-b border-ink/15`) with `Scale` icon in `bg-ink`, `Back to Home` link, and **no footer** across all `(auth)` routes.
+- Shared `(auth)/layout.tsx` (`AuthNavbar`) uses the light Ivory navbar (`bg-ivory border-b border-ink/15`) with `Scale` icon in `bg-ink`, `Back to Get Started` (`/get-started`) link, and **no footer** across all `(auth)` routes.
 - Mobile/Tablet (`< lg`): Stacks vertically with a 2-tab role switcher (`Individual` / `Advocate`) and vertical layout without horizontal overflow.

@@ -34,8 +34,8 @@ export default function ServicesPage() {
   return (
     <div>
       {/* B. Hero — Our Services */}
-      <section className="pt-14 pb-16 lg:pt-20 lg:pb-24 border-b border-ink/15">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <section className="min-h-[calc(100dvh-5rem)] flex items-center py-12 lg:py-16 border-b border-ink/15">
+        <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Column */}
             <div className="lg:col-span-7 flex flex-col items-start gap-7">
@@ -117,7 +117,7 @@ export default function ServicesPage() {
       </section>
 
       {/* C & D. Services Overview (Varied Editorial Composition) */}
-      <section id="services-overview" className="py-16 lg:py-24 border-b border-ink/15">
+      <section id="services-overview" className="scroll-mt-20 py-16 lg:py-24 border-b border-ink/15">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col gap-16">
           {/* 1. Prominent Feature Area: AI Legal Information Assistant (Midnight Ink) */}
           <article className="bg-ink text-ivory rounded-sm border border-ink p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

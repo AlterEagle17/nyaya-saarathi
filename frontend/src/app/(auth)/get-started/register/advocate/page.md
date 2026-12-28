@@ -3,6 +3,7 @@
 - **Purpose:** Collect identity, Bar Council credentials, practice jurisdiction, and security details for Advocate registration via a structured 3-step wizard.
 - **Google Stitch Design Reference:** `screens/register-professional-redesign/ProfessionalRegistrationRedesign.html` (`node_851082108873597965`).
 - **Route:** `/get-started/register/advocate` (`src/app/(auth)/get-started/register/advocate/page.tsx`).
+- **Navbar Back Action:** Shared `AuthNavbar` displays `Back to Get Started` → `/get-started`.
 - **Viewport & No-Page-Scroll Requirement:**
   - Fits cleanly within desktop (`1440×900`) and laptop (`1024×768`) viewports without vertical or horizontal page scrolling (`scrollHeight <= innerHeight`), because the 3-step wizard displays only one stage at a time alongside the Midnight Ink live profile preview.
   - Stacks cleanly on tablet (`768px`) and mobile (`375px`).

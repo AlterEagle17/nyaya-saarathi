@@ -9,7 +9,7 @@
 - **3-Step Wizard Field Allocation:**
   1. **`1 / 3 — Basic Information`:**
      - Fields: `Full Name` (required), `Email Address` (required, valid email format).
-     - Actions: `Next` (validates Step 1 fields before advancing to Step 2) and `Change Role` link (`/get-started/register`).
+     - Actions: `Next` (validates Step 1 fields before advancing to Step 2) and `Change Role` link (`/get-started/register`); shared `AuthNavbar` displays `Back to Get Started` → `/get-started`.
   2. **`2 / 3 — Additional Details`:**
      - Fields: `Mobile Number` (required, at least 10 digits).
      - Actions: `Back` (returns to Step 1, preserving values) and `Next` (validates Step 2 before advancing to Step 3).
