@@ -102,7 +102,7 @@ export default function IndividualRegistrationPage() {
                 Individual Setup
               </span>
               <Link
-                href="/register"
+                href="/get-started/register"
                 className="text-xs font-semibold text-cobalt hover:underline"
               >
                 Change
@@ -244,7 +244,7 @@ export default function IndividualRegistrationPage() {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                   <Link
-                    href="/register"
+                    href="/get-started/register"
                     className="sm:w-28 h-11 inline-flex items-center justify-center gap-1.5 rounded-sm border border-ink/25 bg-ivory text-ink text-sm font-semibold hover:border-ink transition-colors"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -480,7 +480,7 @@ export default function IndividualRegistrationPage() {
 
           <p className="text-center text-xs sm:text-sm text-ink/70 pt-2 border-t border-ink/15">
             Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-cobalt hover:underline">
+            <Link href="/get-started/login" className="font-semibold text-cobalt hover:underline">
               Sign In
             </Link>
           </p>

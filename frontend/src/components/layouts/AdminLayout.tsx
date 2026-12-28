@@ -9,7 +9,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
   const handleLogout = React.useCallback(() => {
-    router.replace("/login");
+    router.replace("/get-started/login");
   }, [router]);
 
   return (

@@ -1,0 +1,646 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Nyaya Saarathi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1e285c5eb94a415d===../../design-systems/advocate-portal/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#17212B',
+        'on-ink': '#F6F5F0',
+        'ink-surface': '#222E3B',
+        'ink-border': '#2E3C4B',
+        'ivory': '#F6F5F0',
+        'cobalt': '#315CFF',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#F0EFFF',
+        'on-cobalt-soft': '#002389',
+        'lime': '#C8E6A0',
+        'on-lime': '#17212B',
+        'lime-soft': '#E9F7D6',
+        'on-lime-soft': '#203603',
+        'danger': '#BF0715',
+        'on-danger': '#FFFFFF',
+        'danger-soft': '#FFEDEA',
+        'on-danger-soft': '#690005',
+        'warning-soft': '#FFEDE3',
+        'on-warning-soft': '#4D2600',
+        'light-primary': '#315CFF',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#17212B',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F6F5F0',
+        'light-on-background': '#17212B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#17212B',
+        'light-surface-container': '#ECEAE2',
+        'light-on-surface-variant': '#555F6B',
+        'light-border': '#DFDDD4',
+        'dark-primary': '#94A6FF',
+        'dark-on-primary': '#001356',
+        'dark-secondary': '#C8E6A0',
+        'dark-on-secondary': '#102000',
+        'dark-background': '#121C26',
+        'dark-on-background': '#F6F5F0',
+        'dark-surface': '#17212B',
+        'dark-on-surface': '#F6F5F0',
+        'dark-surface-container': '#222E3B',
+        'dark-on-surface-variant': '#BDC7D5',
+        'dark-border': '#2E3C4B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-headline {
+      font-family: 'Space Grotesk', sans-serif !important;
+    }
+    .font-body,
+    .font-label,
+    body {
+      font-family: 'Instrument Sans', sans-serif !important;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Unified 60/40 Split-Screen Horizontal Exchange Animation */
+    .split-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-form,
+    .panel-switch {
+      position: relative;
+      transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-radius 620ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .content-transition {
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .content-transition.is-swapping {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    @media (min-width: 1024px) {
+      .split-stage {
+        display: block;
+        min-height: 680px;
+      }
+
+      .panel-form {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 60%;
+        transform: translateX(0%);
+        z-index: 2;
+      }
+
+      .panel-switch {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 60%;
+        width: 40%;
+        transform: translateX(0%);
+        border-radius: 36px 0 0 36px;
+        z-index: 3;
+      }
+
+      /* Switched State (ADVOCATE): Form slides to Right 60%, Switch Panel slides to Left 40% */
+      .split-stage[data-role="advocate"] .panel-form {
+        transform: translateX(66.6667%);
+      }
+
+      .split-stage[data-role="advocate"] .panel-switch {
+        transform: translateX(-150%);
+        border-radius: 0 36px 36px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .panel-form,
+      .panel-switch,
+      .content-transition {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Light White Navbar (Matching Reference) -->
+    <header class="bg-light-surface text-ink border-b border-light-border">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../home-landing/NyayaSaarathiHome.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-none shrink-0">
+          <span class="w-10 h-10 rounded-none bg-ink flex items-center justify-center text-light-surface shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">balance</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-title-lg text-ink leading-none whitespace-nowrap" data-design-text-token="title-lg">Nyaya Saarathi</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant mt-1 hidden sm:block" data-design-text-token="label-sm">Legal Assistance Platform</span>
+          </span>
+        </a>
+
+        <a href="../home-landing/NyayaSaarathiHome.html" class="inline-flex items-center gap-gutter-xs py-2 px-1 font-label text-label-lg text-ink hover:text-cobalt transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="whitespace-nowrap">Back to Home</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Unified Animated Login Container -->
+    <main class="relative flex-1 flex items-center py-gutter-xl lg:py-section-sm overflow-hidden">
+      <div class="relative w-full max-w-6xl mx-auto px-gutter-md sm:px-page-margin lg:px-gutter-xl">
+        <div id="login-stage" data-role="individual" class="split-stage bg-light-surface border border-ink/5 rounded-3xl shadow-[0_24px_60px_-15px_rgba(23,33,43,0.10)] overflow-hidden">
+          <!-- Login Form Section (60% Desktop Width — Default: Left) -->
+          <section id="form-panel" aria-label="Sign In Form" class="panel-form bg-light-surface px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-12 flex flex-col justify-center">
+            <div class="w-[94%] sm:w-[90%] lg:w-[92%] mx-auto flex flex-col gap-7">
+              <!-- Mobile Role Switcher (Visible on < lg viewports) -->
+              <div class="lg:hidden grid grid-cols-2 p-1 rounded-full bg-light-background border border-ink/10 gap-1" role="tablist" aria-label="Account Role">
+                <button id="mobile-tab-individual" type="button" role="tab" aria-selected="true" class="py-2.5 px-4 rounded-full font-label text-label-lg bg-cobalt text-on-cobalt shadow-sm transition-all duration-state-change">
+                  <span data-design-text-token="label-lg">Individual</span>
+                </button>
+                <button id="mobile-tab-advocate" type="button" role="tab" aria-selected="false" class="py-2.5 px-4 rounded-full font-label text-label-lg text-ink hover:bg-light-surface/70 transition-all duration-state-change">
+                  <span data-design-text-token="label-lg">Advocate</span>
+                </button>
+              </div>
+
+              <!-- Animated Form Header (Editorial Scale, No Rigid Divider) -->
+              <div id="form-header-content" class="content-transition flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-gutter-sm mb-1">
+                  <span id="active-role-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cobalt-soft text-cobalt font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="w-2 h-2 rounded-full bg-cobalt" aria-hidden="true"></span>
+                    <span id="active-role-pill-text">Individual Portal</span>
+                  </span>
+                </div>
+                <h1 id="form-heading" class="font-headline text-3xl sm:text-4xl lg:text-[40px] font-bold text-ink tracking-tight leading-tight">
+                  Welcome Back
+                </h1>
+                <p id="form-subtitle" class="font-body text-base sm:text-[17px] text-light-on-surface-variant leading-relaxed">
+                  Sign in to continue to your personal legal assistance portal.
+                </p>
+              </div>
+
+              <!-- Inline Validation / Status Banner -->
+              <div id="form-status-banner" hidden role="alert" class="p-4 rounded-2xl bg-cobalt-soft/80 flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-cobalt shrink-0" aria-hidden="true">info</span>
+                <p id="form-status-text" class="font-body text-body-sm text-ink" data-design-text-token="body-sm"></p>
+              </div>
+
+              <!-- Animated Form Fields -->
+              <form id="unified-login-form" class="content-transition flex flex-col gap-5" novalidate>
+                <!-- Role-Specific Identifier -->
+                <div class="flex flex-col gap-2">
+                  <label id="identifier-label" for="login-identifier" class="font-label text-[15px] font-semibold text-ink">
+                    Email
+                  </label>
+                  <div class="relative">
+                    <span id="identifier-icon" class="material-symbols-outlined text-[22px] text-light-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+                    <input id="login-identifier" name="identifier" type="text" required autocomplete="username" placeholder="Enter your email" class="w-full h-14 pl-12 pr-4 rounded-2xl bg-light-background/90 hover:bg-light-background focus:bg-light-surface border border-ink/12 font-body text-base text-ink placeholder:text-light-on-surface-variant/75 focus:border-cobalt focus:ring-4 focus:ring-cobalt/12 transition-all duration-state-change">
+                  </div>
+                  <p id="identifier-error" hidden class="font-label text-label-sm text-cobalt" data-design-text-token="label-sm">
+                    Please enter a valid email address.
+                  </p>
+                </div>
+
+                <!-- Password -->
+                <div class="flex flex-col gap-2">
+                  <label for="login-password" class="font-label text-[15px] font-semibold text-ink">
+                    Password
+                  </label>
+                  <div class="relative">
+                    <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                    <input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full h-14 pl-12 pr-14 rounded-2xl bg-light-background/90 hover:bg-light-background focus:bg-light-surface border border-ink/12 font-body text-base text-ink placeholder:text-light-on-surface-variant/75 focus:border-cobalt focus:ring-4 focus:ring-cobalt/12 transition-all duration-state-change">
+                    <button id="toggle-password" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-xl text-light-on-surface-variant hover:text-ink hover:bg-ink/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt transition-colors duration-state-change">
+                      <span id="toggle-password-icon" class="material-symbols-outlined text-[22px]" aria-hidden="true">visibility</span>
+                    </button>
+                  </div>
+                  <p id="password-error" hidden class="font-label text-label-sm text-cobalt" data-design-text-token="label-sm">
+                    Please enter your password.
+                  </p>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between gap-gutter-sm pt-1">
+                  <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                    <input id="remember-me" type="checkbox" class="w-5 h-5 rounded-md border-ink/25 text-cobalt focus:ring-cobalt/30">
+                    <span class="font-body text-[15px] text-ink">Remember Me</span>
+                  </label>
+
+                  <a id="forgot-password-link" href="../forgot-password/ForgotPassword.html" class="font-label text-[15px] font-semibold text-cobalt hover:underline underline-offset-4">
+                    Forgot Password?
+                  </a>
+                </div>
+
+                <!-- Distinctive Pill Primary Submit -->
+                <div class="pt-2">
+                  <button type="submit" class="w-full h-14 px-gutter-lg rounded-full bg-cobalt text-on-cobalt font-label text-base font-semibold inline-flex items-center justify-center gap-2 hover:-translate-y-0.5 active:translate-y-0 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 transition-all duration-state-change">
+                    <span>Sign In</span>
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Role-Specific Registration Link -->
+              <div class="pt-1 flex items-center justify-center sm:justify-start gap-gutter-sm">
+                <p class="font-body text-[15px] text-light-on-surface-variant">
+                  New to Nyaya Saarathi?
+                  <a id="register-link" href="../register-individual/register-individual.html" class="font-label text-[15px] font-semibold text-cobalt hover:underline underline-offset-4 ml-1">
+                    Create Individual Account
+                  </a>
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Role Switching / Introduction Panel (40% Desktop Width — Default: Right) -->
+          <section id="switch-panel" aria-label="Role Switch Panel" class="panel-switch bg-ink text-light-surface p-gutter-lg sm:p-gutter-xl lg:p-gutter-xl flex flex-col justify-between gap-gutter-xl overflow-hidden">
+            <!-- Crisp Geometric Line Accents (No Glow) -->
+            <svg class="pointer-events-none absolute top-0 right-0 w-56 h-56 opacity-25" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+              <circle cx="170" cy="30" r="90" stroke="#315CFF" stroke-width="1.25"></circle>
+              <circle cx="170" cy="30" r="56" stroke="#C8E6A0" stroke-width="1" stroke-dasharray="4 6"></circle>
+            </svg>
+
+            <div id="switch-content" class="content-transition relative flex flex-col justify-between gap-gutter-xl h-full">
+              <!-- Top Floating Icon & Memorable Heading -->
+              <div class="flex flex-col items-start gap-gutter-lg">
+                <div class="relative">
+                  <div class="w-12 h-12 rounded-2xl bg-cobalt/20 border border-cobalt/35 flex items-center justify-center text-light-surface">
+                    <span id="switch-hero-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">gavel</span>
+                  </div>
+                  <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-lime ring-4 ring-ink" aria-hidden="true"></span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <span id="switch-eyebrow" class="font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">
+                    For Legal Professionals
+                  </span>
+                  <h2 id="switch-heading" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-surface text-balance leading-tight" data-design-text-token="headline-lg">
+                    Are you an Advocate?
+                  </h2>
+                  <p id="switch-description" class="font-body text-body-md text-light-surface/80 text-pretty" data-design-text-token="body-md">
+                    Access your digital chambers to review client-approved case briefs, inspect evidence bundles, and manage active matters.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Icon-Led Borderless Feature Rows (No Stacked Rectangular Cards) -->
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-9 h-9 rounded-full bg-cobalt/20 text-light-surface flex items-center justify-center shrink-0">
+                    <span id="switch-feat1-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
+                  </span>
+                  <span id="switch-feat1-text" class="font-body text-body-sm text-light-surface/90" data-design-text-token="body-sm">
+                    Evaluate incoming client requests &amp; briefs
+                  </span>
+                </div>
+
+                <div class="pt-gutter-md border-t border-light-surface/10 flex items-center gap-gutter-md">
+                  <span class="w-9 h-9 rounded-full bg-cobalt/20 text-light-surface flex items-center justify-center shrink-0">
+                    <span id="switch-feat2-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+                  </span>
+                  <span id="switch-feat2-text" class="font-body text-body-sm text-light-surface/90" data-design-text-token="body-sm">
+                    AI legal research, evidence review &amp; drafting
+                  </span>
+                </div>
+              </div>
+
+              <!-- Prominent Pill Role Switch CTA Button -->
+              <div class="pt-gutter-xs">
+                <button id="role-switch-btn" type="button" class="w-full py-3.5 px-gutter-lg rounded-full bg-cobalt text-on-cobalt font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:-translate-y-0.5 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-ink transition-all duration-state-change">
+                  <span id="role-switch-btn-label" data-design-text-token="label-lg">Switch to Advocate</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Minimal Consistent Footer -->
+    <footer class="border-t border-ink/5 bg-transparent">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin lg:px-gutter-xl py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          © 2026 Nyaya Saarathi. All rights reserved.
+        </p>
+        <nav aria-label="Legal and support links" class="flex flex-wrap items-center gap-gutter-md">
+          <a href="../privacy/privacy-policy.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-ink transition-colors duration-state-change" data-design-text-token="label-sm">Privacy Policy</a>
+          <a href="../terms/terms-of-service.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-ink transition-colors duration-state-change" data-design-text-token="label-sm">Terms of Service</a>
+          <a href="../contact/contact.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-ink transition-colors duration-state-change" data-design-text-token="label-sm">Contact Us</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <a id="dashboard-redirect-link" href="../individual-portal/01-dashboard.html" hidden tabindex="-1" aria-hidden="true">Continue to Dashboard</a>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('login-stage');
+      const formHeader = document.getElementById('form-header-content');
+      const loginForm = document.getElementById('unified-login-form');
+      const switchContent = document.getElementById('switch-content');
+
+      const activeRolePill = document.getElementById('active-role-pill-text');
+      const formHeading = document.getElementById('form-heading');
+      const formSubtitle = document.getElementById('form-subtitle');
+      const identifierLabel = document.getElementById('identifier-label');
+      const identifierIcon = document.getElementById('identifier-icon');
+      const identifierInput = document.getElementById('login-identifier');
+      const identifierError = document.getElementById('identifier-error');
+      const passwordInput = document.getElementById('login-password');
+      const passwordError = document.getElementById('password-error');
+      const statusBanner = document.getElementById('form-status-banner');
+      const statusText = document.getElementById('form-status-text');
+      const forgotLink = document.getElementById('forgot-password-link');
+      const registerLink = document.getElementById('register-link');
+      const redirectLink = document.getElementById('dashboard-redirect-link');
+
+      const switchHeroIcon = document.getElementById('switch-hero-icon');
+      const switchEyebrow = document.getElementById('switch-eyebrow');
+      const switchHeading = document.getElementById('switch-heading');
+      const switchDescription = document.getElementById('switch-description');
+      const switchFeat1Icon = document.getElementById('switch-feat1-icon');
+      const switchFeat1Text = document.getElementById('switch-feat1-text');
+      const switchFeat2Icon = document.getElementById('switch-feat2-icon');
+      const switchFeat2Text = document.getElementById('switch-feat2-text');
+      const roleSwitchBtn = document.getElementById('role-switch-btn');
+      const roleSwitchBtnLabel = document.getElementById('role-switch-btn-label');
+
+      const mobileTabIndividual = document.getElementById('mobile-tab-individual');
+      const mobileTabAdvocate = document.getElementById('mobile-tab-advocate');
+
+      const toggleBtn = document.getElementById('toggle-password');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+
+      let currentRole = 'individual';
+      let isAnimating = false;
+
+      const ROLE_CONFIG = {
+        individual: {
+          pill: 'Individual Portal',
+          heading: 'Welcome Back',
+          subtitle: 'Sign in to continue to your personal legal assistance portal.',
+          identifierLabel: 'Email',
+          identifierIcon: 'mail',
+          identifierPlaceholder: 'Enter your email',
+          identifierError: 'Please enter a valid email address.',
+          forgotHref: '../forgot-password/ForgotPassword.html?role=individual',
+          registerText: 'Create Individual Account',
+          registerHref: '../register-individual/register-individual.html',
+          redirectHref: '../individual-portal/01-dashboard.html',
+          switchHeroIcon: 'gavel',
+          switchEyebrow: 'For Legal Professionals',
+          switchHeading: 'Are you an Advocate?',
+          switchDescription: 'Access your digital chambers to review client-approved case briefs, inspect evidence bundles, and manage active matters.',
+          switchFeat1Icon: 'inbox',
+          switchFeat1Text: 'Evaluate incoming client requests & briefs',
+          switchFeat2Icon: 'account_balance',
+          switchFeat2Text: 'AI legal research, evidence review & drafting',
+          switchBtnLabel: 'Switch to Advocate'
+        },
+        advocate: {
+          pill: 'Advocate Portal',
+          heading: 'Advocate Sign In',
+          subtitle: 'Access your professional legal workspace.',
+          identifierLabel: 'Registered Email or Enrolment ID',
+          identifierIcon: 'badge',
+          identifierPlaceholder: 'advocate@chambers.in or D/1234/2018',
+          identifierError: 'Please enter a valid email address or Bar Council enrolment ID.',
+          forgotHref: '../forgot-password/ForgotPassword.html?role=advocate',
+          registerText: 'Register as an Advocate',
+          registerHref: '../register-professional/register-professional.html',
+          redirectHref: '../advocate-portal/01-advocate-dashboard.html',
+          switchHeroIcon: 'person',
+          switchEyebrow: 'For Citizens & Clients',
+          switchHeading: 'Looking for Individual Login?',
+          switchDescription: 'Return to your personal legal assistance portal to manage case documents, track requests, and message verified advocates.',
+          switchFeat1Icon: 'description',
+          switchFeat1Text: 'Review AI-structured case drafts & proofs',
+          switchFeat2Icon: 'verified_user',
+          switchFeat2Text: 'Connect with Bar Council verified advocates',
+          switchBtnLabel: 'Switch to Individual'
+        }
+      };
+
+      function applyRoleContent(role) {
+        const cfg = ROLE_CONFIG[role];
+        activeRolePill.textContent = cfg.pill;
+        formHeading.textContent = cfg.heading;
+        formSubtitle.textContent = cfg.subtitle;
+        identifierLabel.textContent = cfg.identifierLabel;
+        identifierIcon.textContent = cfg.identifierIcon;
+        identifierInput.placeholder = cfg.identifierPlaceholder;
+        identifierError.textContent = cfg.identifierError;
+        forgotLink.href = cfg.forgotHref;
+        registerLink.textContent = cfg.registerText;
+        registerLink.href = cfg.registerHref;
+        redirectLink.href = cfg.redirectHref;
+
+        switchHeroIcon.textContent = cfg.switchHeroIcon;
+        switchEyebrow.textContent = cfg.switchEyebrow;
+        switchHeading.textContent = cfg.switchHeading;
+        switchDescription.textContent = cfg.switchDescription;
+        switchFeat1Icon.textContent = cfg.switchFeat1Icon;
+        switchFeat1Text.textContent = cfg.switchFeat1Text;
+        switchFeat2Icon.textContent = cfg.switchFeat2Icon;
+        switchFeat2Text.textContent = cfg.switchFeat2Text;
+        roleSwitchBtnLabel.textContent = cfg.switchBtnLabel;
+
+        // Clear validation errors when switching roles
+        identifierError.hidden = true;
+        passwordError.hidden = true;
+        statusBanner.hidden = true;
+        identifierInput.removeAttribute('aria-invalid');
+        passwordInput.removeAttribute('aria-invalid');
+
+        // Sync mobile tabs
+        const isIndividual = role === 'individual';
+        mobileTabIndividual.setAttribute('aria-selected', String(isIndividual));
+        mobileTabAdvocate.setAttribute('aria-selected', String(!isIndividual));
+        mobileTabIndividual.className = isIndividual
+          ? 'py-2 px-4 rounded-full font-label text-label-lg bg-cobalt text-on-cobalt shadow-sm transition-all duration-state-change'
+          : 'py-2 px-4 rounded-full font-label text-label-lg text-ink hover:bg-light-surface/70 transition-all duration-state-change';
+        mobileTabAdvocate.className = !isIndividual
+          ? 'py-2 px-4 rounded-full font-label text-label-lg bg-cobalt text-on-cobalt shadow-sm transition-all duration-state-change'
+          : 'py-2 px-4 rounded-full font-label text-label-lg text-ink hover:bg-light-surface/70 transition-all duration-state-change';
+      }
+
+      function switchRole(targetRole) {
+        if (targetRole === currentRole || isAnimating) return;
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        currentRole = targetRole;
+
+        if (prefersReducedMotion) {
+          stage.setAttribute('data-role', targetRole);
+          applyRoleContent(targetRole);
+          return;
+        }
+
+        isAnimating = true;
+        stage.setAttribute('data-role', targetRole);
+        formHeader.classList.add('is-swapping');
+        loginForm.classList.add('is-swapping');
+        switchContent.classList.add('is-swapping');
+
+        window.setTimeout(function () {
+          applyRoleContent(targetRole);
+          formHeader.classList.remove('is-swapping');
+          loginForm.classList.remove('is-swapping');
+          switchContent.classList.remove('is-swapping');
+        }, 260);
+
+        window.setTimeout(function () {
+          isAnimating = false;
+        }, 620);
+      }
+
+      roleSwitchBtn.addEventListener('click', function () {
+        switchRole(currentRole === 'individual' ? 'advocate' : 'individual');
+      });
+
+      mobileTabIndividual.addEventListener('click', function () {
+        switchRole('individual');
+      });
+
+      mobileTabAdvocate.addEventListener('click', function () {
+        switchRole('advocate');
+      });
+
+      toggleBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        toggleBtn.setAttribute('aria-pressed', String(isPassword));
+        toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+
+      function isValidIdentifier(value) {
+        const trimmed = value.trim();
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+        if (currentRole === 'individual') {
+          return emailOk;
+        }
+        const enrolmentOk = /^[A-Za-z]{1,4}\/\d{2,6}\/\d{2,4}$/.test(trimmed) || trimmed.length >= 6;
+        return emailOk || enrolmentOk;
+      }
+
+      loginForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        let valid = true;
+
+        if (!isValidIdentifier(identifierInput.value)) {
+          identifierError.hidden = false;
+          identifierInput.setAttribute('aria-invalid', 'true');
+          valid = false;
+        } else {
+          identifierError.hidden = true;
+          identifierInput.removeAttribute('aria-invalid');
+        }
+
+        if (!passwordInput.value.trim()) {
+          passwordError.hidden = false;
+          passwordInput.setAttribute('aria-invalid', 'true');
+          valid = false;
+        } else {
+          passwordError.hidden = true;
+          passwordInput.removeAttribute('aria-invalid');
+        }
+
+        if (!valid) {
+          statusText.textContent = currentRole === 'individual'
+            ? 'Please check your email and password to continue.'
+            : 'Please check your registered email or enrolment ID and password.';
+          statusBanner.hidden = false;
+          return;
+        }
+
+        statusText.textContent = 'Sign-in validation passed. Backend authentication is not connected in this preview.';
+        statusBanner.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

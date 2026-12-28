@@ -129,17 +129,13 @@ The platform should provide the following public pages:
 
 ### 7.2 Authentication and Registration
 
-The platform should support separate registration experiences for individuals and advocates.
+The public landing navbar uses a single **Get Started** CTA (`/get-started`) instead of a separate navbar Sign In link. From `/get-started`, users choose between **Log In** (`/get-started/login`, unified animated Individual/Advocate login) or **New User** (`/get-started/register`, role selection leading to `/get-started/register/individual` or `/get-started/register/advocate`). All `(auth)` routes share the light Ivory auth navbar without a footer.
 
 **Features:**
-- User registration.
-- Advocate registration.
-- Login.
-- Logout.
-- Form validation.
-- Authentication state management.
-- Role-based access control.
-- Password recovery (Proposed).
+- Get Started entry selection (`/get-started`).
+- Unified animated Individual/Advocate login (`/get-started/login`).
+- Separate Individual (`/get-started/register/individual`) and Advocate (`/get-started/register/advocate`) registration via role selection (`/get-started/register`).
+- Logout, form validation, authentication state management, role-based access control, and password recovery (`/forgot-password`, `/reset-password`).
 
 ### 7.3 Individual Dashboard
 

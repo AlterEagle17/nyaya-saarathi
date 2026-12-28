@@ -94,7 +94,7 @@ export default function ForgotPasswordPage() {
           <p className="text-sm text-ink/70">
             Remember your password?{" "}
             <Link
-              href="/login"
+              href="/get-started/login"
               className="font-semibold text-cobalt hover:underline ml-1"
             >
               Back to Login
@@ -124,7 +124,7 @@ export default function ForgotPasswordPage() {
 
           <div className="w-full flex flex-col gap-2.5">
             <Link
-              href="/login"
+              href="/get-started/login"
               className="w-full h-11 inline-flex items-center justify-center rounded-sm bg-ink text-ivory text-sm font-semibold hover:bg-cobalt transition-colors"
             >
               Return to Login

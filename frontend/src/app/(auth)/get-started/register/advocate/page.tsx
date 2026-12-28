@@ -148,7 +148,7 @@ export default function AdvocateRegistrationPage() {
             </h1>
           </div>
           <Link
-            href="/register"
+            href="/get-started/register"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-cobalt hover:underline self-start sm:self-auto"
           >
             <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -350,7 +350,7 @@ export default function AdvocateRegistrationPage() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <Link
-                  href="/register"
+                  href="/get-started/register"
                   className="sm:w-28 h-11 inline-flex items-center justify-center gap-1.5 rounded-sm border border-ink/25 bg-ivory text-ink text-sm font-semibold hover:border-ink transition-colors"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />

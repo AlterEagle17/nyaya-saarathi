@@ -336,7 +336,7 @@ export function PortalSidebarContent({
       <div className="p-gutter-md border-t border-light-border dark:border-dark-border space-y-1">
         {secondaryItems.map(renderItem)}
         <Link
-          href="/login"
+          href="/get-started/login"
           onClick={onNavigate}
           className="flex items-center gap-2.5 px-3 py-2.5 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-primary transition-colors duration-state-change"
         >

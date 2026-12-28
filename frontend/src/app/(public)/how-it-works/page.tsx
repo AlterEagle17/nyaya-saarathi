@@ -106,7 +106,7 @@ export default function HowItWorksPage() {
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <Link
-                  href="/register"
+                  href="/get-started"
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
                 >
                   <span>Get Started</span>
@@ -252,7 +252,7 @@ export default function HowItWorksPage() {
               </div>
               <div>
                 <Link
-                  href="/register/individual"
+                  href="/get-started/register/individual"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm bg-lime text-ink text-sm font-semibold hover:bg-ivory transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
                 >
                   <span>Get Legal Assistance</span>
@@ -279,7 +279,7 @@ export default function HowItWorksPage() {
               </div>
               <div>
                 <Link
-                  href="/register/advocate"
+                  href="/get-started/register/advocate"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
                 >
                   <span>Join as an Advocate</span>

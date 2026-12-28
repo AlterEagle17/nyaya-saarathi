@@ -86,7 +86,7 @@ export function PublicFooter() {
               </li>
               <li>
                 <Link
-                  href="/register"
+                  href="/get-started/register"
                   className="hover:text-cobalt transition-colors"
                 >
                   Get Started (Individual / Advocate)

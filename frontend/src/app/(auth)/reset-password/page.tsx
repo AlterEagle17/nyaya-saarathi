@@ -247,7 +247,7 @@ export default function ResetPasswordPage() {
 
             <div className="pt-3 border-t border-ink/15 text-center">
               <Link
-                href="/login"
+                href="/get-started/login"
                 className="text-xs sm:text-sm font-semibold text-cobalt hover:underline"
               >
                 Return to Login
@@ -276,7 +276,7 @@ export default function ResetPasswordPage() {
           </div>
 
           <Link
-            href="/login"
+            href="/get-started/login"
             className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors"
           >
             <span>Continue to Login</span>

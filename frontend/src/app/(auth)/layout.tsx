@@ -7,8 +7,8 @@ export default function AuthRouteLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen flex flex-col bg-ivory text-ink antialiased selection:bg-lime selection:text-ink pt-16">
-      {/* Fixed Editorial Auth Header */}
+    <div className="min-h-screen lg:h-dvh lg:overflow-hidden flex flex-col bg-ivory text-ink antialiased selection:bg-lime selection:text-ink pt-16">
+      {/* Light Ivory Editorial Auth Navbar */}
       <header className="fixed top-0 inset-x-0 w-full z-40 bg-ivory border-b border-ink/15">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-6">
           <Link
@@ -38,7 +38,7 @@ export default function AuthRouteLayout({
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col items-center justify-center px-5 sm:px-8 lg:px-10 py-4 lg:py-6">
+      <main className="flex-1 min-h-0 flex flex-col items-center justify-center px-5 sm:px-8 lg:px-10 py-4 lg:py-5 overflow-y-auto lg:overflow-hidden">
         {children}
       </main>
     </div>

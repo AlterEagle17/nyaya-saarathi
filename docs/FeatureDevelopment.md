@@ -629,6 +629,16 @@ The Admin Portal uses `src/app/admin/layout.tsx` (`AdminLayout` + `AdminSidebar`
 
 ---
 
+## 14C. Authentication Entry Flow (`(auth)/get-started/`)
+
+The public landing navbar links to a single **Get Started** entry point (`/get-started`). All `(auth)` routes use `src/app/(auth)/layout.tsx` (light Ivory navbar, no footer) and pair `page.tsx` + `page.md`:
+
+- `/get-started` — Stacked **Log In** vs. **New User** selection page.
+- `/get-started/login` — Unified Animated Login (Individual & Advocate 60/40 split).
+- `/get-started/register` — Registration Role Selection leading to `/get-started/register/individual` and `/get-started/register/advocate`.
+
+---
+
 ## 15. Conclusion
 
 Nyaya Saarathi follows a documentation-first and modular development workflow.

@@ -16,14 +16,14 @@ export function AdvocateLayout({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (isAdvocateDemoLoggedOut()) {
       setLoggedOut(true);
-      router.replace("/login");
+      router.replace("/get-started/login");
     }
   }, [router]);
 
   const handleLogout = React.useCallback(() => {
     clearAdvocateDemoSession();
     setLoggedOut(true);
-    router.replace("/login");
+    router.replace("/get-started/login");
   }, [router]);
 
   if (loggedOut) {

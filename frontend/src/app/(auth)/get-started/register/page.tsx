@@ -99,7 +99,7 @@ export default function SelectAccountTypePage() {
           </div>
 
           <Link
-            href="/register/individual"
+            href="/get-started/register/individual"
             onClick={() => handleSelect("individual")}
             className="w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors"
           >
@@ -164,7 +164,7 @@ export default function SelectAccountTypePage() {
           </div>
 
           <Link
-            href="/register/advocate"
+            href="/get-started/register/advocate"
             onClick={() => handleSelect("professional")}
             className={cn(
               "w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-sm border text-sm font-semibold transition-colors",
@@ -184,7 +184,7 @@ export default function SelectAccountTypePage() {
         <p className="text-sm text-ink/70">
           Already have an account?{" "}
           <Link
-            href="/login"
+            href="/get-started/login"
             className="font-semibold text-cobalt hover:underline ml-1"
           >
             Sign in

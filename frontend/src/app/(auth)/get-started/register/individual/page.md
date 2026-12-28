@@ -2,14 +2,14 @@
 
 - **Purpose:** Collect personal, contact, and security details for Individual account registration via a structured 3-step wizard.
 - **Google Stitch Design Reference:** `screens/register-individual-redesign/IndividualRegistrationRedesign.html` (`node_1188313372066004679`).
-- **Route:** `/register/individual` (`src/app/(auth)/register/individual/page.tsx`).
+- **Route:** `/get-started/register/individual` (`src/app/(auth)/get-started/register/individual/page.tsx`).
 - **Viewport & No-Page-Scroll Requirement:**
   - Fits cleanly within desktop (`1440×900`) and laptop (`1024×768`) viewports without vertical or horizontal page scrolling (`scrollHeight <= innerHeight`), because each step renders only its focused subset of fields.
   - Stacks cleanly on tablet (`768px`) and mobile (`375px`).
 - **3-Step Wizard Field Allocation:**
   1. **`1 / 3 — Basic Information`:**
      - Fields: `Full Name` (required), `Email Address` (required, valid email format).
-     - Actions: `Next` (validates Step 1 fields before advancing to Step 2) and `Change Role` link (`/register`).
+     - Actions: `Next` (validates Step 1 fields before advancing to Step 2) and `Change Role` link (`/get-started/register`).
   2. **`2 / 3 — Additional Details`:**
      - Fields: `Mobile Number` (required, at least 10 digits).
      - Actions: `Back` (returns to Step 1, preserving values) and `Next` (validates Step 2 before advancing to Step 3).

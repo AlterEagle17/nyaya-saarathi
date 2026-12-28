@@ -9,6 +9,29 @@ Nyaya Saarathi is an Indian legal assistance platform connecting individuals wit
 
 ## Main Planned Features
 
+### Authentication Entry Flow
+
+```text
+Landing Page
+    |
+    v
+Get Started (/get-started)
+    |
+    +---- Log In
+    |       |
+    |       v
+    |   Unified Login (/get-started/login)
+    |
+    +---- New User
+            |
+            v
+       Registration Role Selection (/get-started/register)
+            |
+            +---- Individual Registration (/get-started/register/individual)
+            |
+            +---- Advocate Registration (/get-started/register/advocate)
+```
+
 1. Public Website (overview, services, how it works, contact, legal resources)
 2. Individual Portal (legal requests, advocate discovery, documents, messages, notifications, AI tools)
 3. Advocate Portal (incoming requests, cases, documents, messages, professional verification, availability, AI workspace)
@@ -295,16 +318,25 @@ nyaya-saarathi/
 │   │   ├── app/
 │   │   │   ├── (auth)/
 │   │   │   │   ├── forgot-password/
+│   │   │   │   │   ├── page.md
 │   │   │   │   │   └── page.tsx
-│   │   │   │   ├── login/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── register/
-│   │   │   │   │   ├── advocate/
+│   │   │   │   ├── get-started/
+│   │   │   │   │   ├── login/
+│   │   │   │   │   │   ├── page.md
 │   │   │   │   │   │   └── page.tsx
-│   │   │   │   │   ├── individual/
+│   │   │   │   │   ├── register/
+│   │   │   │   │   │   ├── advocate/
+│   │   │   │   │   │   │   ├── page.md
+│   │   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   │   ├── individual/
+│   │   │   │   │   │   │   ├── page.md
+│   │   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   │   ├── page.md
 │   │   │   │   │   │   └── page.tsx
+│   │   │   │   │   ├── page.md
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── reset-password/
+│   │   │   │   │   ├── page.md
 │   │   │   │   │   └── page.tsx
 │   │   │   │   └── layout.tsx
 │   │   │   │

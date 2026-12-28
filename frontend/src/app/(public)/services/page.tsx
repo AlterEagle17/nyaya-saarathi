@@ -58,7 +58,7 @@ export default function ServicesPage() {
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <Link
-                  href="/register"
+                  href="/get-started"
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
                 >
                   <span>Get Started</span>
@@ -300,7 +300,7 @@ export default function ServicesPage() {
               </p>
               <div className="lg:col-span-2 lg:text-right">
                 <Link
-                  href="/login"
+                  href="/get-started/login"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt hover:underline"
                 >
                   <span>Learn More</span>
@@ -329,7 +329,7 @@ export default function ServicesPage() {
             </div>
             <div className="flex flex-wrap items-center gap-3.5 shrink-0">
               <Link
-                href="/register"
+                href="/get-started"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-lime hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
               >
                 <span>Get Started</span>

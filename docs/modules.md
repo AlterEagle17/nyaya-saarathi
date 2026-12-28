@@ -57,17 +57,17 @@ The project is organized into the following major modules:
 
 ## 4. Authentication and Registration Module
 
-**Purpose:** Manage user registration, login, logout, and authentication.
+**Purpose:** Manage the Get Started entry flow, user registration, unified login, logout, and authentication.
 
-### Features
-- Individual registration.
-- Advocate registration.
-- Login.
-- Logout.
-- Form validation.
-- Authentication session management.
-- Role-based access control.
-- Password recovery (Proposed).
+### Route Hierarchy (`src/app/(auth)/`)
+- `/get-started` — Selection page (Log In vs. New User)
+- `/get-started/login` — Unified Animated Login (Individual default & Advocate)
+- `/get-started/register` — Registration Role Selection
+- `/get-started/register/individual` — Individual Registration
+- `/get-started/register/advocate` — Advocate Registration
+- `/forgot-password`, `/reset-password` — Password recovery
+
+All `(auth)` routes share `src/app/(auth)/layout.tsx` (light Ivory navbar, no footer).
 
 ### Responsibilities
 - Validate registration information.

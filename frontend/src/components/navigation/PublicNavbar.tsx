@@ -71,15 +71,9 @@ export function PublicNavbar() {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center gap-5">
+          <div className="hidden lg:flex items-center">
             <Link
-              href="/login"
-              className="text-sm font-semibold text-ink hover:text-cobalt transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/register"
+              href="/get-started"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
             >
               <span>Get Started</span>
@@ -137,14 +131,7 @@ export function PublicNavbar() {
             })}
             <div className="pt-4 mt-2 border-t border-ink/15 flex flex-col gap-2.5">
               <Link
-                href="/login"
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center justify-center px-4 py-2.5 rounded-sm border border-ink/25 text-sm font-semibold text-ink hover:border-ink transition-colors"
-              >
-                Sign In
-              </Link>
-              <Link
-                href="/register"
+                href="/get-started"
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-cobalt text-ivory text-sm font-semibold hover:bg-ink transition-colors"
               >

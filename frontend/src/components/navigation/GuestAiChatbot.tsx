@@ -146,7 +146,7 @@ export function GuestAiChatbot() {
               Sign in to unlock document review and full legal assistance.
             </p>
             <Link
-              href="/login"
+              href="/get-started/login"
               className="px-3 py-1 rounded-sm bg-ink text-ivory text-[11px] font-semibold shrink-0 hover:bg-cobalt transition-colors"
             >
               Sign In

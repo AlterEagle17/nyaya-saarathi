@@ -206,18 +206,28 @@ frontend/
 │   │   │       └── page.md
 │   │   │
 │   │   ├── (auth)/
-│   │   │   ├── login/
+│   │   │   ├── layout.tsx
+│   │   │   ├── forgot-password/
 │   │   │   │   ├── page.tsx
 │   │   │   │   └── page.md
-│   │   │   └── register/
+│   │   │   ├── reset-password/
+│   │   │   │   ├── page.tsx
+│   │   │   │   └── page.md
+│   │   │   └── get-started/
 │   │   │       ├── page.tsx
 │   │   │       ├── page.md
-│   │   │       ├── individual/
+│   │   │       ├── login/
 │   │   │       │   ├── page.tsx
 │   │   │       │   └── page.md
-│   │   │       └── advocate/
+│   │   │       └── register/
 │   │   │           ├── page.tsx
-│   │   │           └── page.md
+│   │   │           ├── page.md
+│   │   │           ├── individual/
+│   │   │           │   ├── page.tsx
+│   │   │           │   └── page.md
+│   │   │           └── advocate/
+│   │   │               ├── page.tsx
+│   │   │               └── page.md
 │   │   │
 │   │   ├── individual/
 │   │   │   ├── ai/
