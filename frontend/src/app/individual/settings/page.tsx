@@ -64,16 +64,16 @@ export default function IndividualSettingsPage() {
               Managed through Supabase Auth (Demo Preview)
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex items-center gap-4">
             <Link
               href="/forgot-password"
-              className="px-3 py-1.5 rounded-sm border border-ink/15 text-xs font-medium text-ink hover:border-cobalt"
+              className="text-xs font-semibold text-cobalt hover:underline"
             >
-              Forgot Password
+              Forgot Password?
             </Link>
             <Link
               href="/reset-password"
-              className="px-3 py-1.5 rounded-sm bg-cobalt text-white text-xs font-semibold hover:bg-cobalt/90"
+              className="px-3.5 py-1.5 rounded-sm bg-cobalt text-white text-xs font-semibold hover:bg-ink transition-colors"
             >
               Change Password
             </Link>

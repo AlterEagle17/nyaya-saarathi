@@ -4,13 +4,24 @@ import * as React from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, Info } from "lucide-react";
-import { DEMO_ADVOCATES } from "@/features/individual/portal-store";
+import {
+  DEMO_ADVOCATES,
+  type PortalCaseFolder,
+  getApprovedCaseFolders,
+} from "@/features/individual/portal-store";
 
 export default function AdvocateProfilePage() {
   const params = useParams<{ advocateId: string }>();
   const advocateId = decodeURIComponent(
     params.advocateId ?? "vikramaditya-nair"
   );
+  const [approvedFolders, setApprovedFolders] = React.useState<
+    PortalCaseFolder[]
+  >([]);
+
+  React.useEffect(() => {
+    setApprovedFolders(getApprovedCaseFolders());
+  }, []);
 
   const adv = React.useMemo(
     () => DEMO_ADVOCATES.find((a) => a.id === advocateId),
@@ -87,13 +98,45 @@ export default function AdvocateProfilePage() {
             </div>
           </div>
 
-          <Link
-            href="/individual/find-advocate"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-cobalt text-white text-sm font-semibold hover:bg-cobalt/90 shrink-0"
-          >
-            <span>Select Advocate &amp; Share</span>
-          </Link>
+          {approvedFolders.length > 0 ? (
+            <Link
+              href={`/individual/find-advocate?advocate=${encodeURIComponent(adv.id)}`}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-cobalt text-white text-sm font-semibold hover:bg-cobalt/90 shrink-0"
+            >
+              <span>Select Advocate &amp; Share</span>
+            </Link>
+          ) : (
+            <Link
+              href="/individual/ai/assistant"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-sm border border-ink/15 bg-ivory text-ink text-xs font-semibold hover:border-cobalt shrink-0"
+            >
+              <span>Approve Case Document First</span>
+            </Link>
+          )}
         </div>
+
+        {approvedFolders.length === 0 ? (
+          <div className="p-4 rounded-sm bg-ivory/70 border border-ink/15 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <p className="text-ink/80">
+              You need to approve your Case Document before sending an advocate
+              request.
+            </p>
+            <div className="flex items-center gap-3">
+              <Link
+                href="/individual/ai/assistant"
+                className="font-semibold text-cobalt hover:underline"
+              >
+                AI Legal Assistant
+              </Link>
+              <Link
+                href="/individual/documents"
+                className="font-semibold text-cobalt hover:underline"
+              >
+                My Documents
+              </Link>
+            </div>
+          </div>
+        ) : null}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="md:col-span-2 space-y-4">

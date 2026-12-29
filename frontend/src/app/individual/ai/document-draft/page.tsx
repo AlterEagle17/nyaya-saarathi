@@ -54,11 +54,18 @@ function DocumentDraftContent() {
   if (!activeConv) return null;
 
   const userMsgs = activeConv.messages.filter((m) => m.role === "user");
+  const hasIntakeData =
+    userMsgs.length > 0 ||
+    Boolean(activeConv.customIntake?.description?.trim()) ||
+    Boolean(
+      activeConv.questionnaireAnswers &&
+        Object.keys(activeConv.questionnaireAnswers).length > 0
+    );
   const convQuery = `?conv=${encodeURIComponent(activeConv.id)}`;
   const consultationHref = `/individual/ai/consultation${convQuery}`;
   const approvalHref = `/individual/ai/final-approval${convQuery}`;
 
-  if (userMsgs.length === 0) {
+  if (!hasIntakeData) {
     return (
       <div className="max-w-3xl mx-auto space-y-6 text-ink">
         <AiWorkflowStepper currentStep={4} convId={activeConv.id} />

@@ -142,7 +142,7 @@ The public landing navbar uses a single **Get Started** CTA (`/get-started`) ins
 The individual dashboard should provide access to:
 
 - Dashboard overview.
-- Legal assistance requests.
+- Legal assistance requests (dual AI intake: **Custom Case** free-form or **Predefined Case** category-specific guided questionnaire → Supporting Proofs → AI Case Analysis & user-controlled Verify & Refine → Case Draft → Final Approval → Find an Advocate).
 - Advocate discovery.
 - Messages.
 - Documents.

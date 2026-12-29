@@ -26,6 +26,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   dashboard: "Dashboard",
   ai: "AI Legal Assistant",
   assistant: "AI Legal Assistant",
+  history: "Conversation History",
   consultation: "AI Legal Consultation",
   "proof-upload": "Supporting Proof Upload",
   "proof-analysis": "AI Proof Analysis",
@@ -66,6 +67,7 @@ interface PortalShellProps {
   logoutDescription?: string;
   sidebarWidth?: "default" | "wide";
   headerSurface?: "ivory" | "white";
+  showBreadcrumb?: boolean;
   children: React.ReactNode;
 }
 
@@ -84,6 +86,7 @@ export function PortalShell({
   logoutDescription,
   sidebarWidth = "default",
   headerSurface = "ivory",
+  showBreadcrumb = true,
   children,
 }: PortalShellProps) {
   const pathname = usePathname();
@@ -100,6 +103,7 @@ export function PortalShell({
   const isConsultationRoute = pathname.startsWith(
     "/individual/ai/consultation"
   );
+  const isAssistantRoute = pathname === "/individual/ai/assistant";
 
   React.useEffect(() => {
     setNotifications(loadPortalNotifications());
@@ -164,7 +168,13 @@ export function PortalShell({
       <div
         className={`flex-1 min-w-0 h-dvh overflow-x-hidden flex flex-col ${
           isWideSidebar ? "lg:pl-[280px]" : "lg:pl-64"
-        } ${isConsultationRoute ? "overflow-hidden" : "overflow-y-auto"}`}
+        } ${
+          isConsultationRoute
+            ? "overflow-hidden"
+            : isAssistantRoute
+            ? "overflow-y-auto lg:overflow-hidden"
+            : "overflow-y-auto"
+        }`}
       >
         <header
           className={`sticky top-0 z-30 shrink-0 px-gutter-md sm:px-gutter-lg flex items-center justify-between gap-gutter-sm ${
@@ -192,18 +202,20 @@ export function PortalShell({
               <span className="inline-flex items-center px-2.5 py-1 rounded-sm bg-white dark:bg-dark-surface-container border border-ink/15 dark:border-dark-border font-label text-label-sm text-ink dark:text-dark-on-surface shrink-0">
                 {portalLabel}
               </span>
-              <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-ink/60 dark:text-dark-on-surface-variant truncate">
-                <Link
-                  href={baseHref}
-                  className="hover:text-cobalt transition-colors shrink-0"
-                >
-                  {portalLabel}
-                </Link>
-                <span aria-hidden="true">/</span>
-                <span className="text-ink dark:text-dark-on-surface font-semibold truncate">
-                  {currentPageLabel}
-                </span>
-              </nav>
+              {showBreadcrumb ? (
+                <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-ink/60 dark:text-dark-on-surface-variant truncate">
+                  <Link
+                    href={baseHref}
+                    className="hover:text-cobalt transition-colors shrink-0"
+                  >
+                    {portalLabel}
+                  </Link>
+                  <span aria-hidden="true">/</span>
+                  <span className="text-ink dark:text-dark-on-surface font-semibold truncate">
+                    {currentPageLabel}
+                  </span>
+                </nav>
+              ) : null}
             </div>
           </div>
 
@@ -380,6 +392,8 @@ export function PortalShell({
           className={`flex-1 max-w-7xl w-full mx-auto ${
             isConsultationRoute
               ? "min-h-0 flex flex-col overflow-hidden p-gutter-md sm:p-gutter-lg"
+              : isAssistantRoute
+              ? "lg:min-h-0 lg:flex-1 lg:flex lg:flex-col lg:overflow-hidden p-gutter-md sm:p-gutter-lg"
               : "p-gutter-md sm:p-gutter-lg lg:p-gutter-xl"
           }`}
         >

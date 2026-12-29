@@ -2,8 +2,11 @@
 
 import {
   type AiConversation,
+  type AiDraft,
   buildDraftFromConversation,
+  formatCurrentTime,
   loadAiConversations,
+  saveAiConversations,
 } from "./ai-workflow-store";
 
 /* -------------------------------------------------------------------------- */
@@ -46,9 +49,12 @@ export interface PortalCaseFolder {
   title: string;
   category: string;
   lastUpdated: string;
+  conversationId?: string;
   documents: PortalCaseDocument[];
   proofs: PortalProofFile[];
 }
+
+export const CASE_FOLDERS_STORE_KEY = "ns_portal_case_folders_v1";
 
 export const DEFAULT_CASE_FOLDERS: PortalCaseFolder[] = [
   {
@@ -218,62 +224,228 @@ export const DEFAULT_CASE_FOLDERS: PortalCaseFolder[] = [
   },
 ];
 
-export function getMergedCaseFolders(): PortalCaseFolder[] {
-  const aiConvs: AiConversation[] = loadAiConversations();
-  const extraFolders: PortalCaseFolder[] = aiConvs
-    .filter((c) => c.approved && c.id !== "conv-3")
-    .map((c, idx) => {
-      const draft = buildDraftFromConversation(c);
-      const code = `AI-${c.id.toUpperCase()}`;
-      return {
-        id: c.id,
-        code,
+export function loadPersistedCaseFolders(): PortalCaseFolder[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(CASE_FOLDERS_STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as unknown;
+      if (Array.isArray(parsed)) {
+        return parsed as PortalCaseFolder[];
+      }
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return [];
+}
+
+export function savePersistedCaseFolders(folders: PortalCaseFolder[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(CASE_FOLDERS_STORE_KEY, JSON.stringify(folders));
+  } catch {
+    // Ignore storage quota errors in demo mode
+  }
+}
+
+function getNextCaseId(existingFolders: PortalCaseFolder[]): string {
+  const aiConvs = loadAiConversations();
+  let maxNum = 0;
+  const checkCode = (code?: string) => {
+    if (!code) return;
+    const match = /^CASE-(\d+)$/i.exec(code.trim());
+    if (match?.[1]) {
+      const num = Number.parseInt(match[1], 10);
+      if (Number.isFinite(num) && num > maxNum) maxNum = num;
+    }
+  };
+  for (const f of existingFolders) {
+    checkCode(f.code);
+    checkCode(f.id);
+  }
+  for (const c of aiConvs) {
+    checkCode(c.caseId);
+    checkCode(c.folderId);
+  }
+  return `CASE-${String(maxNum + 1).padStart(3, "0")}`;
+}
+
+function buildFolderFromConversation(
+  c: AiConversation,
+  caseId: string,
+  draftOverride?: AiDraft
+): PortalCaseFolder {
+  const draft = draftOverride ?? buildDraftFromConversation(c);
+  const nowLabel = c.timestamp || formatCurrentTime();
+  const displayTitle = draft.title.startsWith(caseId)
+    ? draft.title
+    : `${caseId} – ${draft.title}`;
+
+  return {
+    id: caseId,
+    code: caseId,
+    title: displayTitle,
+    category: draft.category,
+    lastUpdated: nowLabel,
+    conversationId: c.id,
+    documents: [
+      {
+        id: `doc-${caseId.toLowerCase()}`,
+        folderId: caseId,
+        fileName: `${caseId}_${draft.title
+          .replace(/[^a-zA-Z0-9]+/g, "_")
+          .slice(0, 32)}_Approved.pdf`,
         title: draft.title,
         category: draft.category,
-        lastUpdated: c.timestamp || "Today",
-        documents: [
-          {
-            id: `doc-${c.id}`,
-            folderId: c.id,
-            fileName: `${draft.title.replace(/[^a-zA-Z0-9]+/g, "_").slice(0, 36)}_Approved.pdf`,
-            title: draft.title,
-            category: draft.category,
-            version: `Version ${idx + 1}`,
-            status: "User-Approved (Demo)",
-            createdDate: c.timestamp || "Today",
-            updatedDate: c.timestamp || "Today",
-            preparedBy: "Aarav Sharma (Demo)",
-            parties: draft.parties,
-            facts: draft.facts,
-            chronology: draft.timeline.split("\n").filter(Boolean),
-            relief: draft.relief,
-            proofNames: c.files,
-          },
-        ],
-        proofs: c.files.map((fn, pIdx) => {
-          const upper = fn.toLowerCase();
-          const format: "JPG" | "PNG" | "PDF" = upper.endsWith(".png")
-            ? "PNG"
-            : upper.endsWith(".jpg") || upper.endsWith(".jpeg")
-            ? "JPG"
-            : "PDF";
-          return {
-            id: `proof-${c.id}-${pIdx}`,
-            folderId: c.id,
-            fileName: fn,
-            category: "Uploaded Proof",
-            format,
-            sizeLabel: "Demo File",
-            uploadedDate: c.timestamp || "Today",
-            status: "Demo Preview",
-            aiSummary:
-              "Illustrative summary: Attached during AI consultation and preserved unchanged.",
-          };
-        }),
+        version: "Version 1",
+        status: "User-Approved (Demo)",
+        createdDate: nowLabel,
+        updatedDate: nowLabel,
+        preparedBy: "Aarav Sharma (Demo)",
+        parties: draft.parties,
+        facts: draft.facts,
+        chronology: draft.timeline.split("\n").filter(Boolean),
+        relief: draft.relief,
+        proofNames: c.files,
+      },
+    ],
+    proofs: c.files.map((fn, pIdx) => {
+      const upper = fn.toLowerCase();
+      const format: "JPG" | "PNG" | "PDF" = upper.endsWith(".png")
+        ? "PNG"
+        : upper.endsWith(".jpg") || upper.endsWith(".jpeg")
+        ? "JPG"
+        : "PDF";
+      return {
+        id: `proof-${caseId.toLowerCase()}-${pIdx + 1}`,
+        folderId: caseId,
+        fileName: fn,
+        category: "Uploaded Proof",
+        format,
+        sizeLabel: "Demo File",
+        uploadedDate: nowLabel,
+        status: "Demo Preview",
+        aiSummary:
+          "Illustrative summary: Attached during AI consultation and preserved separately from the approved Case Document.",
       };
-    });
+    }),
+  };
+}
 
-  return [...extraFolders, ...DEFAULT_CASE_FOLDERS];
+export function approveCaseAndCreateFolder(
+  conversation: AiConversation,
+  draftOverride?: AiDraft
+): {
+  caseId: string;
+  folder: PortalCaseFolder;
+  updatedConversation: AiConversation;
+} {
+  const persisted = loadPersistedCaseFolders();
+  const existingByConv = persisted.find(
+    (f) =>
+      f.conversationId === conversation.id ||
+      (conversation.caseId && f.id === conversation.caseId)
+  );
+  const caseId =
+    existingByConv?.code ??
+    conversation.caseId ??
+    getNextCaseId([...persisted, ...DEFAULT_CASE_FOLDERS]);
+
+  const draft = draftOverride ?? buildDraftFromConversation(conversation);
+  const nowLabel = formatCurrentTime();
+  const updatedConversation: AiConversation = {
+    ...conversation,
+    title: draft.title || conversation.title,
+    draft,
+    approved: true,
+    stage: "Approved",
+    caseId,
+    folderId: caseId,
+    timestamp: nowLabel,
+  };
+
+  const folder = buildFolderFromConversation(updatedConversation, caseId, draft);
+  const nextPersisted = [
+    folder,
+    ...persisted.filter(
+      (f) => f.id !== caseId && f.conversationId !== conversation.id
+    ),
+  ];
+  savePersistedCaseFolders(nextPersisted);
+
+  const allConvs = loadAiConversations();
+  const nextConvs = allConvs.map((item) =>
+    item.id === conversation.id ? updatedConversation : item
+  );
+  saveAiConversations(nextConvs);
+
+  return { caseId, folder, updatedConversation };
+}
+
+export function getMergedCaseFolders(): PortalCaseFolder[] {
+  const persisted = loadPersistedCaseFolders();
+  const aiConvs: AiConversation[] = loadAiConversations();
+
+  const seenIds = new Set<string>();
+  const seenConvIds = new Set<string>();
+  const result: PortalCaseFolder[] = [];
+
+  for (const f of persisted) {
+    if (!seenIds.has(f.id)) {
+      seenIds.add(f.id);
+      if (f.conversationId) seenConvIds.add(f.conversationId);
+      result.push(f);
+    }
+  }
+
+  for (const c of aiConvs) {
+    if (!c.approved || c.id === "conv-3") continue;
+    if (seenConvIds.has(c.id)) continue;
+    if (c.caseId && seenIds.has(c.caseId)) continue;
+    const caseId = c.caseId ?? getNextCaseId([...result, ...DEFAULT_CASE_FOLDERS]);
+    const folder = buildFolderFromConversation(c, caseId);
+    seenIds.add(folder.id);
+    seenConvIds.add(c.id);
+    result.push(folder);
+  }
+
+  for (const f of DEFAULT_CASE_FOLDERS) {
+    if (!seenIds.has(f.id)) {
+      seenIds.add(f.id);
+      result.push(f);
+    }
+  }
+
+  return result;
+}
+
+export function getApprovedCaseFolders(): PortalCaseFolder[] {
+  return getMergedCaseFolders().filter((folder) =>
+    folder.documents.some(
+      (doc) =>
+        doc.status === "User-Approved" || doc.status === "User-Approved (Demo)"
+    )
+  );
+}
+
+export function linkRequestToConversation(
+  conversationId: string | undefined,
+  requestId: string
+): void {
+  if (!conversationId) return;
+  const allConvs = loadAiConversations();
+  const updated = allConvs.map((c) =>
+    c.id === conversationId
+      ? {
+          ...c,
+          requestId,
+          stage: "Advocate Requested",
+          timestamp: formatCurrentTime(),
+        }
+      : c
+  );
+  saveAiConversations(updated);
 }
 
 /* -------------------------------------------------------------------------- */

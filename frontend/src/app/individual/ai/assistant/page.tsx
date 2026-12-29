@@ -5,284 +5,249 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
-  CheckCircle2,
-  ClipboardCheck,
+  ChevronRight,
+  ClipboardList,
   FileEdit,
-  FileText,
-  HelpCircle,
   Info,
-  PlusCircle,
-  Scale,
-  Upload,
 } from "lucide-react";
 import {
   type AiConversation,
   createNewAiConversation,
+  getConversationResumeHref,
   loadAiConversations,
   saveAiConversations,
   setActiveConversationId,
 } from "@/features/individual/ai-workflow-store";
-
-const WORKFLOW_STEPS = [
-  {
-    step: "Step 1",
-    title: "Describe Your Issue",
-    desc: "Explain what happened in your own words without needing legal terminology.",
-    href: "/individual/ai/consultation",
-    icon: FileEdit,
-    badgeClass: "bg-cobalt/10 text-cobalt",
-  },
-  {
-    step: "Step 2",
-    title: "AI Follow-up Questions",
-    desc: "Answer targeted questions on dates, parties involved, and prior communication.",
-    href: "/individual/ai/consultation",
-    icon: HelpCircle,
-    badgeClass: "bg-cobalt/10 text-cobalt",
-  },
-  {
-    step: "Step 3",
-    title: "Supporting Proof Upload",
-    desc: "Attach invoices, contracts, job sheets, or screenshots for preliminary check.",
-    href: "/individual/ai/proof-upload",
-    icon: Upload,
-    badgeClass: "bg-cobalt/10 text-cobalt",
-  },
-  {
-    step: "Step 4",
-    title: "AI Proof Analysis",
-    desc: "Review preliminary readability and relevance findings for your uploaded proofs.",
-    href: "/individual/ai/proof-analysis",
-    icon: ClipboardCheck,
-    badgeClass: "bg-cobalt/10 text-cobalt",
-  },
-  {
-    step: "Step 5",
-    title: "Case Document Draft",
-    desc: "Inspect and edit the structured summary of facts, dates, and relief sought.",
-    href: "/individual/ai/document-draft",
-    icon: FileText,
-    badgeClass: "bg-cobalt/10 text-cobalt",
-  },
-  {
-    step: "Step 6",
-    title: "Final Approval",
-    desc: "Approve and save your Case Document to My Documents, then find an advocate.",
-    href: "/individual/ai/final-approval",
-    icon: CheckCircle2,
-    badgeClass: "bg-lime text-ink",
-  },
-];
+import { PREDEFINED_CATEGORIES } from "@/features/individual/predefined-questionnaires";
 
 export default function IndividualAiAssistantPage() {
   const router = useRouter();
   const [conversations, setConversations] = React.useState<AiConversation[]>([]);
+  const [selectedCategory, setSelectedCategory] = React.useState<string>(
+    PREDEFINED_CATEGORIES[0]?.label ?? "Payment and Financial Disputes"
+  );
 
   React.useEffect(() => {
     setConversations(loadAiConversations());
   }, []);
 
-  const handleStartNewRequest = () => {
+  const recentConversations = React.useMemo(
+    () => conversations.slice(0, 5),
+    [conversations]
+  );
+
+  const handleStartCustomCase = () => {
     const current = loadAiConversations();
-    const fresh = createNewAiConversation();
-    const updated = [fresh, ...current];
-    saveAiConversations(updated);
+    const fresh = createNewAiConversation({
+      intakeMode: "custom",
+      title: "New Custom Legal Case",
+    });
+    saveAiConversations([fresh, ...current]);
+    setActiveConversationId(fresh.id);
+    router.push(`/individual/ai/consultation?conv=${encodeURIComponent(fresh.id)}`);
+  };
+
+  const handleStartPredefinedCase = (categoryLabel: string) => {
+    const current = loadAiConversations();
+    const fresh = createNewAiConversation({
+      intakeMode: "predefined",
+      intakeCategory: categoryLabel,
+      title: `${categoryLabel} Case`,
+    });
+    saveAiConversations([fresh, ...current]);
     setActiveConversationId(fresh.id);
     router.push(`/individual/ai/consultation?conv=${encodeURIComponent(fresh.id)}`);
   };
 
   return (
-    <div className="space-y-8 text-ink">
-      {/* Start New Case Preparation Banner */}
-      <section className="bg-ink text-ivory rounded-sm p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-        <div className="space-y-3 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-sm bg-white/10 text-lime text-xs font-semibold">
-            <Scale className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Guided AI Case Preparation</span>
-          </div>
-          <h1 className="font-display font-bold text-2xl sm:text-3xl tracking-tight">
-            Prepare your legal case step by step in plain language.
-          </h1>
-          <p className="text-sm text-ivory/75 leading-relaxed">
-            Describe what happened, answer a few contextual follow-up questions,
-            upload supporting proofs, and generate a structured Case Document
-            ready for advocate review.
-          </p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={handleStartNewRequest}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-cobalt text-white text-sm font-semibold hover:bg-cobalt/90 transition-colors cursor-pointer"
-          >
-            <PlusCircle className="h-4 w-4" aria-hidden="true" />
-            <span>Start New Legal Request</span>
-          </button>
-          <Link
-            href="/individual/ai/final-approval?conv=conv-1"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm border border-white/20 bg-white/5 text-ivory text-xs font-medium hover:bg-white/10 transition-colors"
-          >
-            <span>Resume Case 001 Draft</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
+    <div className="w-full flex flex-col gap-3 text-ink lg:flex-1 lg:min-h-0">
+      {/* Compact Header */}
+      <section className="shrink-0 space-y-0.5 pb-2 border-b border-ink/15">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-cobalt">
+          AI Legal Assistant • Step 1
+        </p>
+        <h1 className="font-display font-bold text-xl sm:text-2xl tracking-tight text-ink">
+          Choose How to Prepare Your Case
+        </h1>
+        <p className="text-xs sm:text-sm text-ink/70 max-w-3xl">
+          Start with a free-form Custom Case description or answer a guided
+          category-specific questionnaire, or resume a recent conversation.
+        </p>
       </section>
 
-      {/* 6-Step Preparation Workflow */}
-      <section className="space-y-4">
-        <div>
-          <h2 className="font-display font-bold text-lg text-ink">
-            Case Preparation Workflow
-          </h2>
-          <p className="text-xs text-ink/65 mt-0.5">
-            Complete these steps to create an approved Case Document before
-            contacting an advocate.
-          </p>
-        </div>
+      {/* Two-Column Dashboard Layout: 65% Left / 35% Right */}
+      <div className="grid grid-cols-1 lg:grid-cols-[13fr_7fr] gap-3.5 min-h-0 flex-1 items-stretch">
+        {/* Left Section (65%): Custom Case & Predefined Case side by side */}
+        <section
+          aria-label="Case Creation Methods"
+          className="grid grid-cols-1 md:grid-cols-2 gap-3.5 min-h-0 items-stretch"
+        >
+          {/* Option A — Custom Case */}
+          <article className="bg-white border border-ink/15 rounded-sm p-3.5 flex flex-col justify-between gap-2.5 h-full">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="w-8 h-8 rounded-sm bg-cobalt/10 text-cobalt flex items-center justify-center">
+                  <FileEdit className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="px-2 py-0.5 rounded-sm bg-ivory border border-ink/15 text-[11px] font-semibold text-ink">
+                  Option A · Free-Form
+                </span>
+              </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {WORKFLOW_STEPS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.step}
-                href={item.href}
-                className="bg-white border border-ink/15 hover:border-cobalt rounded-sm p-5 space-y-2.5 transition-colors"
-              >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={`px-2 py-0.5 rounded-sm text-[11px] font-semibold ${item.badgeClass}`}
-                  >
-                    {item.step}
-                  </span>
-                  <Icon
-                    className="h-[18px] w-[18px] text-ink/50"
-                    aria-hidden="true"
-                  />
-                </div>
-                <h3 className="font-display font-bold text-sm text-ink">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-ink/65 leading-relaxed">
-                  {item.desc}
+              <div className="space-y-1">
+                <h2 className="font-display font-bold text-base sm:text-lg text-ink">
+                  Custom Case
+                </h2>
+                <p className="text-xs text-ink/70 leading-relaxed">
+                  Best if you want to explain your legal issue in your own words
+                  with custom dates, parties, and supporting documents.
                 </p>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+              </div>
 
-      {/* Active & Recent AI Case Preparations */}
-      <section className="bg-white border border-ink/15 rounded-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-ink/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 className="font-display font-bold text-base text-ink">
-              Your AI Case Preparations
-            </h2>
-            <p className="text-xs text-ink/60">
-              Continue an in-progress draft or review completed case documents
-              (Illustrative Demo Data).
-            </p>
-          </div>
-          <Link
-            href="/individual/documents"
-            className="text-xs font-semibold text-cobalt hover:underline"
-          >
-            Open My Documents
-          </Link>
-        </div>
+              <ul className="pt-2 border-t border-ink/10 space-y-1 text-xs text-ink/75">
+                <li>• Case title &amp; legal category selection</li>
+                <li>• Detailed incident description in plain language</li>
+                <li>• Relevant dates, parties involved, &amp; proof upload</li>
+              </ul>
+            </div>
 
-        <div className="divide-y divide-ink/10">
-          {conversations.map((conv) => {
-            const isApproved = Boolean(conv.approved || conv.stage === "Approved");
-            return (
-              <div
-                key={conv.id}
-                className="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
-              >
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-display font-bold text-sm text-ink">
-                      {conv.title}
-                    </h3>
-                    <span
-                      className={`px-2 py-0.5 rounded-sm text-[11px] font-semibold ${
-                        isApproved
-                          ? "bg-lime text-ink"
-                          : "bg-cobalt/10 text-cobalt"
+            <button
+              type="button"
+              onClick={handleStartCustomCase}
+              className="w-full h-9 shrink-0 inline-flex items-center justify-center gap-2 px-4 rounded-sm bg-cobalt text-white text-xs sm:text-sm font-semibold hover:bg-ink transition-colors cursor-pointer"
+            >
+              <span>Start Custom Case</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </article>
+
+          {/* Option B — Predefined Case */}
+          <article className="bg-white border border-ink/15 rounded-sm p-3.5 flex flex-col justify-between gap-2.5 h-full">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="w-8 h-8 rounded-sm bg-lime text-ink flex items-center justify-center">
+                  <ClipboardList className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="px-2 py-0.5 rounded-sm bg-lime text-ink text-[11px] font-semibold">
+                  Option B · Guided
+                </span>
+              </div>
+
+              <div className="space-y-1">
+                <h2 className="font-display font-bold text-base sm:text-lg text-ink">
+                  Predefined Case
+                </h2>
+                <p className="text-xs text-ink/70 leading-relaxed">
+                  Select a legal category to answer step-by-step guided questions
+                  tailored to your situation.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-0.5">
+                {PREDEFINED_CATEGORIES.map((cat) => {
+                  const active = selectedCategory === cat.label;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat.label)}
+                      aria-pressed={active}
+                      className={`px-2 py-1.5 rounded-sm border text-left text-[11px] font-medium leading-tight transition-colors cursor-pointer ${
+                        active
+                          ? "bg-ink text-ivory border-ink"
+                          : "bg-ivory/60 text-ink border-ink/15 hover:border-cobalt"
                       }`}
                     >
-                      {conv.stage}
-                    </span>
-                  </div>
-                  <p className="text-xs text-ink/65">
-                    {conv.files.length} proof(s) attached • {conv.timestamp}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  {isApproved ? (
-                    <>
-                      <Link
-                        href="/individual/documents"
-                        className="px-3.5 py-2 rounded-sm border border-ink/15 bg-white text-xs font-medium text-ink hover:border-cobalt"
-                      >
-                        Open Folder
-                      </Link>
-                      <Link
-                        href="/individual/find-advocate"
-                        className="px-3.5 py-2 rounded-sm border border-ink/15 bg-ivory text-xs font-medium text-ink hover:border-cobalt"
-                      >
-                        Find an Advocate
-                      </Link>
-                    </>
-                  ) : (
-                    <>
-                      <Link
-                        href={`/individual/ai/consultation?conv=${encodeURIComponent(
-                          conv.id
-                        )}`}
-                        className="px-3.5 py-2 rounded-sm border border-ink/15 bg-white text-xs font-medium text-ink hover:border-cobalt"
-                      >
-                        Continue Consultation
-                      </Link>
-                      <Link
-                        href={`/individual/ai/document-draft?conv=${encodeURIComponent(
-                          conv.id
-                        )}`}
-                        className="px-3.5 py-2 rounded-sm border border-ink/15 bg-ivory text-xs font-medium text-ink hover:border-cobalt"
-                      >
-                        Review Draft
-                      </Link>
-                      <Link
-                        href={`/individual/ai/final-approval?conv=${encodeURIComponent(
-                          conv.id
-                        )}`}
-                        className="px-3.5 py-2 rounded-sm bg-cobalt text-white text-xs font-semibold hover:bg-cobalt/90"
-                      >
-                        Final Approval
-                      </Link>
-                    </>
-                  )}
-                </div>
+                      {cat.label}
+                    </button>
+                  );
+                })}
               </div>
-            );
-          })}
-        </div>
-      </section>
+            </div>
 
-      {/* AI Preparation Notice */}
-      <div className="bg-ivory border border-ink/15 rounded-sm p-4 flex items-start gap-3">
-        <Info
-          className="h-[18px] w-[18px] text-cobalt shrink-0 mt-0.5"
-          aria-hidden="true"
-        />
-        <p className="text-xs text-ink/75 leading-relaxed">
-          <strong>Preparation Aid Only:</strong> Nyaya Saarathi AI helps
-          organize facts and check uploaded documents for preliminary relevance
-          and readability. It does not provide legal advice, authenticate
-          documents, or establish forgery.
+            <button
+              type="button"
+              onClick={() => handleStartPredefinedCase(selectedCategory)}
+              className="w-full h-9 shrink-0 inline-flex items-center justify-center gap-2 px-4 rounded-sm bg-ink text-ivory text-xs sm:text-sm font-semibold hover:bg-cobalt transition-colors cursor-pointer"
+            >
+              <span>Start Guided Questionnaire</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </article>
+        </section>
+
+        {/* Right Section (35%): Recent Conversations Panel (Latest 5, no scroll) */}
+        <aside
+          aria-label="Recent Conversations"
+          className="bg-white border border-ink/15 rounded-sm flex flex-col justify-between"
+        >
+          <div>
+            <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-ink/10 bg-ivory/50">
+              <h2 className="font-display font-bold text-sm text-ink">
+                Recent Conversations
+              </h2>
+              <Link
+                href="/individual/ai/history"
+                className="text-xs font-semibold text-cobalt hover:underline"
+              >
+                Show All
+              </Link>
+            </div>
+
+            {recentConversations.length === 0 ? (
+              <div className="px-4 py-8 text-center">
+                <p className="text-xs text-ink/65">
+                  No recent conversations yet. Start by creating your first legal
+                  case.
+                </p>
+              </div>
+            ) : (
+              <ul className="divide-y divide-ink/10">
+                {recentConversations.map((item) => {
+                  const title = item.draft?.title || item.title;
+                  const caseType =
+                    item.intakeMode === "predefined"
+                      ? "Predefined"
+                      : item.intakeMode === "custom"
+                      ? "Custom"
+                      : "Consultation";
+
+                  return (
+                    <li key={item.id}>
+                      <Link
+                        href={getConversationResumeHref(item)}
+                        onClick={() => setActiveConversationId(item.id)}
+                        className="px-3.5 py-2.5 flex items-center justify-between gap-2.5 hover:bg-ivory/60 transition-colors group"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-ink truncate group-hover:text-cobalt transition-colors">
+                            {title}
+                          </p>
+                          <p className="mt-0.5 text-[11px] text-ink/60 truncate">
+                            {caseType} • {item.timestamp}
+                          </p>
+                        </div>
+                        <ChevronRight
+                          className="h-4 w-4 shrink-0 text-ink/40 group-hover:text-cobalt transition-colors"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </aside>
+      </div>
+
+      {/* Compact Informational Notice */}
+      <div className="shrink-0 flex items-center gap-2 text-[11px] text-ink/65">
+        <Info className="h-3.5 w-3.5 text-ink/50 shrink-0" aria-hidden="true" />
+        <p>
+          <strong>Important:</strong> Nyaya Saarathi organizes your facts into a
+          structured Case Document. It does not provide legal advice or replace
+          a qualified advocate.
         </p>
       </div>
     </div>

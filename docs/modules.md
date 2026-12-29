@@ -88,6 +88,7 @@ All `(auth)` routes share `src/app/(auth)/layout.tsx` (light Ivory navbar, no fo
 
 ### Features
 - Individual dashboard.
+- Dual AI Legal Case Preparation (`Custom Case` free-form intake & `Predefined Case` category-specific guided questionnaire converging into Proof Upload, AI Case Analysis with user-controlled Verify & Refine, Case Draft, and Final Approval).
 - Profile management.
 - Legal assistance requests.
 - Advocate discovery.

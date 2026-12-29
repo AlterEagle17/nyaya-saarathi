@@ -3,260 +3,209 @@
 import * as React from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CheckSquare, FolderOpen, UserSearch } from "lucide-react";
+import { Eye, FileText, Trash2 } from "lucide-react";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
+import { CaseDocumentWorkspace } from "@/features/individual/CaseDocumentWorkspace";
 import {
   type AiConversation,
-  buildDraftFromConversation,
   loadAiConversations,
-  resolveActiveConversation,
   saveAiConversations,
+  setActiveConversationId,
 } from "@/features/individual/ai-workflow-store";
 
-function FinalApprovalContent() {
-  const searchParams = useSearchParams();
-  const paramConv = searchParams.get("conv");
+function formatCaseCode(index: number): string {
+  return `Case-${String(index + 1).padStart(3, "0")}`;
+}
 
-  const [conversations, setConversations] = React.useState<AiConversation[]>(
-    []
-  );
-  const [activeId, setActiveId] = React.useState<string>("conv-1");
-  const [confirmed, setConfirmed] = React.useState(false);
-  const [validationError, setValidationError] = React.useState<string | null>(
-    null
-  );
-  const [confirmDialogOpen, setConfirmDialogOpen] = React.useState(false);
+function CaseDocumentReviewContent() {
+  const searchParams = useSearchParams();
+  const selectedId = searchParams.get("conv");
+
+  const [conversations, setConversations] = React.useState<AiConversation[]>([]);
+  const [hydrated, setHydrated] = React.useState(false);
+  const [deleteTarget, setDeleteTarget] = React.useState<{
+    id: string;
+    caseCode: string;
+    title: string;
+  } | null>(null);
 
   React.useEffect(() => {
-    const loaded = loadAiConversations();
-    const active = resolveActiveConversation(loaded, paramConv);
-    setConversations(loaded);
-    setActiveId(active.id);
-    setConfirmed(Boolean(active.approved));
-    saveAiConversations(loaded);
-  }, [paramConv]);
+    setConversations(loadAiConversations());
+    setHydrated(true);
+  }, [selectedId]);
 
-  const activeConv = React.useMemo(
-    () => conversations.find((c) => c.id === activeId) ?? conversations[0],
-    [conversations, activeId]
-  );
+  const selectedIndex = React.useMemo(() => {
+    if (!selectedId) return -1;
+    return conversations.findIndex((c) => c.id === selectedId);
+  }, [conversations, selectedId]);
 
-  if (!activeConv) return null;
+  const selectedConversation =
+    selectedIndex >= 0 ? conversations[selectedIndex] : undefined;
 
-  const draft = buildDraftFromConversation(activeConv);
-  const isApproved = Boolean(activeConv.approved);
-  const convQuery = `?conv=${encodeURIComponent(activeConv.id)}`;
-  const draftHref = `/individual/ai/document-draft${convQuery}`;
-
-  const handleRequestApproval = () => {
-    if (!confirmed) {
-      setValidationError(
-        "Please check the confirmation box above before approving your Case Document."
-      );
-      return;
-    }
-    setValidationError(null);
-    setConfirmDialogOpen(true);
-  };
-
-  const handleConfirmApproval = () => {
-    const updated = conversations.map((c) => {
-      if (c.id !== activeConv.id) return c;
-      return {
-        ...c,
-        approved: true,
-        stage: "Approved",
-        timestamp: "Just now",
-        draft,
-      };
-    });
-    setConversations(updated);
+  const handleConfirmDelete = () => {
+    if (!deleteTarget) return;
+    const updated = conversations.filter((c) => c.id !== deleteTarget.id);
     saveAiConversations(updated);
+    setConversations(updated);
+    setDeleteTarget(null);
   };
+
+  if (!hydrated) {
+    return null;
+  }
+
+  if (selectedId && selectedConversation) {
+    return (
+      <CaseDocumentWorkspace
+        conversation={selectedConversation}
+        caseCode={selectedConversation.caseId ?? formatCaseCode(selectedIndex)}
+        onApproved={() => {
+          setConversations(loadAiConversations());
+        }}
+      />
+    );
+  }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 text-ink">
-      {/* Warning Banner */}
-      <div className="bg-lime/40 border border-ink/20 rounded-sm p-4 sm:p-5 flex items-start gap-3">
-        <CheckSquare
-          className="h-5 w-5 text-ink shrink-0 mt-0.5"
-          aria-hidden="true"
-        />
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-display font-bold text-sm text-ink">
-            Please review your case document carefully before approving it.
-          </p>
-          <p className="text-xs text-ink/75 mt-1">
-            Approving finalizes your Case Document (keeping your original
-            uploaded proofs separate) so it is ready to view in My Documents or
-            share with an advocate.
+          <h1 className="text-2xl font-semibold tracking-tight text-[#17212B]">
+            Case Document Review
+          </h1>
+          <p className="mt-1 text-sm text-[#17212B]/70">
+            Review prepared case documents, refine drafts with the Demo AI Document Assistant, and approve final versions.
           </p>
         </div>
+        {selectedId && !selectedConversation ? (
+          <Link
+            href="/individual/ai/final-approval"
+            className="text-sm font-medium text-[#315CFF] hover:underline"
+          >
+            View all case documents
+          </Link>
+        ) : null}
       </div>
 
-      {/* Full Document Preview */}
-      <article className="bg-white border border-ink/15 rounded-sm p-6 sm:p-10 space-y-6">
-        <div className="border-b border-ink/15 pb-4 flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-ink/55">
-              Conversation ID: {activeConv.id} • {draft.category}
-            </p>
-            <h1 className="font-display font-bold text-xl sm:text-2xl text-ink mt-1">
-              {draft.title}
-            </h1>
+      {conversations.length === 0 ? (
+        <div className="rounded-xl border border-[#17212B]/12 bg-white px-6 py-12 text-center">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#F6F5F0] text-[#17212B]">
+            <FileText className="h-5 w-5" />
           </div>
-          <span
-            className={`px-2.5 py-1 rounded-sm text-xs font-semibold ${
-              isApproved
-                ? "bg-lime text-ink"
-                : "bg-ivory border border-ink/15 text-ink"
-            }`}
-          >
-            {isApproved
-              ? "User-Approved (Demo)"
-              : "Pending User Approval"}
-          </span>
-        </div>
-
-        <div className="space-y-4 text-sm text-ink/85 leading-relaxed">
-          <div>
-            <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/55 mb-1">
-              Parties Involved
-            </h2>
-            <p className="whitespace-pre-line">{draft.parties}</p>
-          </div>
-          <div>
-            <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/55 mb-1">
-              Background &amp; Facts
-            </h2>
-            <p className="whitespace-pre-line">{draft.facts}</p>
-          </div>
-          <div>
-            <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/55 mb-1">
-              Chronology &amp; Follow-up Details
-            </h2>
-            <p className="whitespace-pre-line">{draft.timeline}</p>
-          </div>
-          <div>
-            <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/55 mb-1">
-              Supporting Proofs Referenced
-            </h2>
-            <p>
-              {activeConv.files.length > 0
-                ? activeConv.files
-                    .map((f, idx) => `${idx + 1}. ${f}`)
-                    .join(" • ")
-                : "No supporting proofs attached."}
-            </p>
-          </div>
-          <div>
-            <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/55 mb-1">
-              Requested Resolution
-            </h2>
-            <p className="whitespace-pre-line">{draft.relief}</p>
-          </div>
-        </div>
-      </article>
-
-      {/* Approval Confirmation Box */}
-      <section className="bg-white border border-ink/15 rounded-sm p-5 sm:p-6 space-y-4">
-        <label className="flex items-start gap-3 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={confirmed}
-            disabled={isApproved}
-            onChange={(e) => {
-              setConfirmed(e.target.checked);
-              if (e.target.checked) setValidationError(null);
-            }}
-            className="mt-1 w-4 h-4 accent-cobalt"
-          />
-          <span className="text-sm text-ink">
-            I confirm that I have reviewed this Case Document carefully and that
-            the facts stated are accurate to the best of my knowledge.
-          </span>
-        </label>
-
-        {validationError ? (
-          <p role="alert" className="text-xs font-medium text-red-700">
-            {validationError}
+          <h2 className="mt-4 text-base font-semibold text-[#17212B]">
+            No prepared case documents yet
+          </h2>
+          <p className="mx-auto mt-1 max-w-md text-sm text-[#17212B]/65">
+            Prepare a case in the AI Legal Assistant to review, edit, and approve your structured case document here.
           </p>
-        ) : null}
-
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-ink/10">
           <Link
-            href={draftHref}
-            className="px-4 py-2.5 rounded-sm border border-ink/15 bg-white text-sm font-medium text-ink hover:border-cobalt"
+            href="/individual/ai/assistant"
+            className="mt-5 inline-flex items-center rounded-lg bg-[#315CFF] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2549d8]"
           >
-            Back &amp; Request Corrections
+            Open AI Legal Assistant
           </Link>
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-xl border border-[#17212B]/12 bg-white">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#17212B]/10 bg-[#F6F5F0]/70 text-xs font-semibold uppercase tracking-wider text-[#17212B]/65">
+                  <th className="px-5 py-3.5">Case ID</th>
+                  <th className="px-5 py-3.5">Case Title</th>
+                  <th className="px-5 py-3.5">Last Updated</th>
+                  <th className="px-5 py-3.5">Approval Status</th>
+                  <th className="px-5 py-3.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#17212B]/10">
+                {conversations.map((conv, idx) => {
+                  const caseCode = conv.caseId ?? formatCaseCode(idx);
+                  const title = conv.draft?.title || conv.title;
+                  const isApproved = Boolean(conv.approved);
 
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              disabled={isApproved}
-              onClick={handleRequestApproval}
-              className="px-5 py-2.5 rounded-sm bg-cobalt text-white text-sm font-semibold hover:bg-cobalt/90 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-            >
-              {isApproved ? "Approved ✓" : "Approve and Confirm"}
-            </button>
-
-            {isApproved ? (
-              <>
-                <Link
-                  href="/individual/documents"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-sm bg-ink text-ivory text-sm font-semibold hover:bg-ink/90"
-                >
-                  <FolderOpen className="h-4 w-4" aria-hidden="true" />
-                  <span>Go to My Documents</span>
-                </Link>
-                <Link
-                  href="/individual/find-advocate"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-sm border border-ink/15 bg-ivory text-sm font-semibold text-ink hover:border-cobalt"
-                >
-                  <UserSearch className="h-4 w-4" aria-hidden="true" />
-                  <span>Find an Advocate</span>
-                </Link>
-              </>
-            ) : null}
+                  return (
+                    <tr
+                      key={conv.id}
+                      className="transition-colors hover:bg-[#F6F5F0]/45"
+                    >
+                      <td className="whitespace-nowrap px-5 py-4 font-semibold text-[#315CFF]">
+                        {caseCode}
+                      </td>
+                      <td className="px-5 py-4 font-medium text-[#17212B]">
+                        {title}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-[#17212B]/65">
+                        {conv.timestamp}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4">
+                        <span
+                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                            isApproved
+                              ? "bg-[#C8E6A0] text-[#17212B]"
+                              : "bg-[#17212B]/8 text-[#17212B]"
+                          }`}
+                        >
+                          {isApproved ? "Approved" : "Pending Approval"}
+                        </span>
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-right">
+                        <div className="inline-flex items-center justify-end gap-2">
+                          <Link
+                            href={`/individual/ai/final-approval?conv=${encodeURIComponent(conv.id)}`}
+                            onClick={() => setActiveConversationId(conv.id)}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#17212B]/15 bg-white px-3 py-1.5 text-xs font-medium text-[#17212B] transition-colors hover:border-[#315CFF]/40 hover:text-[#315CFF]"
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                            View
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setDeleteTarget({
+                                id: conv.id,
+                                caseCode,
+                                title,
+                              })
+                            }
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#17212B]/15 bg-white px-3 py-1.5 text-xs font-medium text-[#17212B]/75 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
-
-        {isApproved ? (
-          <p
-            role="status"
-            className="text-xs font-medium text-ink bg-lime/50 border border-ink/15 px-3 py-2.5 rounded-sm"
-          >
-            <strong>Frontend Demo:</strong> Case Document approved locally in
-            this prototype session. Backend persistence to Supabase Storage / My
-            Documents is not connected.
-          </p>
-        ) : null}
-      </section>
+      )}
 
       <ConfirmDialog
-        open={confirmDialogOpen}
-        onClose={() => setConfirmDialogOpen(false)}
-        onConfirm={handleConfirmApproval}
-        title="Confirm Final Document Approval"
-        description="Approving marks this Case Document version as final in your demo session. You can still return to edit a new draft later if needed."
-        confirmLabel="Approve Document"
-        cancelLabel="Review Again"
+        open={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={handleConfirmDelete}
+        title="Delete Case Document"
+        description={
+          deleteTarget
+            ? `Are you sure you want to delete ${deleteTarget.caseCode} ("${deleteTarget.title}")? This will remove the prepared case document from your local list.`
+            : ""
+        }
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        danger
       />
     </div>
   );
 }
 
-export default function FinalApprovalPage() {
+export default function FinalCaseDocumentApprovalPage() {
   return (
-    <React.Suspense
-      fallback={
-        <div className="p-6 text-sm text-ink/70">
-          Loading Final Case Document Approval…
-        </div>
-      }
-    >
-      <FinalApprovalContent />
+    <React.Suspense fallback={null}>
+      <CaseDocumentReviewContent />
     </React.Suspense>
   );
 }

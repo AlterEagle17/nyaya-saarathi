@@ -44,19 +44,6 @@ export default function IndividualDocumentsPage() {
     return list;
   }, [folders, query, category, sortBy]);
 
-  const recentUploads = React.useMemo(
-    () =>
-      folders
-        .flatMap((f) =>
-          f.proofs.map((p) => ({
-            ...p,
-            folderCode: f.code,
-          }))
-        )
-        .slice(0, 4),
-    [folders]
-  );
-
   return (
     <div className="space-y-6 text-ink">
       {/* Search, Filter, Sort & View-Only Badge */}
@@ -181,38 +168,6 @@ export default function IndividualDocumentsPage() {
             ))}
           </div>
         )}
-      </section>
-
-      {/* Recent Uploads */}
-      <section className="bg-white border border-ink/15 rounded-sm p-5 space-y-3">
-        <h2 className="font-display font-bold text-base text-ink">
-          Recent Uploads
-        </h2>
-        <div className="divide-y divide-ink/10 text-sm">
-          {recentUploads.map((proof) => (
-            <div
-              key={proof.id}
-              className="py-3 flex items-center justify-between gap-3"
-            >
-              <div className="min-w-0">
-                <p className="font-medium text-ink truncate">
-                  {proof.fileName}
-                </p>
-                <p className="text-xs text-ink/60">
-                  {proof.folderCode} • Proofs Folder • {proof.uploadedDate}
-                </p>
-              </div>
-              <Link
-                href={`/individual/documents/${encodeURIComponent(
-                  proof.folderId
-                )}/proof/${encodeURIComponent(proof.id)}`}
-                className="text-xs font-semibold text-cobalt hover:underline shrink-0"
-              >
-                Open Proofs
-              </Link>
-            </div>
-          ))}
-        </div>
       </section>
     </div>
   );

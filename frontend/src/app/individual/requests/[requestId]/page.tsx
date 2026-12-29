@@ -240,10 +240,10 @@ export default function LegalRequestDetailsPage() {
               <p className="text-xs text-ink/75 leading-relaxed">
                 Sample advocate profile (demo data; credentials not verified).
               </p>
-              <div className="pt-2 border-t border-ink/10 flex flex-col gap-2">
+              <div className="pt-2 border-t border-ink/10 flex flex-col items-center gap-2.5">
                 <Link
                   href={messageHref}
-                  className="w-full text-center px-4 py-2 rounded-sm bg-cobalt text-white text-xs font-semibold hover:bg-cobalt/90"
+                  className="w-full text-center px-4 py-2 rounded-sm bg-cobalt text-white text-xs font-semibold hover:bg-ink transition-colors"
                 >
                   Open Messages
                 </Link>
@@ -251,9 +251,9 @@ export default function LegalRequestDetailsPage() {
                   href={`/individual/find-advocate/${encodeURIComponent(
                     req.advocateId
                   )}`}
-                  className="w-full text-center px-4 py-2 rounded-sm border border-ink/15 bg-white text-xs font-medium text-ink hover:border-cobalt"
+                  className="text-xs font-semibold text-cobalt hover:underline"
                 >
-                  View Advocate Profile
+                  View Advocate Profile →
                 </Link>
               </div>
             </>

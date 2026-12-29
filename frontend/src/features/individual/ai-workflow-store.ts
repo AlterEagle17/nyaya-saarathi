@@ -18,14 +18,44 @@ export interface AiDraft {
   relief: string;
 }
 
+export interface ExtractedFactItem {
+  id: string;
+  label: string;
+  value: string;
+  status: "pending" | "approved" | "rejected";
+}
+
+export interface AiAnalysisVerification {
+  facts: ExtractedFactItem[];
+  missingInfoNote: string;
+  verifiedConfirmed: boolean;
+}
+
+export interface CustomIntakeData {
+  title: string;
+  category: string;
+  description: string;
+  incidentDate: string;
+  parties: string;
+  relief: string;
+}
+
 export interface AiConversation {
   id: string;
   title: string;
   timestamp: string;
   stage: string;
   followUpStep: number;
+  intakeMode?: "custom" | "predefined" | "chat";
+  intakeCategory?: string;
+  customIntake?: CustomIntakeData;
+  questionnaireAnswers?: Record<string, string | string[]>;
+  analysisVerification?: AiAnalysisVerification;
   pinned?: boolean;
   approved?: boolean;
+  caseId?: string;
+  folderId?: string;
+  requestId?: string;
   files: string[];
   messages: AiMessage[];
   draft?: AiDraft;
@@ -164,7 +194,7 @@ export function loadAiConversations(): AiConversation[] {
     const raw = window.localStorage.getItem(AI_STORE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as unknown;
-      if (Array.isArray(parsed) && parsed.length > 0) {
+      if (Array.isArray(parsed)) {
         return parsed as AiConversation[];
       }
     }
@@ -219,13 +249,83 @@ export function setActiveConversationId(id: string): void {
   }
 }
 
-export function createNewAiConversation(): AiConversation {
+export function deleteAiConversation(id: string): AiConversation[] {
+  const updated = loadAiConversations().filter((c) => c.id !== id);
+  saveAiConversations(updated);
+  if (typeof window !== "undefined") {
+    try {
+      const currentActive = window.localStorage.getItem(AI_ACTIVE_KEY);
+      if (currentActive === id) {
+        if (updated[0]) {
+          window.localStorage.setItem(AI_ACTIVE_KEY, updated[0].id);
+        } else {
+          window.localStorage.removeItem(AI_ACTIVE_KEY);
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  return updated;
+}
+
+export function getConversationResumeHref(conv: AiConversation): string {
+  const q = `?conv=${encodeURIComponent(conv.id)}`;
+  if (conv.approved) return `/individual/ai/final-approval${q}`;
+  if (conv.stage === "Case Document Draft") {
+    return `/individual/ai/document-draft${q}`;
+  }
+  if (conv.analysisVerification) return `/individual/ai/proof-analysis${q}`;
+  return `/individual/ai/consultation${q}`;
+}
+
+export type ConversationPreparationStatus =
+  | "Draft"
+  | "In Progress"
+  | "Document Ready"
+  | "Approved";
+
+export function getConversationPreparationStatus(
+  conv: AiConversation
+): ConversationPreparationStatus {
+  if (conv.approved) return "Approved";
+  if (conv.stage === "Case Document Draft" || conv.draft) {
+    return "Document Ready";
+  }
+  if (
+    conv.analysisVerification ||
+    conv.messages.length > 1 ||
+    conv.followUpStep > 0 ||
+    conv.files.length > 0
+  ) {
+    return "In Progress";
+  }
+  return "Draft";
+}
+
+export function createNewAiConversation(options?: {
+  intakeMode?: "custom" | "predefined" | "chat";
+  intakeCategory?: string;
+  title?: string;
+}): AiConversation {
+  const mode = options?.intakeMode ?? "chat";
+  const category = options?.intakeCategory;
+  const defaultTitle =
+    options?.title ??
+    (mode === "predefined" && category
+      ? `${category} Intake`
+      : mode === "custom"
+      ? "New Custom Legal Case"
+      : "New Legal Consultation");
+
   return {
     id: `conv-${Date.now()}`,
-    title: "New Legal Consultation",
+    title: defaultTitle,
     timestamp: "Just now",
     stage: "Legal Issue Description",
     followUpStep: 0,
+    intakeMode: mode,
+    intakeCategory: category,
     files: [],
     messages: [
       {
@@ -257,14 +357,62 @@ export function inferMatterCategory(text: string): string {
 
 export function buildDraftFromConversation(conv: AiConversation): AiDraft {
   if (conv.draft) return conv.draft;
+
+  const approvedFacts =
+    conv.analysisVerification?.facts
+      .filter((f) => f.status === "approved")
+      .map((f) => `${f.label}: ${f.value}`) ?? [];
+
+  if (conv.intakeMode === "custom" && conv.customIntake) {
+    const ci = conv.customIntake;
+    return {
+      title: ci.title || conv.title || "Custom Legal Case Draft",
+      category: ci.category || conv.intakeCategory || "Civil / Legal Preparation",
+      parties:
+        ci.parties ||
+        `Complainant: Aarav Sharma (Demo Citizen Workspace)\nOpposite Party: As described in custom intake`,
+      facts:
+        approvedFacts.length > 0
+          ? `${ci.description}\n\nUser-Verified Facts:\n${approvedFacts.join("\n")}`
+          : ci.description || conv.title,
+      timeline: ci.incidentDate
+        ? `• Incident Date: ${ci.incidentDate}`
+        : `• Initial intake recorded (${conv.timestamp || "Today"}).`,
+      relief:
+        ci.relief ||
+        "Appropriate legal relief, refund, or formal resolution as per applicable law.",
+    };
+  }
+
+  if (conv.intakeMode === "predefined" && conv.questionnaireAnswers) {
+    const entries = Object.entries(conv.questionnaireAnswers)
+      .map(([k, v]) => `• ${k}: ${Array.isArray(v) ? v.join(", ") : v}`)
+      .join("\n");
+    return {
+      title: conv.title || `${conv.intakeCategory ?? "Guided"} Case Draft`,
+      category: conv.intakeCategory || "Civil / Legal Preparation",
+      parties: `Complainant: Aarav Sharma (Demo Citizen Workspace)\nOpposite Party: Specified in guided questionnaire`,
+      facts:
+        approvedFacts.length > 0
+          ? `User-Verified Facts:\n${approvedFacts.join("\n")}`
+          : entries || conv.title,
+      timeline: entries || `• Guided questionnaire completed (${conv.timestamp || "Today"}).`,
+      relief:
+        "Appropriate legal relief or resolution based on verified questionnaire responses.",
+    };
+  }
+
   const userMsgs = conv.messages.filter((m) => m.role === "user");
   const combined = userMsgs.map((m) => m.text).join("\n\n");
   const lastUserText = userMsgs[userMsgs.length - 1]?.text ?? "";
   return {
     title: conv.title || "Legal Case Document Draft",
-    category: inferMatterCategory(combined),
+    category: conv.intakeCategory || inferMatterCategory(combined),
     parties: `Complainant: Aarav Sharma (Demo Citizen Workspace)\nOpposite Party: As described in supplied facts (${conv.title || "Respondent"})`,
-    facts: userMsgs[0]?.text ?? conv.title,
+    facts:
+      approvedFacts.length > 0
+        ? `${userMsgs[0]?.text ?? conv.title}\n\nUser-Verified Facts:\n${approvedFacts.join("\n")}`
+        : userMsgs[0]?.text ?? conv.title,
     timeline:
       userMsgs.length > 1
         ? userMsgs

@@ -12,6 +12,7 @@ export function IndividualLayout({ children }: { children: React.ReactNode }) {
       accountRole="Individual Account (Demo)"
       initials="AS"
       enableHeaderMenus
+      showBreadcrumb={false}
       baseHref="/individual/dashboard"
       profileHref="/individual/profile"
       settingsHref="/individual/settings"
