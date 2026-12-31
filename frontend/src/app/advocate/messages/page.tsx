@@ -85,7 +85,7 @@ function AdvocateMessagesInboxContent() {
         setMobileShowDetail(true);
       } else {
         setMissingTarget(true);
-        setSelectedIdForStage(filter, "");
+        setSelectedByStage({ stage1: "", stage2: "" });
         setMobileShowDetail(true);
       }
     } else {
@@ -140,7 +140,7 @@ function AdvocateMessagesInboxContent() {
 
     prevThreadIdRef.current = currentId;
     prevMsgCountRef.current = currentCount;
-  }, [selectedThread?.id, selectedThread?.messages.length]);
+  }, [selectedThread]);
 
   const handleSelectThread = (thread: AdvocateMessageThread) => {
     setMissingTarget(false);

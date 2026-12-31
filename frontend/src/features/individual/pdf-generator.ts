@@ -103,7 +103,7 @@ export function generateApprovedCasePdfBlob(options: {
   for (let p = 0; p < pages.length; p++) {
     const pageObjNum = 5 + p * 2;
     const contentObjNum = pageObjNum + 1;
-    const pageLines = pages[p];
+    const pageLines = pages[p] ?? [];
 
     const streamParts: string[] = ["BT\n"];
     let y = 760;

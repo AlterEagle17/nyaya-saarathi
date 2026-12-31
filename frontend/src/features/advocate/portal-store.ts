@@ -613,8 +613,9 @@ function reconcileThreadsWithCases(
     if (existingIdx >= 0) {
       const existing = next[existingIdx];
       if (
-        existing.stageLabel !== "Stage 2 Active Case" ||
-        existing.relatedId !== c.id
+        existing &&
+        (existing.stageLabel !== "Stage 2 Active Case" ||
+          existing.relatedId !== c.id)
       ) {
         next[existingIdx] = {
           ...existing,

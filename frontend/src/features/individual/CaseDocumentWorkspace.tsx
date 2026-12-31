@@ -278,7 +278,7 @@ export function CaseDocumentWorkspace({
       const newHash = computeDraftHash(draft);
       setApprovedHash(newHash);
 
-      const approvalResult = approveCaseAndCreateFolder(conversation.id, draft);
+      const approvalResult = approveCaseAndCreateFolder(conversation, draft);
       const finalCaseId =
         approvalResult?.caseId ?? assignedCaseId ?? displayCaseCode;
       setAssignedCaseId(finalCaseId);
