@@ -30,7 +30,7 @@ Display the client-approved Case Document with section outline navigation, statu
 - `AdvocateCaseItem` and `AdvocateCaseDocument` from `src/features/advocate/portal-store.ts` (`loadAdvocateCases`).
 
 ## 7. Navigation Connections
-- Inbound: `/advocate/cases/[caseId]`, `/advocate/requests/[requestId]`, `/advocate/documents`.
+- Inbound: `/advocate/cases/[caseId]`, `/advocate/requests/[requestId]`.
 - Outbound: `/advocate/cases/[caseId]`.
 
 ## 8. Dependencies on Other Advocate Portal Features

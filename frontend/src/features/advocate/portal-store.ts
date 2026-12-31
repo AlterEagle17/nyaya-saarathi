@@ -14,61 +14,144 @@ export type VerificationStatusKey =
 export interface VerificationDocumentItem {
   id: string;
   label: string;
+  description?: string;
   required: boolean;
   fileName: string;
+  fileType?: string;
+  fileSize?: string;
+  fileUrl?: string;
+  mimeType?: string;
   uploadedDate: string;
   status: "Verified (Demo)" | "Pending Review" | "Action Required" | "Not Uploaded";
 }
 
+export interface VerificationCorrectionRequest {
+  message: string;
+  affectedFields: string[];
+  affectedDocIds: string[];
+  requestedAt: string;
+}
+
+export interface VerificationCorrectionHistoryItem {
+  timestamp: string;
+  summary: string;
+}
+
 export interface VerificationState {
   status: VerificationStatusKey;
+  currentStep?: 1 | 2 | 3 | 4;
+  applicationRef?: string;
+  submittedDate?: string;
+  correctionRequest?: VerificationCorrectionRequest | null;
+  correctionHistory?: VerificationCorrectionHistoryItem[];
+  // Personal Details
+  fullName: string;
+  email: string;
+  mobile: string;
+  dateOfBirth: string;
+  residentialAddress: string;
+  // Professional Credentials
   enrolmentNo: string;
   barCouncil: string;
   enrolmentYear: string;
+  enrolmentDate: string;
+  barAssociation: string;
+  placeOfPractice: string;
+  yearsOfExperience: string;
+  areasOfSpecialization: string;
+  chamberAddress: string;
+  bio: string;
+  digitalSignature: string;
   aibeStatus: string;
   documents: VerificationDocumentItem[];
 }
 
-export const ADV_VERIFICATION_KEY = "ns_adv_verification_v1";
+export const ADV_VERIFICATION_KEY = "ns_adv_verification_v2";
 
 export const DEFAULT_VERIFICATION_STATE: VerificationState = {
-  status: "under_review",
-  enrolmentNo: "TN/1842/2018",
-  barCouncil: "Bar Council of Tamil Nadu & Puducherry",
-  enrolmentYear: "2018",
-  aibeStatus: "AIBE-XIII Cleared (Certificate Uploaded)",
+  status: "not_submitted",
+  currentStep: 1,
+  applicationRef: "",
+  submittedDate: "",
+  correctionRequest: null,
+  correctionHistory: [],
+  fullName: "",
+  email: "",
+  mobile: "",
+  dateOfBirth: "",
+  residentialAddress: "",
+  enrolmentNo: "",
+  barCouncil: "",
+  enrolmentYear: "",
+  enrolmentDate: "",
+  barAssociation: "",
+  placeOfPractice: "",
+  yearsOfExperience: "",
+  areasOfSpecialization: "",
+  chamberAddress: "",
+  bio: "",
+  digitalSignature: "",
+  aibeStatus: "",
   documents: [
     {
       id: "v-photo",
       label: "Professional Photograph",
+      description:
+        "Recent passport-size photograph in formal advocate attire (JPG, PNG, WEBP).",
       required: true,
-      fileName: "adv_aarav_portrait.jpg",
-      uploadedDate: "14 Aug 2026",
-      status: "Pending Review",
+      fileName: "",
+      uploadedDate: "—",
+      status: "Not Uploaded",
+    },
+    {
+      id: "v-llb",
+      label: "LL.B. Graduation Certificate",
+      description:
+        "Recognized law degree / provisional degree certificate from a BCI-approved university (PDF, JPG, PNG).",
+      required: true,
+      fileName: "",
+      uploadedDate: "—",
+      status: "Not Uploaded",
     },
     {
       id: "v-enrolment",
-      label: "Bar Council Enrolment Certificate",
+      label: "State Bar Council Enrolment Certificate",
+      description:
+        "Mandatory State Bar Council enrolment certificate clearly showing enrolment number and official seal (PDF, JPG, PNG).",
       required: true,
-      fileName: "TN_Bar_Enrolment_1842_2018.pdf",
-      uploadedDate: "14 Aug 2026",
-      status: "Pending Review",
-    },
-    {
-      id: "v-cop",
-      label: "Certificate of Practice / AIBE",
-      required: true,
-      fileName: "AIBE_XIII_COP_Certificate.pdf",
-      uploadedDate: "14 Aug 2026",
-      status: "Pending Review",
+      fileName: "",
+      uploadedDate: "—",
+      status: "Not Uploaded",
     },
     {
       id: "v-id",
-      label: "Government Photo ID",
+      label: "Government-issued ID Proof",
+      description:
+        "Aadhaar, Passport, PAN, or Bar Council ID card for identity verification (PDF, JPG, PNG).",
+      required: true,
+      fileName: "",
+      uploadedDate: "—",
+      status: "Not Uploaded",
+    },
+    {
+      id: "v-cop",
+      label: "AIBE Certificate / Certificate of Practice (CoP)",
+      description:
+        "All India Bar Examination pass certificate or Certificate of Practice, as applicable (PDF, JPG, PNG).",
       required: false,
-      fileName: "Bar_ID_Card_Front_Back.pdf",
-      uploadedDate: "14 Aug 2026",
-      status: "Pending Review",
+      fileName: "",
+      uploadedDate: "—",
+      status: "Not Uploaded",
+    },
+    {
+      id: "v-bci",
+      label: "BCI-related Verification Documents",
+      description:
+        "Additional Bar Council of India verification or transfer/renewal correspondence, where applicable (PDF, JPG, PNG).",
+      required: false,
+      fileName: "",
+      uploadedDate: "—",
+      status: "Not Uploaded",
     },
   ],
 };
@@ -77,7 +160,28 @@ export function loadVerificationState(): VerificationState {
   if (typeof window === "undefined") return DEFAULT_VERIFICATION_STATE;
   try {
     const raw = window.localStorage.getItem(ADV_VERIFICATION_KEY);
-    if (raw) return JSON.parse(raw) as VerificationState;
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<VerificationState>;
+      const existingDocs = Array.isArray(parsed.documents) ? parsed.documents : [];
+      const mergedDocs: VerificationDocumentItem[] = DEFAULT_VERIFICATION_STATE.documents.map(
+        (defDoc) => {
+          const match = existingDocs.find((d) => d.id === defDoc.id);
+          if (!match) return defDoc;
+          return {
+            ...defDoc,
+            ...match,
+            // Ensure required flag & description stay accurate
+            required: defDoc.required,
+            description: defDoc.description,
+          };
+        }
+      );
+      return {
+        ...DEFAULT_VERIFICATION_STATE,
+        ...parsed,
+        documents: mergedDocs,
+      };
+    }
   } catch {
     // Fallback
   }
@@ -113,8 +217,10 @@ export interface AdvocateRequestItem {
   submittedDate: string;
   docTitle: string;
   docVersion: string;
+  docUrl?: string;
   evidenceCount: number;
   evidenceFiles: string[];
+  evidenceUrls?: Record<string, string>;
   summary: string;
   status: AdvocateRequestStatus;
   conversationId?: string;
@@ -174,7 +280,61 @@ export const DEFAULT_ADVOCATE_REQUESTS: AdvocateRequestItem[] = [
       "Client seeks legal notice for ₹1,20,000 unpaid consulting retainer overdue by 60 days.",
     status: "New Conversation Request",
   },
+  {
+    id: "NS-2026-0142",
+    title: "Commercial Lease Lock-In Dispute",
+    clientName: "Arjun Malhotra",
+    clientCity: "New Delhi, Delhi",
+    category: "Commercial & Civil",
+    submittedDate: "16 Dec 2026",
+    docTitle: "Commercial_Lease_LockIn_v1.1.pdf",
+    docVersion: "Approved Doc v1.1",
+    evidenceCount: 2,
+    evidenceFiles: ["Registered_Lease_Deed_2025.pdf", "Termination_Notice_Email.pdf"],
+    summary:
+      "Lessor demanding 14 months balance rent after early exit due to unaddressed structural seepage. Stage 1 conversation active.",
+    status: "Conversation Accepted (Stage 1)",
+    conversationId: "NS-2026-0142",
+  },
+  {
+    id: "NS-2026-0139",
+    title: "Hospital Insurance Claim Repudiation",
+    clientName: "Sneha Kulkarni",
+    clientCity: "Pune, Maharashtra",
+    category: "Consumer Protection",
+    submittedDate: "14 Dec 2026",
+    docTitle: "Health_Claim_Repudiation_v1.0.pdf",
+    docVersion: "Approved Doc v1.0",
+    evidenceCount: 2,
+    evidenceFiles: ["Discharge_Summary_Nov2026.pdf", "Insurer_Rejection_Letter.pdf"],
+    summary:
+      "Mediclaim of ₹3,40,000 repudiated citing non-disclosure of pre-existing condition despite 5-year continuous policy renewal.",
+    status: "Conversation Accepted (Stage 1)",
+    conversationId: "NS-2026-0139",
+  },
+  {
+    id: "NS-2026-0134",
+    title: "Builder Cancellation & Earnest Money Refund",
+    clientName: "Devendra Singh",
+    clientCity: "Noida, Uttar Pradesh",
+    category: "Property & RERA",
+    submittedDate: "09 Dec 2026",
+    docTitle: "Allotment_Cancellation_Refund_v1.0.pdf",
+    docVersion: "Approved Doc v1.0",
+    evidenceCount: 2,
+    evidenceFiles: ["Allotment_Letter_2024.pdf", "Booking_RTGS_Receipt.pdf"],
+    summary:
+      "Developer forfeited ₹5,00,000 booking amount after failing to obtain building plan sanction within 9 months.",
+    status: "Conversation Accepted (Stage 1)",
+    conversationId: "NS-2026-0134",
+  },
 ];
+
+const DEMO_STAGE1_SEED_IDS = new Set([
+  "NS-2026-0142",
+  "NS-2026-0139",
+  "NS-2026-0134",
+]);
 
 export function loadAdvocateRequests(): AdvocateRequestItem[] {
   if (typeof window === "undefined") return DEFAULT_ADVOCATE_REQUESTS;
@@ -183,7 +343,12 @@ export function loadAdvocateRequests(): AdvocateRequestItem[] {
     if (raw) {
       const parsed = JSON.parse(raw) as unknown;
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed as AdvocateRequestItem[];
+        const list = parsed as AdvocateRequestItem[];
+        const existingIds = new Set(list.map((r) => r.id));
+        const missingDemoSeeds = DEFAULT_ADVOCATE_REQUESTS.filter(
+          (r) => DEMO_STAGE1_SEED_IDS.has(r.id) && !existingIds.has(r.id)
+        );
+        return missingDemoSeeds.length > 0 ? [...list, ...missingDemoSeeds] : list;
       }
     }
   } catch {
@@ -275,22 +440,247 @@ export const DEFAULT_ADVOCATE_THREADS: AdvocateMessageThread[] = [
       },
     ],
   },
+  {
+    id: "CASE-2026-0084",
+    clientName: "Kavita Rao",
+    clientInitials: "KR",
+    stageLabel: "Stage 2 Active Case",
+    relatedId: "CASE-2026-0084",
+    relatedTitle: "Wrongful Termination & Gratuity",
+    unreadCount: 0,
+    lastUpdated: "15 Dec 2026",
+    messages: [
+      {
+        id: "am-4",
+        sender: "advocate",
+        senderName: "Adv. Meera Deshmukh",
+        text: "Your formal Stage 2 case (CASE-2026-0084) has been accepted. I am reviewing your employment termination notice and 6-year gratuity calculation ahead of the 5 January Labour Court listing.",
+        timestamp: "15 Dec 2026, 11:20 AM",
+      },
+      {
+        id: "am-5",
+        sender: "client",
+        senderName: "Kavita Rao",
+        text: "Thank you, Counsel. Please let me know if any additional salary slips or PF statements are needed.",
+        timestamp: "15 Dec 2026, 2:05 PM",
+      },
+    ],
+  },
+  {
+    id: "NS-2026-0142",
+    clientName: "Arjun Malhotra",
+    clientInitials: "AM",
+    stageLabel: "Stage 1 Conversation",
+    relatedId: "NS-2026-0142",
+    relatedTitle: "Commercial Lease Lock-In Dispute",
+    unreadCount: 1,
+    lastUpdated: "Today, 9:40 AM",
+    messages: [
+      {
+        id: "am-6",
+        sender: "advocate",
+        senderName: "Adv. Meera Deshmukh",
+        text: "I have reviewed the registered lease deed. Did you issue written complaints about the seepage before serving the exit notice?",
+        timestamp: "Today, 9:10 AM",
+      },
+      {
+        id: "am-7",
+        sender: "client",
+        senderName: "Arjun Malhotra",
+        text: "Yes, I sent three emails with photos to the facility team between August and October 2026.",
+        timestamp: "Today, 9:40 AM",
+        attachment: "Termination_Notice_Email.pdf",
+      },
+    ],
+  },
+  {
+    id: "NS-2026-0139",
+    clientName: "Sneha Kulkarni",
+    clientInitials: "SK",
+    stageLabel: "Stage 1 Conversation",
+    relatedId: "NS-2026-0139",
+    relatedTitle: "Hospital Insurance Claim Repudiation",
+    unreadCount: 0,
+    lastUpdated: "16 Dec 2026",
+    messages: [
+      {
+        id: "am-8",
+        sender: "client",
+        senderName: "Sneha Kulkarni",
+        text: "Attached is the insurer's repudiation letter and hospital discharge summary for your pre-engagement review.",
+        timestamp: "16 Dec 2026, 3:20 PM",
+        attachment: "Insurer_Rejection_Letter.pdf",
+      },
+    ],
+  },
+  {
+    id: "NS-2026-0134",
+    clientName: "Devendra Singh",
+    clientInitials: "DS",
+    stageLabel: "Stage 1 Conversation",
+    relatedId: "NS-2026-0134",
+    relatedTitle: "Builder Cancellation & Earnest Money Refund",
+    unreadCount: 0,
+    lastUpdated: "14 Dec 2026",
+    messages: [
+      {
+        id: "am-9",
+        sender: "advocate",
+        senderName: "Adv. Meera Deshmukh",
+        text: "Please confirm whether the builder's brochure or allotment letter specifies a timeline for plan sanction.",
+        timestamp: "14 Dec 2026, 11:05 AM",
+      },
+      {
+        id: "am-10",
+        sender: "client",
+        senderName: "Devendra Singh",
+        text: "Clause 4 of the allotment letter commits to sanction approval within 6 months of booking.",
+        timestamp: "14 Dec 2026, 1:45 PM",
+      },
+    ],
+  },
+  {
+    id: "CASE-2026-0081",
+    clientName: "Neha Sharma",
+    clientInitials: "NS",
+    stageLabel: "Stage 2 Active Case",
+    relatedId: "CASE-2026-0081",
+    relatedTitle: "Cheque Dishonour Notice (Sec. 138 NI Act)",
+    unreadCount: 1,
+    lastUpdated: "17 Dec 2026",
+    messages: [
+      {
+        id: "am-11",
+        sender: "advocate",
+        senderName: "Adv. Meera Deshmukh",
+        text: "Statutory demand notice under Section 138 NI Act has been dispatched by registered post. Tracking receipt is uploaded to the case folder.",
+        timestamp: "17 Dec 2026, 12:15 PM",
+      },
+      {
+        id: "am-12",
+        sender: "client",
+        senderName: "Neha Sharma",
+        text: "Received, thank you. Let me know once the 15-day statutory notice period concludes.",
+        timestamp: "17 Dec 2026, 4:50 PM",
+      },
+    ],
+  },
+  {
+    id: "CASE-2026-0077",
+    clientName: "Rajeshwar Iyer",
+    clientInitials: "RI",
+    stageLabel: "Stage 2 Active Case",
+    relatedId: "CASE-2026-0077",
+    relatedTitle: "Ancestral Partition & Injunction Suit",
+    unreadCount: 0,
+    lastUpdated: "13 Dec 2026",
+    messages: [
+      {
+        id: "am-13",
+        sender: "client",
+        senderName: "Rajeshwar Iyer",
+        text: "I have collected the certified encumbrance certificate from the Sub-Registrar office for the interim injunction application.",
+        timestamp: "13 Dec 2026, 10:15 AM",
+      },
+    ],
+  },
 ];
 
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return (
+    parts
+      .map((p) => p[0] ?? "")
+      .join("")
+      .slice(0, 2)
+      .toUpperCase() || "CL"
+  );
+}
+
+function reconcileThreadsWithCases(
+  threads: AdvocateMessageThread[],
+  cases: AdvocateCaseItem[]
+): AdvocateMessageThread[] {
+  const next = threads.map((t) => ({ ...t }));
+
+  for (const c of cases) {
+    if (c.status !== "Active") continue;
+    const convId = c.conversationId || c.id;
+    const existingIdx = next.findIndex(
+      (t) => t.relatedId === c.id || t.id === convId
+    );
+
+    if (existingIdx >= 0) {
+      const existing = next[existingIdx];
+      if (
+        existing.stageLabel !== "Stage 2 Active Case" ||
+        existing.relatedId !== c.id
+      ) {
+        next[existingIdx] = {
+          ...existing,
+          stageLabel: "Stage 2 Active Case",
+          relatedId: c.id,
+          relatedTitle: existing.relatedTitle || c.title,
+        };
+      }
+    } else {
+      const defaultMatch = DEFAULT_ADVOCATE_THREADS.find(
+        (d) => d.relatedId === c.id || d.id === convId
+      );
+      if (defaultMatch) {
+        next.push(defaultMatch);
+      } else {
+        next.push({
+          id: convId,
+          clientName: c.clientName,
+          clientInitials: getInitials(c.clientName),
+          stageLabel: "Stage 2 Active Case",
+          relatedId: c.id,
+          relatedTitle: c.title,
+          unreadCount: 0,
+          lastUpdated: "Just now",
+          messages: [
+            {
+              id: `am-init-${c.id}`,
+              sender: "advocate",
+              senderName: "Adv. Meera Deshmukh",
+              text: `Formal Stage 2 Case Workspace opened for ${c.id} (${c.title}).`,
+              timestamp: "Just now",
+            },
+          ],
+        });
+      }
+    }
+  }
+
+  return next;
+}
+
 export function loadAdvocateThreads(): AdvocateMessageThread[] {
-  if (typeof window === "undefined") return DEFAULT_ADVOCATE_THREADS;
+  const activeCases = loadAdvocateCases();
+  if (typeof window === "undefined") {
+    return reconcileThreadsWithCases(DEFAULT_ADVOCATE_THREADS, activeCases);
+  }
   try {
     const raw = window.localStorage.getItem(ADV_MESSAGES_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as unknown;
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed as AdvocateMessageThread[];
+        const list = parsed as AdvocateMessageThread[];
+        const existingIds = new Set(list.map((t) => t.id));
+        const missingStage1Seeds = DEFAULT_ADVOCATE_THREADS.filter(
+          (t) => DEMO_STAGE1_SEED_IDS.has(t.id) && !existingIds.has(t.id)
+        );
+        return reconcileThreadsWithCases(
+          missingStage1Seeds.length > 0 ? [...list, ...missingStage1Seeds] : list,
+          activeCases
+        );
       }
     }
   } catch {
     // Fallback
   }
-  return DEFAULT_ADVOCATE_THREADS;
+  return reconcileThreadsWithCases(DEFAULT_ADVOCATE_THREADS, activeCases);
 }
 
 export function saveAdvocateThreads(list: AdvocateMessageThread[]): void {
@@ -340,7 +730,14 @@ export interface AdvocateCaseItem {
   documents: AdvocateCaseDocument[];
   evidence: AdvocateEvidenceItem[];
   tasks: { id: string; title: string; due: string; done: boolean }[];
-  hearings: { date: string; title: string; forum: string; notes: string }[];
+  hearings: {
+    id?: string;
+    date: string;
+    title: string;
+    forum: string;
+    location?: string;
+    notes: string;
+  }[];
 }
 
 export const ADV_CASES_KEY = "ns_adv_cases_v1";
@@ -458,7 +855,7 @@ export const DEFAULT_ADVOCATE_CASES: AdvocateCaseItem[] = [
     nextHearing: "05 Jan 2027 • 10:30 AM",
     summary:
       "Representation regarding termination without notice pay and withheld statutory gratuity after 6 years of continuous service.",
-    conversationId: "CASE-2026-0089",
+    conversationId: "CASE-2026-0084",
     documents: [
       {
         id: "DOC-0084-V1",
@@ -510,7 +907,121 @@ export const DEFAULT_ADVOCATE_CASES: AdvocateCaseItem[] = [
       },
     ],
   },
+  {
+    id: "CASE-2026-0081",
+    title: "Cheque Dishonour Notice (Sec. 138 NI Act)",
+    clientName: "Neha Sharma",
+    forum: "Metropolitan Magistrate Court, Bengaluru",
+    category: "Commercial & Banking",
+    status: "Active",
+    nextHearing: "12 Jan 2027 • 11:00 AM",
+    summary:
+      "Prosecution under Section 138 of the Negotiable Instruments Act for dishonoured cheque of ₹4,50,000 towards supply invoices.",
+    conversationId: "CASE-2026-0081",
+    documents: [
+      {
+        id: "DOC-0081-V1",
+        title: "NI_Act_138_Complaint_v1.0.pdf",
+        fileName: "NI_Act_138_Complaint_v1.0.pdf",
+        version: "Client-Approved v1.0",
+        status: "Locked 17 Dec 2026",
+        lockedDate: "17 Dec 2026",
+        sections: [
+          {
+            title: "1. Parties & Dishonour Details",
+            content:
+              "Complainant: Neha Sharma. Cheque returned unpaid with memo 'Funds Insufficient'.",
+          },
+        ],
+      },
+    ],
+    evidence: [
+      {
+        id: "ev-cheque-0081",
+        fileName: "Dishonoured_Cheque_Return_Memo.pdf",
+        fileType: "PDF",
+        meta: "PDF • 2 Pages",
+        status: "Verified",
+        exhibitLabel: "EXHIBIT A — BANK RETURN MEMO",
+        previewText: "Bank return memo dated 04 Dec 2026 citing insufficient funds.",
+      },
+    ],
+    tasks: [
+      {
+        id: "t4",
+        title: "Track 15-day statutory demand notice delivery",
+        due: "02 Jan 2027",
+        done: false,
+      },
+    ],
+    hearings: [
+      {
+        date: "12 Jan 2027 • 11:00 AM",
+        title: "Sworn Statement & Cognizance",
+        forum: "Metropolitan Magistrate Court, Bengaluru",
+        notes: "Carry original cheque and postal tracking receipt.",
+      },
+    ],
+  },
+  {
+    id: "CASE-2026-0077",
+    title: "Ancestral Partition & Injunction Suit",
+    clientName: "Rajeshwar Iyer",
+    forum: "City Civil Court, Chennai",
+    category: "Property & Civil",
+    status: "Active",
+    nextHearing: "19 Jan 2027 • 10:30 AM",
+    summary:
+      "Suit for 1/3rd undivided share in ancestral residential property and interim injunction against third-party alienation.",
+    conversationId: "CASE-2026-0077",
+    documents: [
+      {
+        id: "DOC-0077-V1",
+        title: "Partition_Injunction_Plaint_v1.0.pdf",
+        fileName: "Partition_Injunction_Plaint_v1.0.pdf",
+        version: "Client-Approved v1.0",
+        status: "Locked 13 Dec 2026",
+        lockedDate: "13 Dec 2026",
+        sections: [
+          {
+            title: "1. Genealogy & Schedule Property",
+            content:
+              "Plaintiff: Rajeshwar Iyer. Seeking partition by metes and bounds and ad-interim injunction.",
+          },
+        ],
+      },
+    ],
+    evidence: [
+      {
+        id: "ev-ec-0077",
+        fileName: "Encumbrance_Certificate_2026.pdf",
+        fileType: "PDF",
+        meta: "PDF • 5 Pages",
+        status: "Verified",
+        exhibitLabel: "EXHIBIT A — ENCUMBRANCE CERTIFICATE",
+        previewText: "Certified EC from Sub-Registrar office covering 1998–2026.",
+      },
+    ],
+    tasks: [
+      {
+        id: "t5",
+        title: "Prepare Order XXXIX Rule 1 & 2 interim injunction affidavit",
+        due: "08 Jan 2027",
+        done: false,
+      },
+    ],
+    hearings: [
+      {
+        date: "19 Jan 2027 • 10:30 AM",
+        title: "Interim Injunction Hearing",
+        forum: "City Civil Court, Chennai",
+        notes: "File certified EC and genealogy tree.",
+      },
+    ],
+  },
 ];
+
+const DEMO_STAGE2_CASE_IDS = new Set(["CASE-2026-0081", "CASE-2026-0077"]);
 
 export function loadAdvocateCases(): AdvocateCaseItem[] {
   if (typeof window === "undefined") return DEFAULT_ADVOCATE_CASES;
@@ -519,7 +1030,18 @@ export function loadAdvocateCases(): AdvocateCaseItem[] {
     if (raw) {
       const parsed = JSON.parse(raw) as unknown;
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed as AdvocateCaseItem[];
+        const normalized = (parsed as AdvocateCaseItem[]).map((c) =>
+          c.id === "CASE-2026-0084" && c.conversationId === "CASE-2026-0089"
+            ? { ...c, conversationId: "CASE-2026-0084" }
+            : c
+        );
+        const existingIds = new Set(normalized.map((c) => c.id));
+        const missingDemoCases = DEFAULT_ADVOCATE_CASES.filter(
+          (c) => DEMO_STAGE2_CASE_IDS.has(c.id) && !existingIds.has(c.id)
+        );
+        return missingDemoCases.length > 0
+          ? [...normalized, ...missingDemoCases]
+          : normalized;
       }
     }
   } catch {
@@ -641,7 +1163,7 @@ export const DEFAULT_ADVOCATE_NOTIFICATIONS: AdvocateNotificationRecord[] = [
     timestamp: "Yesterday",
     category: "Messages",
     unread: true,
-    href: "/advocate/messages/NS-2026-0145",
+    href: "/advocate/messages?conversationId=NS-2026-0145",
   },
   {
     id: "an-3",

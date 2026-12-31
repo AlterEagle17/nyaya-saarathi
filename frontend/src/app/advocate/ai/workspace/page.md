@@ -1,4 +1,4 @@
-# AI Legal Workspace
+# AI Legal Assistant
 
 - **Stitch Screen:** 17 — AI Legal Workspace (`node_227252250651175504`)
 - **Route:** `/advocate/ai/workspace`
@@ -27,7 +27,7 @@ Provide an independent, general-purpose Indian legal research and drafting works
 - Local session chat state (optional `localStorage` persistence).
 
 ## 7. Navigation Connections
-- Inbound: `AdvocateSidebar` (`AI Legal Workspace`), Dashboard quick action.
+- Inbound: `AdvocateSidebar` (`AI Legal Assistant`), Dashboard quick action.
 - Outbound: None.
 
 ## 8. Dependencies on Other Advocate Portal Features

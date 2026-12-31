@@ -6,6 +6,7 @@ import { ArrowLeft, Scale } from "lucide-react";
 
 export function AuthNavbar() {
   const pathname = usePathname();
+  const isAdminLogin = pathname === "/admin";
   const isLoginOrRegister =
     pathname.startsWith("/get-started/login") ||
     pathname.startsWith("/get-started/register");
@@ -33,13 +34,15 @@ export function AuthNavbar() {
           </span>
         </Link>
 
-        <Link
-          href={backHref}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ink/80 hover:text-cobalt transition-colors"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>{backLabel}</span>
-        </Link>
+        {!isAdminLogin && (
+          <Link
+            href={backHref}
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ink/80 hover:text-cobalt transition-colors"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>{backLabel}</span>
+          </Link>
+        )}
       </div>
     </header>
   );

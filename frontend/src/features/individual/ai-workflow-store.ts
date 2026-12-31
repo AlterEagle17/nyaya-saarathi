@@ -16,6 +16,9 @@ export interface AiDraft {
   facts: string;
   timeline: string;
   relief: string;
+  legalGrounds?: string;
+  evidenceSummary?: string;
+  declaration?: string;
 }
 
 export interface ExtractedFactItem {
@@ -53,6 +56,7 @@ export interface AiConversation {
   analysisVerification?: AiAnalysisVerification;
   pinned?: boolean;
   approved?: boolean;
+  approvedContentHash?: string;
   caseId?: string;
   folderId?: string;
   requestId?: string;

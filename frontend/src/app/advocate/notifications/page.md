@@ -30,7 +30,7 @@ Provide a centralized feed of advocate notifications across Requests, Messages, 
 
 ## 7. Navigation Connections
 - Inbound: `AdvocateSidebar` (`Notifications`), Header Notification dropdown.
-- Outbound: `/advocate/requests/[requestId]`, `/advocate/messages/[conversationId]`, `/advocate/cases/[caseId]`, `/advocate/verification`.
+- Outbound: `/advocate/requests/[requestId]`, `/advocate/messages?conversationId=...`, `/advocate/cases/[caseId]`, `/advocate/verification`.
 
 ## 8. Dependencies on Other Advocate Portal Features
 - Links to all primary Advocate Portal workflows.

@@ -608,7 +608,7 @@ The Advocate Portal follows the same documentation-first, shared-layout architec
 | 5 | My Cases (07) & Case Workspace (08) | `/advocate/cases`, `/advocate/cases/[caseId]` | Active case listing and central workspace created after Stage 2 acceptance. | Implemented Demo UI |
 | 6 | Case Document Viewer (09) & Evidence Viewer (10) | `/advocate/cases/[caseId]/documents/[documentId]`, `/advocate/cases/[caseId]/evidence/[evidenceId]` | Read-only inspection of approved Case Documents and original evidence; depends on Case Workspace. | Implemented Demo UI |
 | 7 | AI Case Assistant (11) | Integrated in `/advocate/cases/[caseId]` | Case-scoped AI using authorized case documents and evidence for summaries, inconsistencies, and drafting. | Implemented Demo UI |
-| 8 | My Documents (12) | `/advocate/documents` | Advocate document repository across cases and templates. | Implemented Demo UI |
+| 8 | Case Document Viewer & Workspace Documents | `/advocate/cases/[caseId]` | Case-scoped document management and viewer inside each Stage 2 Case Workspace. | Implemented Demo UI |
 | 9 | My Public Profile (13) & Availability (14) | `/advocate/profile`, `/advocate/availability` | Public advocate directory listing and consultation slot management. | Implemented Demo UI |
 | 10 | Notifications (15) & Settings (16) | `/advocate/notifications`, `/advocate/settings` | Notification center synced with header badge, security, and preferences. | Implemented Demo UI |
 | 11 | AI Legal Workspace (17) | `/advocate/ai/workspace` | Independent general Indian legal research and drafting assistant (separate from client cases). | Implemented Demo UI |
@@ -652,3 +652,12 @@ These guidelines help the team maintain consistent implementation, reduce develo
 ---
 
 **End of Feature Development Guidelines**
+
+
+---
+
+## Feature Note: Private Admin Login & Route Protection
+
+- **Route:** `/admin` (unauthenticated login) → `/admin/dashboard`, `/admin/users`, `/admin/verification-queue`, `/admin/audit-log`, `/admin/ai-monitoring` (server-verified Admin only).
+- **Security Rules:** No public Admin registration; `app_metadata.role === "admin"` verified server-side (`getVerifiedAdminSession()` + `src/middleware.ts` + `src/app/admin/layout.tsx`); initial admin provisioned via `frontend/scripts/provision-admin.ts`.
+- **Logout:** `POST /api/admin/logout` invalidates the Supabase Auth session and redirects to `/admin`.

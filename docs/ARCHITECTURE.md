@@ -989,3 +989,18 @@ The architecture establishes a common foundation for consistent development, tea
 ---
 
 **End of System Architecture Document**
+
+
+---
+
+## Admin Authentication & Authorization Architecture
+
+1. **Provisioning:** Admin accounts are provisioned server-side via `frontend/scripts/provision-admin.ts` using `SUPABASE_SERVICE_ROLE_KEY`, setting `app_metadata.role = "admin"`.
+2. **Authentication Flow (`/admin`):**
+   - `AdminLoginForm` submits credentials to `POST /api/admin/login`.
+   - The server route signs in via `@/lib/supabase/server` (`signInWithPassword`) and inspects `user.app_metadata?.role`.
+   - Non-admin users are immediately signed out and rejected (`403`).
+3. **Defense-in-Depth Route Protection:**
+   - **Middleware (`src/middleware.ts`):** Refreshes `@supabase/ssr` cookies, forwards `x-pathname`, and redirects unauthenticated or non-admin requests to `/admin/*` sub-routes.
+   - **Server Layout (`src/app/admin/layout.tsx`):** Independently calls `getVerifiedAdminSession()` (`@/lib/auth/admin-auth`) via `supabase.auth.getUser()` before rendering `<AdminLayout>` for any protected Admin screen.
+4. **Logout:** `AdminLayout` invokes `POST /api/admin/logout` (`supabase.auth.signOut()`) and redirects to `/admin`.

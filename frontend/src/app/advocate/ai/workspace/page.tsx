@@ -13,7 +13,7 @@ const INITIAL_MESSAGES: WorkspaceMsg[] = [
   {
     id: "g-1",
     role: "assistant",
-    text: "Welcome to the AI Legal Workspace (General Practice Mode — independent of any client case). Ask an Indian statutory research question or request a legal notice template. (Frontend Demo AI — verify all citations independently.)",
+    text: "Welcome to the AI Legal Assistant (General Practice Mode — independent of any client case). Ask an Indian statutory research question or request a legal notice template. (Frontend Demo AI — verify all citations independently.)",
   },
 ];
 
@@ -49,7 +49,7 @@ export default function AdvocateAiLegalWorkspacePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-bold text-[#17212B] flex items-center gap-2">
-            <Scale className="w-6 h-6 text-[#315CFF]" /> AI Legal Workspace
+            <Scale className="w-6 h-6 text-[#315CFF]" /> AI Legal Assistant
           </h1>
           <p className="text-sm text-slate-600 mt-1">
             Independent general Indian legal research and drafting assistant (separate from Case

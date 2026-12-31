@@ -32,7 +32,7 @@ Display all formally accepted Active Case Workspaces for the advocate with quick
 - Outbound: `/advocate/cases/[caseId]`.
 
 ## 8. Dependencies on Other Advocate Portal Features
-- Displays cases created via Stage 2 acceptance in `/advocate/requests/[requestId]` or `/advocate/messages/[conversationId]`.
+- Displays cases created via Stage 2 acceptance in `/advocate/requests/[requestId]` or the in-message Case Review drawer in `/advocate/messages`.
 
 ## 9. Responsive Behavior
 - Filter tabs wrap cleanly; case rows stack action buttons on mobile.

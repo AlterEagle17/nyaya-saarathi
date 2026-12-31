@@ -470,3 +470,13 @@ The platform will prioritize usability, security, reliability, and responsible u
 ---
 
 **End of Product Requirements Document**
+
+
+---
+
+## Private Admin Authentication & Governance Access
+
+- **Invite-Only Admin Entry:** `/admin` serves the private Admin Login screen (`AdminLoginForm`) when unauthenticated. No public Admin Sign Up or registration route exists.
+- **Server-Side Role Verification:** `POST /api/admin/login` authenticates via Supabase Auth (`signInWithPassword`) and verifies `user.app_metadata.role === "admin"` on the server; Individual and Advocate accounts are rejected.
+- **Protected Admin Routes:** `/admin/dashboard`, `/admin/users`, `/admin/verification-queue`, `/admin/audit-log`, and `/admin/ai-monitoring` are protected by both `src/middleware.ts` and independent server-side checks in `src/app/admin/layout.tsx` (`getVerifiedAdminSession()`).
+- **Private Provisioning & Logout:** Admin accounts are provisioned privately via `frontend/scripts/provision-admin.ts` using `SUPABASE_SERVICE_ROLE_KEY` on the server. Logout (`POST /api/admin/logout`) clears the Supabase session and redirects to `/admin`.

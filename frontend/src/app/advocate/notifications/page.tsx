@@ -7,6 +7,7 @@ import {
   DEFAULT_ADVOCATE_NOTIFICATIONS,
   type AdvocateNotificationRecord,
 } from "@/features/advocate/portal-store";
+import { AdvocatePageHeader } from "@/features/advocate/AdvocateUI";
 
 const ADV_NOTIF_KEY = "ns_adv_notifications_v1";
 type CategoryFilter = "All" | AdvocateNotificationRecord["category"];
@@ -52,24 +53,22 @@ export default function AdvocateNotificationsPage() {
     filter === "All" ? items : items.filter((n) => n.category === filter);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display text-2xl font-bold text-[#17212B]">Notifications</h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Alerts for Stage 1 requests, client messages, hearings, and verification updates.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={markAllRead}
-          className="px-3.5 py-2 rounded border border-slate-200 bg-white hover:border-[#315CFF] text-xs font-semibold text-[#17212B] inline-flex items-center gap-1.5 shrink-0"
-        >
-          <CheckCheck className="w-4 h-4 text-[#315CFF]" /> Mark all as read
-        </button>
-      </div>
+    <div className="space-y-5 text-ink">
+      <AdvocatePageHeader
+        title="Notifications"
+        description="Alerts for Stage 1 requests, client messages, hearings, and verification updates."
+        actions={
+          <button
+            type="button"
+            onClick={markAllRead}
+            className="px-3.5 py-2 rounded-lg border border-ink/12 bg-white hover:border-cobalt text-xs font-semibold text-ink inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+          >
+            <CheckCheck className="w-4 h-4 text-cobalt" /> Mark all as read
+          </button>
+        }
+      />
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {(["All", "Requests", "Messages", "Cases", "Verification"] as const).map((cat) => {
           const active = filter === cat;
           return (
@@ -77,10 +76,10 @@ export default function AdvocateNotificationsPage() {
               key={cat}
               type="button"
               onClick={() => setFilter(cat)}
-              className={`px-3 py-1.5 rounded text-xs font-semibold transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 active
-                  ? "bg-[#315CFF] text-white"
-                  : "border border-slate-200 bg-white text-[#17212B] hover:border-[#315CFF]"
+                  ? "bg-ink text-ivory"
+                  : "border border-ink/12 bg-white text-ink/75 hover:border-cobalt hover:text-ink"
               }`}
             >
               {cat}
@@ -89,7 +88,7 @@ export default function AdvocateNotificationsPage() {
         })}
       </div>
 
-      <section className="bg-white border border-slate-200 rounded-md divide-y divide-slate-200">
+      <section className="bg-white border border-ink/10 rounded-xl shadow-[0_1px_2px_rgba(23,33,43,0.04)] divide-y divide-ink/10 overflow-hidden">
         {filtered.length === 0 ? (
           <div className="p-10 text-center space-y-2">
             <Bell className="w-8 h-8 text-slate-400 mx-auto" />

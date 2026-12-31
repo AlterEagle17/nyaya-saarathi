@@ -37,6 +37,8 @@ export function AdvocateLayout({ children }: { children: React.ReactNode }) {
       accountRole="Advocate Account (Demo)"
       initials="MD"
       enableHeaderMenus
+      showBreadcrumb={false}
+      showDemoBanner={false}
       baseHref="/advocate/dashboard"
       profileHref="/advocate/profile"
       settingsHref="/advocate/settings"

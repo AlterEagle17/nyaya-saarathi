@@ -68,6 +68,7 @@ interface PortalShellProps {
   sidebarWidth?: "default" | "wide";
   headerSurface?: "ivory" | "white";
   showBreadcrumb?: boolean;
+  showDemoBanner?: boolean;
   children: React.ReactNode;
 }
 
@@ -87,6 +88,7 @@ export function PortalShell({
   sidebarWidth = "default",
   headerSurface = "ivory",
   showBreadcrumb = true,
+  showDemoBanner = true,
   children,
 }: PortalShellProps) {
   const pathname = usePathname();
@@ -103,7 +105,17 @@ export function PortalShell({
   const isConsultationRoute = pathname.startsWith(
     "/individual/ai/consultation"
   );
-  const isAssistantRoute = pathname === "/individual/ai/assistant";
+  const isCaseWorkspaceSubtree = pathname.startsWith("/advocate/cases/");
+  const isCaseWorkspaceRoute =
+    isCaseWorkspaceSubtree &&
+    !pathname.includes("/documents/") &&
+    !pathname.includes("/evidence/");
+  const isFullBleedHeaderRoute =
+    isCaseWorkspaceRoute || pathname === "/advocate/messages";
+  const isSingleViewportRoute =
+    pathname === "/individual/ai/assistant" ||
+    pathname === "/advocate/dashboard";
+  const isHiddenScrollbarRoute = pathname === "/advocate/verification";
 
   React.useEffect(() => {
     setNotifications(loadPortalNotifications());
@@ -171,18 +183,21 @@ export function PortalShell({
         } ${
           isConsultationRoute
             ? "overflow-hidden"
-            : isAssistantRoute
+            : isSingleViewportRoute
             ? "overflow-y-auto lg:overflow-hidden"
+            : isHiddenScrollbarRoute
+            ? "overflow-y-auto no-scrollbar-y"
             : "overflow-y-auto"
         }`}
       >
-        <header
-          className={`sticky top-0 z-30 shrink-0 px-gutter-md sm:px-gutter-lg flex items-center justify-between gap-gutter-sm ${
-            isWhiteHeader
-              ? "h-[68px] bg-white border-b border-slate-200"
-              : "h-16 bg-ivory/95 dark:bg-dark-surface backdrop-blur-sm border-b border-ink/15 dark:border-dark-border"
-          }`}
-        >
+        {!isCaseWorkspaceSubtree ? (
+          <header
+            className={`sticky top-0 z-30 shrink-0 px-gutter-md sm:px-gutter-lg flex items-center justify-between gap-gutter-sm ${
+              isWhiteHeader
+                ? "h-[68px] bg-white border-b border-slate-200"
+                : "h-16 bg-ivory/95 dark:bg-dark-surface backdrop-blur-sm border-b border-ink/15 dark:border-dark-border"
+            }`}
+          >
           {/* Left: Mobile drawer trigger, portal badge, breadcrumb */}
           <div className="flex items-center gap-gutter-sm min-w-0">
             <button
@@ -386,24 +401,31 @@ export function PortalShell({
               </div>
             )}
           </div>
-        </header>
+          </header>
+        ) : null}
 
         <main
-          className={`flex-1 max-w-7xl w-full mx-auto ${
+          className={`flex-1 w-full mx-auto ${
             isConsultationRoute
-              ? "min-h-0 flex flex-col overflow-hidden p-gutter-md sm:p-gutter-lg"
-              : isAssistantRoute
-              ? "lg:min-h-0 lg:flex-1 lg:flex lg:flex-col lg:overflow-hidden p-gutter-md sm:p-gutter-lg"
-              : "p-gutter-md sm:p-gutter-lg lg:p-gutter-xl"
+              ? "max-w-7xl min-h-0 flex flex-col overflow-hidden p-gutter-md sm:p-gutter-lg"
+              : isSingleViewportRoute
+              ? "max-w-7xl lg:min-h-0 lg:flex-1 lg:flex lg:flex-col lg:overflow-hidden p-gutter-md sm:p-gutter-lg"
+              : isFullBleedHeaderRoute
+              ? "p-0"
+              : "max-w-7xl p-gutter-md sm:p-gutter-lg lg:p-gutter-xl"
           }`}
         >
-          <p
-            role="note"
-            className="mb-gutter-md shrink-0 rounded border border-accent/40 bg-tertiary-95 px-gutter-md py-2 font-label text-label-sm text-on-accent"
-          >
-            Demo preview: sample content only. Authentication, storage, messaging, and AI
-            are not connected; do not enter confidential information.
-          </p>
+          {showDemoBanner ? (
+            <p
+              role="note"
+              className={`${
+                isSingleViewportRoute ? "mb-3" : "mb-gutter-md"
+              } shrink-0 rounded border border-accent/40 bg-tertiary-95 px-gutter-md py-1.5 font-label text-label-sm text-on-accent`}
+            >
+              Demo preview: sample content only. Authentication, storage, messaging, and AI
+              are not connected; do not enter confidential information.
+            </p>
+          ) : null}
           {children}
         </main>
       </div>

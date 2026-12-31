@@ -18,6 +18,7 @@ import {
   User,
 } from "lucide-react";
 import { startAdvocateDemoSession } from "@/features/advocate/portal-store";
+import { startIndividualDemoSession } from "@/features/individual/portal-store";
 
 type LoginRole = "individual" | "advocate";
 
@@ -164,7 +165,11 @@ export default function LoginPage() {
                     Auth in integration. No session was created.
                   </p>
                   <div className="flex flex-wrap gap-3 font-semibold text-cobalt">
-                    <Link href="/individual/dashboard" className="hover:underline">
+                    <Link
+                      href="/individual/dashboard"
+                      onClick={() => startIndividualDemoSession()}
+                      className="hover:underline"
+                    >
                       Individual Portal →
                     </Link>
                     <Link
@@ -173,9 +178,6 @@ export default function LoginPage() {
                       className="hover:underline"
                     >
                       Advocate Portal →
-                    </Link>
-                    <Link href="/admin/dashboard" className="hover:underline">
-                      Admin Portal →
                     </Link>
                   </div>
                 </div>

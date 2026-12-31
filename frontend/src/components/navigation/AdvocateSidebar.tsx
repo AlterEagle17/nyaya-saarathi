@@ -6,7 +6,6 @@ import {
   Bot,
   Briefcase,
   CalendarDays,
-  FolderOpen,
   IdCard,
   Inbox,
   LayoutDashboard,
@@ -20,6 +19,7 @@ import {
 
 const ADVOCATE_WORKSPACE: PortalNavItem[] = [
   { label: "Dashboard", href: "/advocate/dashboard", icon: LayoutDashboard },
+  { label: "AI Legal Assistant", href: "/advocate/ai/workspace", icon: Bot },
   {
     label: "Incoming Requests",
     href: "/advocate/requests",
@@ -28,7 +28,6 @@ const ADVOCATE_WORKSPACE: PortalNavItem[] = [
     badgeTone: "cobalt",
   },
   { label: "My Cases", href: "/advocate/cases", icon: Briefcase },
-  { label: "AI Legal Workspace", href: "/advocate/ai/workspace", icon: Bot },
   {
     label: "Messages",
     href: "/advocate/messages",
@@ -36,7 +35,6 @@ const ADVOCATE_WORKSPACE: PortalNavItem[] = [
     badge: 3,
     badgeTone: "cobalt",
   },
-  { label: "My Documents", href: "/advocate/documents", icon: FolderOpen },
 ];
 
 const ADVOCATE_PROFESSIONAL: PortalNavItem[] = [

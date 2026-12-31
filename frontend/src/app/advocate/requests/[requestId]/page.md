@@ -26,10 +26,10 @@ Allow the advocate to inspect a client-approved Case Document and shared support
 - Lucide React icons (`ArrowLeft`, `FileText`, `ShieldCheck`, `MessageSquare`, `Briefcase`, `CheckCircle2`, `Lock`, `ExternalLink`)
 
 ## 5. User Interactions
-- Accept Conversation (Stage 1): updates request status in `localStorage`, creates/activates message thread if needed, and reveals `Open Message Conversation` link (`/advocate/messages/[conversationId]`).
+- Accept Conversation (Stage 1): updates request status in `localStorage`, creates/activates message thread if needed, and reveals `Open Message Conversation` link (`/advocate/messages?conversationId=...`).
 - Reject Conversation (Stage 1): confirms via `ConfirmDialog`, records optional rejection reason, and marks request rejected.
-- Accept Formal Case (Stage 2): requires conflict-of-interest confirmation checkbox, creates a new `AdvocateCaseItem` in `portal-store.ts`, updates request status to `case_accepted`, and reveals `Open Case Workspace` link (`/advocate/cases/[caseId]`).
-- Reject Case (Stage 2): confirms via `ConfirmDialog` and marks Stage 2 rejected without creating a case.
+- Accept Case (Stage 2): requires conflict-of-interest confirmation checkbox and `ConfirmDialog` confirmation, creates a new `AdvocateCaseItem` in `portal-store.ts`, updates the linked conversation to `Stage 2 Active Case` while preserving messages, updates request status to `Case Accepted (Stage 2)`, and navigates directly to `/advocate/cases/[caseId]`.
+- Reject Case (Stage 2): confirms via `Dialog` with optional rejection reason and marks Stage 2 declined without creating a case.
 
 ## 6. Data Required
 - `AdvocateRequestItem` (`loadAdvocateRequests`, `saveAdvocateRequests`)
@@ -38,10 +38,10 @@ Allow the advocate to inspect a client-approved Case Document and shared support
 
 ## 7. Navigation Connections
 - Inbound: `/advocate/requests`, `/advocate/dashboard`.
-- Outbound: `/advocate/requests` (back), `/advocate/messages/[conversationId]`, `/advocate/cases/[caseId]`.
+- Outbound: `/advocate/requests` (back), `/advocate/messages?conversationId=...`, `/advocate/cases/[caseId]`.
 
 ## 8. Dependencies on Other Advocate Portal Features
-- Directly feeds `/advocate/messages/[conversationId]` (Stage 1) and `/advocate/cases/[caseId]` (Stage 2).
+- Directly feeds `/advocate/messages` (Stage 1) and `/advocate/cases/[caseId]` (Stage 2).
 
 ## 9. Responsive Behavior
 - Desktop: 12-column grid (8 cols document + 4 cols sticky decision aside).

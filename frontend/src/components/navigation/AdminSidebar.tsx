@@ -13,7 +13,7 @@ import {
 } from "@/components/navigation/PortalNavList";
 
 const ADMIN_PRIMARY: PortalNavItem[] = [
-  { label: "Admin Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+  { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
   { label: "Users", href: "/admin/users", icon: Users },
   {
     label: "Verification Queue",
@@ -35,12 +35,12 @@ export function AdminSidebar({
 }) {
   return (
     <PortalSidebarContent
-      portalTitle="Admin Governance"
+      portalTitle="Admin Portal"
       primaryItems={ADMIN_PRIMARY}
       onNavigate={onNavigate}
       onLogout={onLogout}
-      logoutDescription="Are you sure you want to log out of your Admin Governance Console?"
-      variant="light-admin"
+      logoutDescription="Are you sure you want to log out of your Admin Portal?"
+      variant="ink"
     />
   );
 }

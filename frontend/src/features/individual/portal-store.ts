@@ -940,3 +940,46 @@ export const DEFAULT_INDIVIDUAL_SETTINGS: IndividualSettingsData = {
   dateFormat: "DD MMM YYYY",
   theme: "Light Theme",
 };
+
+export const IND_DEMO_SESSION_KEY = "ns_ind_demo_session";
+
+const IND_STORAGE_KEYS = [
+  CASE_FOLDERS_STORE_KEY,
+  REQUESTS_STORE_KEY,
+  MESSAGES_STORE_KEY,
+  "ns_portal_notifications_v1",
+  "ns_portal_profile_v1",
+  "ns_portal_settings_v1",
+  "ns_ai_conversations_v1",
+  "ns_ai_active_conv_v1",
+];
+
+export function clearIndividualDemoSession(): void {
+  if (typeof window === "undefined") return;
+  try {
+    for (const key of IND_STORAGE_KEYS) {
+      window.localStorage.removeItem(key);
+    }
+    window.localStorage.setItem(IND_DEMO_SESSION_KEY, "logged_out");
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function isIndividualDemoLoggedOut(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(IND_DEMO_SESSION_KEY) === "logged_out";
+  } catch {
+    return false;
+  }
+}
+
+export function startIndividualDemoSession(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(IND_DEMO_SESSION_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}

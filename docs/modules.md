@@ -127,7 +127,7 @@ All `(auth)` routes share `src/app/(auth)/layout.tsx` (light Ivory navbar, no fo
 | 09 | Case Document Viewer | `/advocate/cases/[caseId]/documents/[documentId]` | Read-only viewer for the client-approved Case Document and case filings. |
 | 10 | Evidence Viewer | `/advocate/cases/[caseId]/evidence/[evidenceId]` | Viewer for original supporting evidence files and OCR/AI metadata. |
 | 11 | AI Case Assistant | `/advocate/cases/[caseId]` (integrated) | Case-scoped AI assistant using authorized case documents and evidence for summaries, inconsistencies, and drafting. |
-| 12 | My Documents | `/advocate/documents` | Advocate document repository across cases and personal templates. |
+| 12 | Case Documents (Workspace Tab) | `/advocate/cases/[caseId]` | Case-scoped document list, previews, and drafts inside each Stage 2 Case Workspace. |
 | 13 | My Public Profile | `/advocate/profile` | Manage public advocate profile, practice areas, courts, languages, and bio. |
 | 14 | Availability & Schedule | `/advocate/availability` | Configure consultation availability slots, modes, and upcoming schedule. |
 | 15 | Notifications | `/advocate/notifications` | Alerts for new requests, client messages, case updates, and verification status. |
@@ -409,3 +409,15 @@ Each module has a defined purpose and interacts with other modules through appro
 This structure supports easier development, testing, maintenance, and future expansion.
 
 **End of Project Modules Document**
+
+
+---
+
+## Private Admin Authentication Module (`/admin`)
+
+- **Admin Login Route (`/admin`):** Renders `AdminLoginForm` (`src/components/auth/AdminLoginForm.tsx`) for unauthenticated visitors; redirects verified Admins to `/admin/dashboard` and non-admin roles to their own portal.
+- **API Endpoints:**
+  - `POST /api/admin/login` — Authenticates with Supabase Auth and enforces `app_metadata.role === "admin"`.
+  - `POST /api/admin/logout` — Calls `supabase.auth.signOut()` and returns `/admin`.
+- **Protected Routes:** `/admin/dashboard`, `/admin/users`, `/admin/verification-queue`, `/admin/audit-log`, `/admin/ai-monitoring` (guarded in `src/middleware.ts` and `src/app/admin/layout.tsx`).
+- **Provisioning:** Server-only CLI script `frontend/scripts/provision-admin.ts` (never exposed to browser code or public registration).

@@ -43,6 +43,8 @@ export function PortalSidebarContent({
 
   const isInk = variant === "ink";
   const isLightAdmin = variant === "light-admin";
+  const isAdvocateCaseRoute =
+    portalTitle === "Advocate Portal" && pathname.startsWith("/advocate/cases/");
 
   const renderItem = (item: PortalNavItem) => {
     const Icon = item.icon;
@@ -125,12 +127,21 @@ export function PortalSidebarContent({
       <>
         <div className="flex h-full flex-col justify-between bg-ink text-ivory border-r border-white/10">
           {/* Brand Header */}
-          <div className="h-16 px-5 flex items-center gap-3 border-b border-white/10 shrink-0">
+          <div
+            className={cn(
+              "px-5 flex items-center gap-3 border-b border-white/10 shrink-0",
+              isAdvocateCaseRoute ? "h-[72px]" : "h-16"
+            )}
+          >
             <Link
-              href="/individual/dashboard"
+              href={
+                portalTitle === "Advocate Portal"
+                  ? "/advocate/dashboard"
+                  : "/individual/dashboard"
+              }
               onClick={onNavigate}
               className="w-8 h-8 rounded-sm bg-cobalt flex items-center justify-center shrink-0"
-              aria-label="Nyaya Saarathi Individual Portal"
+              aria-label={`Nyaya Saarathi ${portalTitle ?? "Individual Portal"}`}
             >
               <Scale className="w-4 h-4 text-white" aria-hidden="true" />
             </Link>
@@ -147,9 +158,9 @@ export function PortalSidebarContent({
           {/* Navigation Sections */}
           <nav
             aria-label={`${portalTitle ?? "Individual Portal"} navigation`}
-            className="flex-1 overflow-y-auto px-3 py-5 space-y-6"
+            className="sidebar-scroll-container flex-1 px-3 py-5 space-y-6"
           >
-            <div className="pt-4 border-t border-white/10">
+            <div className={isAdvocateCaseRoute ? undefined : "pt-4 border-t border-white/10"}>
               <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-ivory/45">
                 Workspace
               </p>

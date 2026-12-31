@@ -49,13 +49,20 @@ const INDIVIDUAL_SECONDARY: PortalNavItem[] = [
   { label: "Settings", href: "/individual/settings", icon: Settings },
 ];
 
-export function IndividualSidebar({ onNavigate }: { onNavigate?: () => void }) {
+export function IndividualSidebar({
+  onNavigate,
+  onLogout,
+}: {
+  onNavigate?: () => void;
+  onLogout?: () => void;
+}) {
   return (
     <PortalSidebarContent
       portalTitle="Individual Portal"
       primaryItems={INDIVIDUAL_PRIMARY}
       secondaryItems={INDIVIDUAL_SECONDARY}
       onNavigate={onNavigate}
+      onLogout={onLogout}
       variant="ink"
     />
   );
